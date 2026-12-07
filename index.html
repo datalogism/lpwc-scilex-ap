@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciLEx LPWC application profile · AP viewer</title>
+<meta name="description" content="Interactive Graffoo view of the SciLEx LPWC application profile, by module, linked to its competency questions, SHACL shapes and vocabularies.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='28' width='84' height='44' rx='8' fill='%23FFFF99' stroke='%23222' stroke-width='6'/></svg>">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <p class="kicker">Application profile · <span id="iteration"></span></p>
+    <h1 id="title">AP viewer</h1>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search a class or a property…" aria-label="Search a class or a property">
+    <button class="btn ghost" id="theme" title="Switch between dark and light">◐</button>
+  </div>
+</header>
+
+
+<main>
+  <div class="left">
+<nav class="bar" aria-label="Views">
+  <div class="grp"><span class="kicker">Modules</span><span id="modules" class="btns"></span></div>
+  <div class="grp"><span class="kicker">Overlay a collection</span><span id="collections" class="btns"></span></div>
+  <div class="grp">
+    <span class="kicker">Show</span>
+    <label class="tog"><input type="checkbox" id="t-individuals"> individuals</label>
+    <label class="tog"><input type="checkbox" id="t-seams" checked> links between modules</label>
+  </div>
+</nav>
+  <section class="stage" aria-label="Graffoo diagram of the application profile">
+    <div id="graph"></div>
+    <div class="zoom">
+      <button class="btn ghost" id="z-in" title="Zoom in">+</button>
+      <button class="btn ghost" id="z-out" title="Zoom out">−</button>
+      <button class="btn ghost" id="z-fit" title="Fit the diagram">⤢</button>
+      <button class="btn ghost" id="z-reset" title="Recompute the layout">↺</button>
+    </div>
+    <details class="legend" open>
+      <summary>Graffoo legend</summary>
+      <ul>
+        <li><svg viewBox="0 0 34 16"><rect x="1" y="2" width="32" height="12" class="lg-class"/></svg>class</li>
+        <li><svg viewBox="0 0 34 16"><rect x="1" y="2" width="32" height="12" rx="6" class="lg-ind"/></svg>individual</li>
+        <li><svg viewBox="0 0 34 16"><rect x="1" y="2" width="32" height="12" rx="4" class="lg-dt"/></svg>datatype</li>
+        <li><svg viewBox="0 0 34 16"><path d="M1 8H26" class="lg-obj"/><path d="M25 4l7 4-7 4z" class="lg-obj-h"/></svg>object property</li>
+        <li><svg viewBox="0 0 34 16"><path d="M1 8H26" class="lg-data"/><path d="M25 4l7 4-7 4z" class="lg-data-h"/></svg>data property</li>
+        <li><svg viewBox="0 0 34 16"><path d="M1 8H24" class="lg-ax"/><path d="M24 3l8 5-8 5z" class="lg-ax-h"/></svg>subClassOf</li>
+        <li><svg viewBox="0 0 34 16"><path d="M1 8H26" class="lg-obj lg-dash"/><path d="M25 4l7 4-7 4z" class="lg-obj-h"/></svg>link between two modules</li>
+        <li><svg viewBox="0 0 34 16"><rect x="1" y="1" width="32" height="14" rx="4" class="lg-hull"/></svg>module</li>
+      </ul>
+      <p>Click a class, an arrow or a module: it also filters the questions, shapes and vocabularies on the right. Drag to rearrange, scroll to zoom.</p>
+    </details>
+  </section>
+  </div>
+
+  <aside class="side">
+    <div class="seg tabs" id="tabs" role="tablist" aria-label="What the panel shows">
+      <button role="tab" data-tab="onto" class="on">Ontology details</button>
+      <button role="tab" data-tab="cq">Competency questions <small id="n-cq"></small></button>
+      <button role="tab" data-tab="shacl">SHACL shapes <small id="n-shacl"></small></button>
+      <button role="tab" data-tab="vocab">Vocabularies <small id="n-vocab"></small></button>
+    </div>
+    <section class="pane" id="pane-onto" role="tabpanel">
+      <div class="card" id="detail" aria-live="polite"></div>
+    </section>
+    <section class="pane split" id="pane-cq" role="tabpanel" hidden>
+      <div class="lst">
+        <div class="lst-head">
+          <span class="kicker">Questions</span>
+          <span class="seg" id="cq-level">
+            <button data-level="all" class="on">all</button><button data-level="general">general</button><button data-level="specific">specific</button>
+          </span>
+        </div>
+        <input id="cq-filter" type="search" placeholder="Filter the questions…" aria-label="Filter the questions">
+        <p class="pick" hidden></p>
+        <ol id="cq-list" class="items"></ol>
+      </div>
+      <div class="card" id="cq-detail" aria-live="polite"></div>
+    </section>
+    <section class="pane split" id="pane-shacl" role="tabpanel" hidden>
+      <div class="lst">
+        <div class="lst-head">
+          <span class="kicker">Shapes</span>
+          <span class="seg" id="sh-level">
+            <button data-level="all" class="on">all</button><button data-level="general">general</button><button data-level="specific">specific</button>
+          </span>
+        </div>
+        <input id="sh-filter" type="search" placeholder="Filter the shapes…" aria-label="Filter the shapes">
+        <p class="pick" hidden></p>
+        <ol id="sh-list" class="items"></ol>
+      </div>
+      <div class="card" id="sh-detail" aria-live="polite"></div>
+    </section>
+    <section class="pane split" id="pane-vocab" role="tabpanel" hidden>
+      <div class="lst">
+        <div class="lst-head">
+          <span class="kicker">Vocabularies</span>
+          <span class="seg" id="vc-kind">
+            <button data-kind="all" class="on">all</button><button data-kind="list" title="SKOS concept schemes declared by the profile">profile</button><button data-kind="scheme" title="SKOS concept schemes of the collections: grid dimensions and other tags">in the data</button>
+          </span>
+        </div>
+        <input id="vc-filter" type="search" placeholder="Filter the concept schemes and their values…" aria-label="Filter the vocabularies">
+        <p class="pick" hidden></p>
+        <ol id="vc-list" class="items"></ol>
+      </div>
+      <div class="card" id="vc-detail" aria-live="polite"></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="data.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
