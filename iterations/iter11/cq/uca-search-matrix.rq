@@ -1,0 +1,34 @@
+# UCA-1 -- How many papers did each search-term pair (Collect_KW1 ML task x Collect_KW2 CH domain) retrieve?
+#
+# Expected result: (task term, domain term, papers) for the INFINITY T8.4 search matrix, most productive pairs first
+# Covers: UCA collection profile, dimensions COLLECT_KW1 / COLLECT_KW2 (ORSD KR3, UCR14)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+
+SELECT ?task ?domain (COUNT(DISTINCT ?paper) AS ?papers)
+WHERE {
+  ?paper void:inDataset <https://w3id.org/scilex/data/t84-tools/> ;
+         dcterms:subject ?k1 , ?k2 .
+  ?k1 skos:inScheme <https://w3id.org/scilex/data/t84-tools/coding/COLLECT_KW1> ; skos:prefLabel ?task .
+  ?k2 skos:inScheme <https://w3id.org/scilex/data/t84-tools/coding/COLLECT_KW2> ; skos:prefLabel ?domain .
+}
+GROUP BY ?task ?domain
+ORDER BY DESC(?papers) ?task ?domain

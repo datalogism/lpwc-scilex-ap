@@ -1,0 +1,204 @@
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frbr: <http://purl.org/vocab/frbr/core#> .
+@prefix literal: <http://www.essepuntato.it/2010/06/literalreification/> .
+@prefix lpwc: <https://linkedpaperswithcode.com/class/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+prism:endingPage a owl:DatatypeProperty ;
+    rdfs:label "endingPage"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:pageRange a owl:DatatypeProperty ;
+    rdfs:label "pageRange"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:publicationDate a owl:DatatypeProperty ;
+    rdfs:label "publicationDate"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:startingPage a owl:DatatypeProperty ;
+    rdfs:label "startingPage"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:versionIdentifier a owl:DatatypeProperty ;
+    rdfs:label "versionIdentifier"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+dcterms:abstract a rdf:Property ;
+    rdfs:label "Abstract"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A summary of the resource."@en .
+
+dcterms:date a rdf:Property ;
+    rdfs:label "Date"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A point or period of time associated with an event in the lifecycle of the resource."@en .
+
+dcterms:description a rdf:Property ;
+    rdfs:label "Description"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An account of the resource."@en .
+
+dcterms:format a rdf:Property ;
+    rdfs:label "Format"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "The file format, physical medium, or dimensions of the resource."@en .
+
+dcterms:identifier a rdf:Property ;
+    rdfs:label "Identifier"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An unambiguous reference to the resource within a given context."@en .
+
+dcterms:language a rdf:Property ;
+    rdfs:label "Language"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A language of the resource."@en .
+
+dcterms:rights a rdf:Property ;
+    rdfs:label "Rights"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "Information about rights held in and over the resource."@en .
+
+dcterms:title a rdf:Property ;
+    rdfs:label "Title"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A name given to the resource."@en .
+
+datacite:Identifier a owl:Class ;
+    rdfs:label "identifier"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "An identifier that uniquely identities an entity, such as a funding agency, a person or a resource."@en .
+
+datacite:arxiv a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "arxiv"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The ArXiv ID is a unique identifier for ArXiv (http://arxiv.org/), a open access repository of preprints."@en .
+
+datacite:doi a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "doi"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The Digital Object Identifier (DOI) is a unique identifier assigned to identify digital objects."@en .
+
+datacite:hasIdentifier a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "A unique identifier for the entity (either a funder, a person, a license or a resource)."@en .
+
+datacite:isbn a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "isbn"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The International Standard Book Number (ISBN) is a unique 13-digit commercial identifier for books and monographic publications."@en .
+
+datacite:issn a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "issn"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The International Standard Serial Number (ISSN) is an eight-digit code to uniquely identify a periodical publication, such as a magazine."@en .
+
+datacite:usesIdentifierScheme a owl:ObjectProperty ;
+    rdfs:label "uses identifier scheme"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The identifier scheme used to provide the identifier for an entity (either a funder, a person, a license or a resource)."@en .
+
+fabio:BookChapter a owl:Class ;
+    rdfs:label "book chapter"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A defined chapter of a book, usually with a separate title or number."@en .
+
+fabio:ComputerProgram a owl:Class ;
+    rdfs:label "computer program"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A unit of computer code in source or compiled form, employing one or more algorithms to be executed by a digital computer to undertake a particular task. Computer programs are collectively called 'software' to distinguish them from the equipment ('hardware') upon which they run."@en .
+
+fabio:DigitalManifestation a owl:Class ;
+    rdfs:label "digital manifestation"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A manifestation that represents data in binary form, encoding the data as a series of 0s and 1s."@en .
+
+fabio:JournalArticle a owl:Class ;
+    rdfs:label "journal article"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "An article, typically the realization of a research paper reporting original research findings, published in a journal issue."@en .
+
+fabio:Manifestation a owl:Class ;
+    rdfs:label "manifestation"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A subclass of FRBR Manifestation, restricted to manifestations of `fabio:Expression`. `fabio:Manifestation` specifically applies to electronic (digital) as well as to physical manifestations of expressions."@en .
+
+fabio:ProceedingsPaper a owl:Class ;
+    rdfs:label "proceedings paper"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A paper, typically the realization of a research paper reporting original research findings, usually published within an academic proceedings volume."@en .
+
+fabio:ReportDocument a owl:Class ;
+    rdfs:label "report document"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "The realization of a report, usually in printed form."@en .
+
+fabio:WebContent a owl:Class ;
+    rdfs:label "web content"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "Information prepared specifically and primarily for manifestation in a web page, comprising text, images, datasets and/or other works."@en .
+
+fabio:hasAccessDate a owl:DatatypeProperty ;
+    rdfs:label "has access date"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "The date on which a particular digital item, such as a PDF or an HTML file, has been accessed by somebody."@en .
+
+fabio:hasShortTitle a owl:DatatypeProperty ;
+    rdfs:label "has short title"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A short version of the title of a resource, typically used to label or refer to a particular entity in an abbreviated form, for example an abbreviated journal title in a reference, or a short title of a document used as the running title in a page header."@en .
+
+frbr:embodiment a owl:ObjectProperty ;
+    rdfs:label "embodiment"@en ;
+    rdfs:isDefinedBy <http://purl.org/vocab/frbr/core> ;
+    skos:definition "A manifestation that embodies an expression."@en .
+
+frbr:exemplar a owl:ObjectProperty ;
+    rdfs:label "exemplar"@en ;
+    rdfs:isDefinedBy <http://purl.org/vocab/frbr/core> ;
+    skos:definition "An item that is an exemplar of a manifestation."@en .
+
+literal:hasLiteralValue a owl:DatatypeProperty ;
+    rdfs:label "hasLiteralValue"@en ;
+    rdfs:isDefinedBy <http://www.essepuntato.it/2010/06/literalreification> ;
+    sxv:declarationInferred true .
+
+lpwc:paper a owl:Class ;
+    rdfs:label "Paper"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    rdfs:subClassOf fabio:Expression ;
+    skos:definition """
+A paper makes content and research results available to the general public
+"""@en .
+
+<https://w3id.org/scilex/ap/lpwc/module/bibliography> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Papers and other items of a corpus, their embodiments and identifiers (OpenCitations Data Model on FaBiO, FRBR, PRISM, DataCite)."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:title "Bibliographic records"@en ;
+    owl:versionInfo "0.12.0 (iteration 12)" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+fabio:Expression a owl:Class ;
+    rdfs:label "expression"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A subclass of FRBR Expression, restricted to expressions of `fabio:Work`."@en .
+

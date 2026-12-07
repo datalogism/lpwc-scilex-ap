@@ -1,0 +1,225 @@
+@prefix coding: <https://w3id.org/scilex/data/re-slr/coding/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lpwc: <https://linkedpaperswithcode.com/class/> .
+@prefix lpwcp: <https://linkedpaperswithcode.com/property/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+
+coding:ARCHI a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    rdfs:seeAlso lpwc:method,
+        lpwcp:hasMethod ;
+    skos:prefLabel "ARCHI" .
+
+coding:BENCHMARKTYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "BENCHMARKTYPE" ;
+    sxv:valueType sxv:ClosedValues .
+
+coding:COSTEVAL_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "COSTEVAL_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:DATASETSPLIT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "DATASETSPLIT" .
+
+coding:DATASET_CREATED a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    rdfs:seeAlso lpwcp:introducedBy ;
+    skos:prefLabel "DATASET_CREATED" ;
+    skos:related coding:DATASET .
+
+coding:DATATYPEPROP a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "DATATYPEPROP" .
+
+coding:DECODINGMETHOD_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "DECODINGMETHOD_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:DOMAIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "DOMAIN" .
+
+coding:GRANULARITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "GRANULARITY" ;
+    sxv:valueType sxv:ClosedValues .
+
+coding:INPUT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "INPUT" .
+
+coding:LANG a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "LANG" .
+
+coding:LEARNINGMETHOD a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "LEARNINGMETHOD" .
+
+coding:LINEARIZATION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:definition "How is the graph linearised in the model's input or output (iter6: split from the non-binary values of LINEARIZEDGRAPH_BIN)?"@en ;
+    skos:prefLabel "LINEARIZATION" ;
+    sxv:valueType sxv:OpenValues .
+
+coding:LINEARIZEDGRAPH_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "LINEARIZEDGRAPH_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:LOSSUPDATE_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "LOSSUPDATE_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:MANUALANNOTATION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "MANUALANNOTATION" ;
+    sxv:valueType sxv:ClosedValues .
+
+coding:MODEL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    rdfs:seeAlso lpwc:model,
+        lpwcp:hasModel ;
+    skos:prefLabel "MODEL" .
+
+coding:NBDATASET a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBDATASET" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBDOC a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBDOC" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBENTITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBENTITY" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBMODEL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBMODEL" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBSENT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBSENT" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBTRIPLES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBTRIPLES" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBTYPEENTITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBTYPEENTITY" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBTYPEREL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "NBTYPEREL" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:OBJECTPROPERTIES_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "OBJECTPROPERTIES_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:PTM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    rdfs:seeAlso lpwc:model,
+        lpwcp:hasModel ;
+    skos:prefLabel "PTM" .
+
+coding:SELECTIONMETHOD a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "SELECTIONMETHOD" .
+
+coding:SOURCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "SOURCE" .
+
+coding:SURVEY_METHODO_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "SURVEY_METHODO_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:SYNTHGENERATION_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "SYNTHGENERATION_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:TASK a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    rdfs:seeAlso lpwc:task,
+        lpwcp:hasTask ;
+    skos:prefLabel "TASK" .
+
+coding:USENEGATIVEEXAMPLE_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "USENEGATIVEEXAMPLE_BIN" ;
+    sxv:valueType sxv:BinaryValues .
+
+coding:USE_NER a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    skos:prefLabel "USE_NER" .
+
+coding:DATASET a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> ;
+    rdfs:seeAlso lpwc:dataset,
+        lpwcp:usesDataset ;
+    skos:prefLabel "DATASET" .
+
+<https://w3id.org/scilex/ap/lpwc/module/re-slr-grid> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Specific module: the 35 dimensions of the annotation grid of the collection 're-slr' (UCD), from its collection profile (mappings/collections/re-slr.json). Each dimension is the SKOS concept scheme https://w3id.org/scilex/data/re-slr/coding/<DIMENSION>; its values are concepts minted from the papers' codes."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:subject <https://w3id.org/scilex/data/re-slr> ;
+    dcterms:title "Annotation grid of SciLEx systematic literature review on Relation Extraction"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+

@@ -1,0 +1,41 @@
+# GCQ11 -- Which editions of a conference series are represented, and which LPWC conference do they match?
+#
+# Expected result: (collection, series, edition year, place(s), papers) per edition. The series is the
+#   LPWC conference (lpwc:conference, iter8: one per eventtitle without year / ordinal / edition
+#   number); the edition is a bibo:Conference event, dcterms:isPartOf the series (ORSD VR4, VR5).
+#   Matching to the LPWC conference IRIs of linkedpaperswithcode.com is not done yet.
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX bibo:     <http://purl.org/ontology/bibo/>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?collection ?series ?year (GROUP_CONCAT(DISTINCT ?place; separator=" | ") AS ?places)
+       (COUNT(DISTINCT ?paper) AS ?papers)
+WHERE {
+  ?paper bibo:presentedAt ?edition ; void:inDataset/rdfs:label ?collection .
+  ?edition a bibo:Conference ; dcterms:isPartOf ?s ; dcterms:date ?year .
+  ?s foaf:name ?series .
+  OPTIONAL { ?edition sxv:eventPlace ?place }
+}
+GROUP BY ?collection ?series ?year
+ORDER BY ?collection ?series ?year

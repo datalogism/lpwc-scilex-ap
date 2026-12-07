@@ -1,0 +1,391 @@
+[
+ {
+  "file": "agent-role.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#AgentRoleShape",
+  "target_class": "http://purl.org/spar/pro/RoleInTime",
+  "status": "pass",
+  "instances": 5027,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "annotation.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#AnnotationShape",
+  "target_class": "http://www.w3.org/ns/oa#Annotation",
+  "status": "pass",
+  "instances": 12252,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "citation-count.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitationCountShape",
+  "target_class": "http://purl.org/spar/c4o/GlobalCitationCount",
+  "status": "pass",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "cited-work.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitedWorkShape",
+  "target_class": "http://purl.org/spar/fabio/Expression",
+  "status": "pass",
+  "instances": 6097,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "coding-concept.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CodingConceptShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "collection-item.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CollectionItemShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "pass",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "conference.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ConferenceShape",
+  "target_class": "https://linkedpaperswithcode.com/class/conference",
+  "status": "fail",
+  "instances": 135,
+  "violations_counted_by_xdc": 0,
+  "results": [
+   {
+    "source_shape": "n39b3e6e3ad684cc98c7f027c37106106b3",
+    "path": "https://w3id.org/scilex/vocab#eventPlace",
+    "severity": "Warning",
+    "component": "MaxCountConstraintComponent",
+    "message": "Several places for one conference: its eventtitle probably names more than one event (e.g. 'Findings 2021').",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "embodiment.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#EmbodimentShape",
+  "target_class": "http://purl.org/spar/fabio/Manifestation",
+  "status": "pass",
+  "instances": 1356,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "identifier.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#IdentifierShape",
+  "target_class": "http://purl.org/spar/datacite/Identifier",
+  "status": "fail",
+  "instances": 7309,
+  "violations_counted_by_xdc": 1,
+  "results": [
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes#IdentifierShape",
+    "path": "None",
+    "severity": "Violation",
+    "component": "OrConstraintComponent",
+    "message": "DOI values are lower-case, prefix-free DOIs (10.NNNN/...); ISSN values are NNNN-NNNC.",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "kg-dataset.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#KGDatasetShape",
+  "target_class": "http://www.w3.org/ns/dcat#Dataset",
+  "status": "pass",
+  "instances": 4,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/task",
+  "status": "pass",
+  "instances": 55,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/dataset",
+  "status": "pass",
+  "instances": 190,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/model",
+  "status": "pass",
+  "instances": 89,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/method",
+  "status": "pass",
+  "instances": 94,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "organization.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#OrganizationShape",
+  "target_class": "http://xmlns.com/foaf/0.1/Organization",
+  "status": "pass",
+  "instances": 139,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "out-of-grid-value.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#OutOfGridValueShape",
+  "target_class": "https://w3id.org/scilex/vocab#OutOfGridValue",
+  "status": "no_data"
+ },
+ {
+  "file": "person.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#PersonShape",
+  "target_class": "http://xmlns.com/foaf/0.1/Person",
+  "status": "fail",
+  "instances": 3701,
+  "violations_counted_by_xdc": 1,
+  "results": [
+   {
+    "source_shape": "n7da624198c6546c0bc39cca3f757020bb1",
+    "path": "http://xmlns.com/foaf/0.1/familyName",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "A person has exactly one family name.",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "venue-book.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#BookShape",
+  "target_class": "http://purl.org/spar/fabio/Book",
+  "status": "pass",
+  "instances": 35,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "venue-journal.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#JournalShape",
+  "target_class": "http://purl.org/spar/fabio/Journal",
+  "status": "fail",
+  "instances": 294,
+  "violations_counted_by_xdc": 13,
+  "results": [
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2641-435X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2535-0897>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2078-2489>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2076-3417>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2732-5121>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0302-9743>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2352-751X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-0730-9295>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-1570-8268>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2331-8422>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-0302-9743>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-1562-5419>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n3240ac4995294c4f9d3ce718c517dcf4b1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-1532-0464>->dcterms:title",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "venue-proceedings.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ProceedingsShape",
+  "target_class": "http://purl.org/spar/fabio/AcademicProceedings",
+  "status": "pass",
+  "instances": 120,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "venue-series.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#BookSeriesShape",
+  "target_class": "http://purl.org/spar/fabio/BookSeries",
+  "status": "pass",
+  "instances": 22,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "uca-score-values.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/uca#ScoreValueShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucb-annotator-score-values.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucb#AnnotatorScoreShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucc-entity-id.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucc#EntityIdShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-done-paper-coded.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#DonePaperCodedShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "pass",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-interpretable-tag.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#InterpretableTagShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-task-implication.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "fail",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": [
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Paper coded with TASK https://w3id.org/scilex/data/re-slr/coding/TASK/relationclassif but not with a relation-extraction task (Relationextraction / EndToEndRE).",
+    "count": 82
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Paper coded with TASK https://w3id.org/scilex/data/re-slr/coding/TASK/relationidentification but not with a relation-extraction task (Relationextraction / EndTo",
+    "count": 45
+   }
+  ]
+ }
+]

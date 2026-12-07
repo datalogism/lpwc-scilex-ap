@@ -1,0 +1,614 @@
+@prefix cq: <https://w3id.org/scilex/ap/lpwc/cq/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix module: <https://w3id.org/scilex/ap/lpwc/module/> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+
+<https://w3id.org/scilex/ap/lpwc> dcterms:hasPart module:agents,
+        module:bibliography,
+        module:chdo-lifecycle-grid,
+        module:citations,
+        module:coding-grid,
+        module:collection,
+        module:core,
+        module:goblin-wg11-survey-grid,
+        module:ml-content,
+        module:re-slr-grid,
+        module:results,
+        module:survey2026-grid,
+        module:venues,
+        module:workflow .
+
+cq:gcq01-papers a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ1 -- Which papers belong to each collection, with their type, publication year and DOI?"@en ;
+    dcterms:identifier "gcq01-papers" ;
+    dcterms:requires module:bibliography,
+        module:collection ;
+    dcterms:source "cq/gcq01-papers.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq02-papers-per-year a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ2 -- How many papers were published per year?"@en ;
+    dcterms:identifier "gcq02-papers-per-year" ;
+    dcterms:requires module:bibliography,
+        module:collection ;
+    dcterms:source "cq/gcq02-papers-per-year.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq03-authors a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ3 -- Who are the authors of a paper, in order?"@en ;
+    dcterms:identifier "gcq03-authors" ;
+    dcterms:requires module:agents ;
+    dcterms:source "cq/gcq03-authors.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq04-abstract-link-oa a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ4 -- Which papers have an abstract, a link (URL / PDF), or are open access?"@en ;
+    dcterms:identifier "gcq04-abstract-link-oa" ;
+    dcterms:requires module:bibliography,
+        module:collection ;
+    dcterms:source "cq/gcq04-abstract-link-oa.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq05-internal-citations a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ5 -- Which papers of the review cite other papers of the review?"@en ;
+    dcterms:identifier "gcq05-internal-citations" ;
+    dcterms:requires module:bibliography,
+        module:citations ;
+    dcterms:source "cq/gcq05-internal-citations.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq06-coauthors a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ6 -- Which authors co-authored papers in the collection?"@en ;
+    dcterms:identifier "gcq06-coauthors" ;
+    dcterms:requires module:agents,
+        module:bibliography ;
+    dcterms:source "cq/gcq06-coauthors.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq07-most-cited a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ7 -- What are the most cited papers of the review?"@en ;
+    dcterms:identifier "gcq07-most-cited" ;
+    dcterms:requires module:bibliography,
+        module:citations ;
+    dcterms:source "cq/gcq07-most-cited.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq08-venues a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ8 -- In which journal (volume, issue, ISSN, publisher) or proceedings / conference was a paper published?"@en ;
+    dcterms:identifier "gcq08-venues" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:venues ;
+    dcterms:source "cq/gcq08-venues.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq11-conference-editions a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ11 -- Which editions of a conference series are represented, and which LPWC conference do they match?"@en ;
+    dcterms:identifier "gcq11-conference-editions" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:collection,
+        module:venues ;
+    dcterms:source "cq/gcq11-conference-editions.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq17-paper-tasks a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ17 -- Which tasks does a paper address?"@en ;
+    dcterms:identifier "gcq17-paper-tasks" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:ml-content ;
+    dcterms:source "cq/gcq17-paper-tasks.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq18-paper-methods-models a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ18 -- Which methods and models does a paper use?"@en ;
+    dcterms:identifier "gcq18-paper-methods-models" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:ml-content ;
+    dcterms:source "cq/gcq18-paper-methods-models.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq19-paper-datasets a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ19 -- Which datasets / benchmarks is a paper evaluated on?"@en ;
+    dcterms:identifier "gcq19-paper-datasets" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:ml-content,
+        module:results ;
+    dcterms:source "cq/gcq19-paper-datasets.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq23-workflow-activities a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ23 (partial, iter9) -- Which activities made the review, by whom and when?"@en ;
+    dcterms:identifier "gcq23-workflow-activities" ;
+    dcterms:requires module:agents,
+        module:workflow ;
+    dcterms:source "cq/gcq23-workflow-activities.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq28-exclusions a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ28 (iter9) -- Which papers were excluded, by whom or which criterion, and why?"@en ;
+    dcterms:identifier "gcq28-exclusions" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:workflow ;
+    dcterms:source "cq/gcq28-exclusions.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq36-campaigns a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ36 (iter9) -- Which annotation campaigns exist, since when, and who took part?"@en ;
+    dcterms:identifier "gcq36-campaigns" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:workflow ;
+    dcterms:source "cq/gcq36-campaigns.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq37-annotated-papers a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ37 -- Which papers were annotated by whom, and which remain unannotated?"@en ;
+    dcterms:identifier "gcq37-annotated-papers" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:collection,
+        module:workflow ;
+    dcterms:source "cq/gcq37-annotated-papers.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq40-automatic-annotations a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ40 (iter9) -- Which annotations were produced automatically, by which agent, with which confidence, and what became of them?"@en ;
+    dcterms:identifier "gcq40-automatic-annotations" ;
+    dcterms:requires module:coding-grid,
+        module:workflow ;
+    dcterms:source "cq/gcq40-automatic-annotations.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq40-pending-proposals a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ40 (iter11, second part) -- Which automatic proposals has no person decided on yet, per collection and dimension?"@en ;
+    dcterms:identifier "gcq40-pending-proposals" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/gcq40-pending-proposals.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq41-validated-papers a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ41 (iter9) -- Which papers were validated, by whom, and which papers are not?"@en ;
+    dcterms:identifier "gcq41-validated-papers" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:workflow ;
+    dcterms:source "cq/gcq41-validated-papers.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq42-decisions-on-annotations a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ42 (iter9) -- Which automatic annotations were accepted, corrected or rejected, by whom, and what is the value in force?"@en ;
+    dcterms:identifier "gcq42-decisions-on-annotations" ;
+    dcterms:requires module:agents,
+        module:coding-grid,
+        module:collection,
+        module:workflow ;
+    dcterms:source "cq/gcq42-decisions-on-annotations.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq50-non-paper-items a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ50 -- Which items of a collection are not papers (software, online resources, reports...), with their licence and version?"@en ;
+    dcterms:identifier "gcq50-non-paper-items" ;
+    dcterms:requires module:bibliography,
+        module:collection ;
+    dcterms:source "cq/gcq50-non-paper-items.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq51-grid-dimensions a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ51 -- Which grid dimensions does a collection use, with which value type, and how many of their values are outside the declaration?"@en ;
+    dcterms:identifier "gcq51-grid-dimensions" ;
+    dcterms:requires module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/gcq51-grid-dimensions.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq52-uninterpretable-tags a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ52 -- Which tags of a collection could not be interpreted by its grid declaration (unknown prefix, unmapped value)?"@en ;
+    dcterms:identifier "gcq52-uninterpretable-tags" ;
+    dcterms:requires module:coding-grid ;
+    dcterms:source "cq/gcq52-uninterpretable-tags.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq53-value-states a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ53 -- For each dimension, how many papers have a value, none, unknown, or not specified?"@en ;
+    dcterms:identifier "gcq53-value-states" ;
+    dcterms:requires module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/gcq53-value-states.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq54-workflow-status a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ54 -- What is the workflow / screening status of the items of each collection?"@en ;
+    dcterms:identifier "gcq54-workflow-status" ;
+    dcterms:requires module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/gcq54-workflow-status.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq61-implication-violations a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ61 -- Which annotations violate the implication rules of the grid (e.g. relation classification without relation extraction)?"@en ;
+    dcterms:identifier "gcq61-implication-violations" ;
+    dcterms:requires module:coding-grid,
+        module:collection,
+        module:workflow ;
+    dcterms:source "cq/gcq61-implication-violations.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq62-members-vs-cited a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ62 -- Which papers are collection members, and which are only cited?"@en ;
+    dcterms:identifier "gcq62-members-vs-cited" ;
+    dcterms:requires module:bibliography,
+        module:citations ;
+    dcterms:source "cq/gcq62-members-vs-cited.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq63-dataset-versions a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ63 -- Which datasets are versions of others, and which results were reported on which version?"@en ;
+    dcterms:identifier "gcq63-dataset-versions" ;
+    dcterms:requires module:agents,
+        module:collection,
+        module:ml-content,
+        module:results ;
+    dcterms:source "cq/gcq63-dataset-versions.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq64-dataset-uses a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ64 -- For a paper, which datasets were used for training, for evaluation, introduced or extended?"@en ;
+    dcterms:identifier "gcq64-dataset-uses" ;
+    dcterms:requires module:agents,
+        module:ml-content,
+        module:results ;
+    dcterms:source "cq/gcq64-dataset-uses.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq76-reported-results a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ76 -- Which results does a paper report (system, its own or a third party's, dataset and version, split, setting, metric, value), from which table, read by which model, kept by whom?"@en ;
+    dcterms:identifier "gcq76-reported-results" ;
+    dcterms:requires module:agents,
+        module:ml-content,
+        module:results,
+        module:workflow ;
+    dcterms:source "cq/gcq76-reported-results.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq77-best-results a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ77 -- What is the best reported score per dataset (or version) and metric, by which system and paper, out of how many results?"@en ;
+    dcterms:identifier "gcq77-best-results" ;
+    dcterms:requires module:agents,
+        module:coding-grid,
+        module:ml-content,
+        module:results ;
+    dcterms:source "cq/gcq77-best-results.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:gcq78-score-scale a sxv:CompetencyQuestion ;
+    dcterms:description "GCQ78 -- Which scores are on another scale than the other scores of the same dataset and metric (a fraction among percentages, or the reverse)?"@en ;
+    dcterms:identifier "gcq78-score-scale" ;
+    dcterms:requires module:agents,
+        module:coding-grid,
+        module:results ;
+    dcterms:source "cq/gcq78-score-scale.rq" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+cq:uca-scores a sxv:CompetencyQuestion ;
+    dcterms:description "UCA-2 -- What are the SciLEx relevance and quality scores and citation counts of the raw collection (top 20 by relevance)?"@en ;
+    dcterms:identifier "uca-scores" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/uca-scores.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:uca-search-matrix a sxv:CompetencyQuestion ;
+    dcterms:description "UCA-1 -- How many papers did each search-term pair (Collect_KW1 ML task x Collect_KW2 CH domain) retrieve?"@en ;
+    dcterms:identifier "uca-search-matrix" ;
+    dcterms:requires module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/uca-search-matrix.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucb-annotator-scores a sxv:CompetencyQuestion ;
+    dcterms:description "UCB-1 -- For each annotator, how many papers were assigned (ANNOT:<initials>), how many did they score, and with which scores?"@en ;
+    dcterms:identifier "ucb-annotator-scores" ;
+    dcterms:requires module:chdo-lifecycle-grid,
+        module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/ucb-annotator-scores.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucb-lifecycle-steps a sxv:CompetencyQuestion ;
+    dcterms:description "UCB-2 -- How many in-scope papers address each lifecycle step, and with which ontologies?"@en ;
+    dcterms:identifier "ucb-lifecycle-steps" ;
+    dcterms:requires module:chdo-lifecycle-grid,
+        module:coding-grid,
+        module:collection ;
+    dcterms:source "cq/ucb-lifecycle-steps.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucc-described-entities a sxv:CompetencyQuestion ;
+    dcterms:description "UCC-1 -- Which entities (tools, methodologies, quality approaches, resources) are described by items of the survey?"@en ;
+    dcterms:identifier "ucc-described-entities" ;
+    dcterms:requires module:coding-grid,
+        module:collection,
+        module:goblin-wg11-survey-grid ;
+    dcterms:source "cq/ucc-described-entities.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucc-entity-links a sxv:CompetencyQuestion ;
+    dcterms:description "UCC-2 -- Which typed links between described entities does the survey record (implementedBy, extends, testedWith, ...)?"@en ;
+    dcterms:identifier "ucc-entity-links" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:collection,
+        module:goblin-wg11-survey-grid ;
+    dcterms:source "cq/ucc-entity-links.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq0.14-task-hierarchy a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ0.14 -- Which annotations violate the task hierarchy (RC or RI without RE)?"@en ;
+    dcterms:identifier "ucd-scq0.14-task-hierarchy" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:ml-content,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-scq0.14-task-hierarchy.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq1.8-systematic-surveys a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ1.8 -- Which surveys follow a systematic methodology (SURVEY_METHODO_BIN:1)?"@en ;
+    dcterms:identifier "ucd-scq1.8-systematic-surveys" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-scq1.8-systematic-surveys.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq2.11-datasets-created a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ2.11 -- Which datasets were introduced by papers of the corpus (DATASET_CREATED)?"@en ;
+    dcterms:identifier "ucd-scq2.11-datasets-created" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:ml-content,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-scq2.11-datasets-created.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq2.2-granularity a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ2.2 -- How many papers are sentence-level, document-level, or both (GRANULARITY)?"@en ;
+    dcterms:identifier "ucd-scq2.2-granularity" ;
+    dcterms:requires module:coding-grid,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-scq2.2-granularity.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq2.6-magnitudes a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ2.6 -- Min / mean / max order of magnitude of documents, sentences, triples, relation types, entities and entity types?"@en ;
+    dcterms:identifier "ucd-scq2.6-magnitudes" ;
+    dcterms:requires module:coding-grid,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-scq2.6-magnitudes.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq3.3-top-datasets a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ3.3 -- Which datasets are used by most papers, and how many distinct datasets are used?"@en ;
+    dcterms:identifier "ucd-scq3.3-top-datasets" ;
+    dcterms:requires module:coding-grid,
+        module:ml-content,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-scq3.3-top-datasets.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq3.9-pretrained-models a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ3.9 -- Which pre-trained models are used, and by how many papers (per year)?"@en ;
+    dcterms:identifier "ucd-scq3.9-pretrained-models" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:ml-content,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-scq3.9-pretrained-models.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq4.1-metrics a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ4.1 -- Which evaluation metrics are reported, and by how many model papers?"@en ;
+    dcterms:identifier "ucd-scq4.1-metrics" ;
+    dcterms:requires module:coding-grid,
+        module:re-slr-grid,
+        module:results ;
+    dcterms:source "cq/ucd-scq4.1-metrics.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq4.2-mixed-versions a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ4.2 -- Which systems report results on more than one version of a dataset family?"@en ;
+    dcterms:identifier "ucd-scq4.2-mixed-versions" ;
+    dcterms:requires module:agents,
+        module:ml-content,
+        module:re-slr-grid,
+        module:results ;
+    dcterms:source "cq/ucd-scq4.2-mixed-versions.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq4.3-result-sources a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ4.3 -- Which datasets have results, on how many systems, and how many results are the reporting paper's own system vs. a third party's?"@en ;
+    dcterms:identifier "ucd-scq4.3-result-sources" ;
+    dcterms:requires module:agents,
+        module:collection,
+        module:ml-content,
+        module:re-slr-grid,
+        module:results ;
+    dcterms:source "cq/ucd-scq4.3-result-sources.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq4.4-saturated a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ4.4 -- Which benchmarks are saturated (best F1 at or above a threshold), and by how many systems?"@en ;
+    dcterms:identifier "ucd-scq4.4-saturated" ;
+    dcterms:requires module:agents,
+        module:coding-grid,
+        module:ml-content,
+        module:re-slr-grid,
+        module:results ;
+    dcterms:source "cq/ucd-scq4.4-saturated.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq4.5-best-per-year a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ4.5 -- How has the best score evolved per year on each dataset (TACRED, DocRED, WebNLG, NYT-10)?"@en ;
+    dcterms:identifier "ucd-scq4.5-best-per-year" ;
+    dcterms:requires module:agents,
+        module:bibliography,
+        module:re-slr-grid,
+        module:results ;
+    dcterms:source "cq/ucd-scq4.5-best-per-year.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-scq4.6-few-shot a sxv:CompetencyQuestion ;
+    dcterms:description "SCQ4.6 -- For few-shot / zero-shot settings, which systems report which setting and score on FewRel, FewRel 2.0, FS-TACRED?"@en ;
+    dcterms:identifier "ucd-scq4.6-few-shot" ;
+    dcterms:requires module:agents,
+        module:ml-content,
+        module:re-slr-grid,
+        module:results ;
+    dcterms:source "cq/ucd-scq4.6-few-shot.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:ucd-workflow-exclusion a sxv:CompetencyQuestion ;
+    dcterms:description "UCD-WF -- Which papers were flagged for exclusion during screening, and which are fully coded?"@en ;
+    dcterms:identifier "ucd-workflow-exclusion" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:re-slr-grid ;
+    dcterms:source "cq/ucd-workflow-exclusion.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:uce-coded-vs-reported a sxv:CompetencyQuestion ;
+    dcterms:description "UCE (Survey2026 grid) -- Which papers are coded as evaluating on a dataset (DATASET_EVAL) but have no reported score on it, and the reverse?"@en ;
+    dcterms:identifier "uce-coded-vs-reported" ;
+    dcterms:requires module:agents,
+        module:coding-grid,
+        module:ml-content,
+        module:results,
+        module:survey2026-grid ;
+    dcterms:source "cq/uce-coded-vs-reported.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:uce-eval-settings a sxv:CompetencyQuestion ;
+    dcterms:description "UCE (Survey2026 grid) -- How many papers per evaluation setting (EVAL_SETTING) and training regime (TRAINING_REGIME)?"@en ;
+    dcterms:identifier "uce-eval-settings" ;
+    dcterms:requires module:coding-grid,
+        module:survey2026-grid ;
+    dcterms:source "cq/uce-eval-settings.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:uce-llm-role-per-year a sxv:CompetencyQuestion ;
+    dcterms:description "UCE (Survey2026 grid) -- What role do large language models play in the papers (LLM_ROLE), per publication year?"@en ;
+    dcterms:identifier "uce-llm-role-per-year" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:survey2026-grid ;
+    dcterms:source "cq/uce-llm-role-per-year.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:uce-paper-types a sxv:CompetencyQuestion ;
+    dcterms:description "UCE (Survey2026 grid) -- How many papers per paper type (PAPER_TYPE) and sub-corpus, and how many of them have reported results?"@en ;
+    dcterms:identifier "uce-paper-types" ;
+    dcterms:requires module:bibliography,
+        module:coding-grid,
+        module:collection,
+        module:results,
+        module:survey2026-grid ;
+    dcterms:source "cq/uce-paper-types.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+cq:uce-train-vs-eval-datasets a sxv:CompetencyQuestion ;
+    dcterms:description "UCE (Survey2026 grid) -- For each dataset, how many papers train on it, evaluate on it, and report scores on it?"@en ;
+    dcterms:identifier "uce-train-vs-eval-datasets" ;
+    dcterms:requires module:agents,
+        module:coding-grid,
+        module:ml-content,
+        module:results,
+        module:survey2026-grid ;
+    dcterms:source "cq/uce-train-vs-eval-datasets.rq" ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+module:core a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/core.ttl" ;
+    dcterms:title "Profile header and module vocabulary"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:chdo-lifecycle-grid a sxv:OntologyModule ;
+    dcterms:requires module:coding-grid,
+        module:ml-content ;
+    dcterms:source "ontology/modules/specific/chdo-lifecycle-grid.ttl" ;
+    dcterms:title "Annotation grid of Cultural Heritage digital-object lifecycle (curated, multi-annotator)"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+module:goblin-wg11-survey-grid a sxv:OntologyModule ;
+    dcterms:requires module:coding-grid,
+        module:ml-content ;
+    dcterms:source "ontology/modules/specific/goblin-wg11-survey-grid.ttl" ;
+    dcterms:title "Annotation grid of GOBLIN WG1.1 survey of knowledge-engineering methods and tools (curated, large grid)"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+module:venues a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/venues.ttl" ;
+    dcterms:title "Venues"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:citations a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/citations.ttl" ;
+    dcterms:title "Citations and citation counts"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:survey2026-grid a sxv:OntologyModule ;
+    dcterms:requires module:coding-grid,
+        module:ml-content ;
+    dcterms:source "ontology/modules/specific/survey2026-grid.ttl" ;
+    dcterms:title "Annotation grid of Survey2026: relation extraction review (SciLEx release of 2026-12-02)"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+module:workflow a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/workflow.ttl" ;
+    dcterms:title "Review workflow and annotation provenance"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:re-slr-grid a sxv:OntologyModule ;
+    dcterms:requires module:coding-grid,
+        module:ml-content ;
+    dcterms:source "ontology/modules/specific/re-slr-grid.ttl" ;
+    dcterms:title "Annotation grid of SciLEx systematic literature review on Relation Extraction"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+
+module:results a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/results.ttl" ;
+    dcterms:title "Reported results"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:collection a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/collection.ttl" ;
+    dcterms:title "Collection and its provenance"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:ml-content a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/ml-content.ttl" ;
+    dcterms:title "Machine-learning content"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:agents a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/agents.ttl" ;
+    dcterms:title "Agents and roles"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:bibliography a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/bibliography.ttl" ;
+    dcterms:title "Bibliographic records"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+module:coding-grid a sxv:OntologyModule ;
+    dcterms:source "ontology/modules/general/coding-grid.ttl" ;
+    dcterms:title "Coding grid"@en ;
+    sxv:moduleLevel sxv:GeneralLevel .
+

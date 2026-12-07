@@ -1,0 +1,93 @@
+{
+  "$comment": "Module plan of the profile (iter12). Each term of ontology/scilex-lpwc-ap.ttl belongs to exactly one general module: 'terms' lists prefixed names, '*' is a wildcard, an exact name wins over a wildcard. scripts/ontology_modules.py fails when a term is unclaimed or claimed twice. Specific modules are not listed here: there is one per review grid, generated from mappings/collections/<slug>.json.",
+  "header_module": "core",
+  "grid_requires": ["coding-grid", "ml-content"],
+  "modules": [
+    {
+      "id": "core",
+      "title": "Profile header and module vocabulary",
+      "description": "The profile's ontology header, the terms that describe the profile itself (modules, levels, competency questions) and the flag of usage-inferred declarations.",
+      "terms": ["sxv:OntologyModule", "sxv:moduleLevel", "sxv:ModuleLevels", "sxv:GeneralLevel", "sxv:SpecificLevel",
+                "sxv:CompetencyQuestion", "sxv:declarationInferred", "dcterms:requires", "dcterms:hasPart"]
+    },
+    {
+      "id": "bibliography",
+      "title": "Bibliographic records",
+      "description": "Papers and other items of a corpus, their embodiments and identifiers (OpenCitations Data Model on FaBiO, FRBR, PRISM, DataCite).",
+      "terms": ["fabio:Expression", "fabio:JournalArticle", "fabio:ProceedingsPaper", "fabio:BookChapter", "fabio:ReportDocument",
+                "fabio:ComputerProgram", "fabio:WebContent", "fabio:Manifestation", "fabio:DigitalManifestation",
+                "fabio:hasShortTitle", "fabio:hasAccessDate", "fabio:*",
+                "frbr:embodiment", "frbr:exemplar",
+                "dcterms:title", "dcterms:abstract", "dcterms:date", "dcterms:language", "dcterms:rights", "dcterms:format",
+                "dcterms:identifier", "dcterms:description",
+                "prism:publicationDate", "prism:pageRange", "prism:startingPage", "prism:endingPage", "prism:versionIdentifier",
+                "datacite:*", "literal:hasLiteralValue", "lpwc:paper"]
+    },
+    {
+      "id": "agents",
+      "title": "Agents and roles",
+      "description": "People and organisations, and the roles they hold on an item (author, editor, publisher) with their order (PRO, FOAF).",
+      "terms": ["foaf:Person", "foaf:Organization", "foaf:familyName", "foaf:givenName", "foaf:name",
+                "pro:*", "oco:hasNext", "sxv:position"]
+    },
+    {
+      "id": "citations",
+      "title": "Citations and citation counts",
+      "description": "Citation links between items and global citation counts with their source (CiTO, C4O).",
+      "terms": ["cito:*", "c4o:*"]
+    },
+    {
+      "id": "venues",
+      "title": "Venues",
+      "description": "Journals, proceedings, books, book series, conference series and their editions, with the chain from a paper to its venue.",
+      "terms": ["fabio:Journal", "fabio:AcademicProceedings", "fabio:Book", "fabio:BookSeries", "frbr:partOf", "dcterms:isPartOf",
+                "prism:volume", "prism:issueIdentifier", "prism:number",
+                "lpwc:conference", "lpwcp:hasConference", "bibo:*", "sxv:eventPlace"]
+    },
+    {
+      "id": "collection",
+      "title": "Collection and its provenance",
+      "description": "The collection as a dataset, its sub-corpora, the membership of its items, and what the knowledge graph was derived from and conforms to (DCAT, VoID, PROV).",
+      "terms": ["dcat:*", "void:*", "dcterms:conformsTo", "dcterms:source", "prov:Entity", "prov:wasDerivedFrom"]
+    },
+    {
+      "id": "coding-grid",
+      "title": "Coding grid",
+      "description": "The annotation grid of a review in SKOS: dimensions as concept schemes, codes as concepts, value types, value hierarchy and implication rules, out-of-grid values, and who writes the tags of a scheme.",
+      "terms": ["skos:*", "dcterms:subject", "dcterms:type",
+                "sxv:ValueType", "sxv:valueType", "sxv:BinaryValues", "sxv:ClosedValues", "sxv:MagnitudeValues",
+                "sxv:IntegerValues", "sxv:OpenValues", "sxv:OutOfGridValue", "sxv:implies",
+                "sxv:TagOrigins", "sxv:ScilexTags", "sxv:EnrichmentTags", "sxv:GridTags", "sxv:WorkflowTags", "sxv:ProposalTags"]
+    },
+    {
+      "id": "ml-content",
+      "title": "Machine-learning content",
+      "description": "Tasks, datasets, models and methods of the papers (Linked Papers With Code), what a paper does with a dataset (evaluates on, trains on, introduces) and the lineage between datasets.",
+      "terms": ["lpwc:task", "lpwc:dataset", "lpwc:model", "lpwc:method",
+                "lpwcp:hasTask", "lpwcp:usesDataset", "lpwcp:hasModel", "lpwcp:hasMethod", "lpwcp:introducedBy",
+                "lpwcp:hasVariant", "sxv:evaluatesOn", "sxv:trainsOn",
+                "prov:wasRevisionOf", "dcterms:isVersionOf"]
+    },
+    {
+      "id": "workflow",
+      "title": "Review workflow and annotation provenance",
+      "description": "Who did what in a review: annotation campaigns, automatic proposals and the decisions taken on them, validation, screening, exclusions and journal activities (PROV, Web Annotation).",
+      "terms": ["oa:*", "prov:Activity", "prov:SoftwareAgent", "prov:used", "prov:wasAssociatedWith", "prov:wasGeneratedBy",
+                "prov:wasAttributedTo", "prov:startedAtTime", "prov:endedAtTime", "prov:atTime", "prov:generated",
+                "prov:Agent", "prov:wasInfluencedBy",
+                "dcterms:creator", "dcterms:created",
+                "sxv:AnnotationCampaign", "sxv:WorkflowActivity", "sxv:activityType", "sxv:confidence",
+                "sxv:assignedAnnotator", "sxv:criterion", "sxv:WorkflowStatuses", "sxv:Accepted", "sxv:Corrected",
+                "sxv:Rejected", "sxv:Validated", "sxv:Include", "sxv:Exclude", "sxv:Maybe", "sxv:Excluded"]
+    },
+    {
+      "id": "results",
+      "title": "Reported results",
+      "description": "The scores the papers report (Linked Papers With Code evaluation model): evaluation, system, dataset or dataset version, split, setting, metric and value, and the table a score was read from.",
+      "terms": ["lpwc:evaluation", "lpwc:evaluationresult", "lpwcp:hasEvaluation", "lpwcp:hasEvaluationResult",
+                "lpwcp:hasDataset", "lpwcp:metricName", "lpwcp:metricValue",
+                "sxv:proposedSystem", "sxv:datasetSplit", "sxv:evaluationSetting", "sxv:sourceTable", "sxv:tableKind",
+                "sxv:sourceCaption", "sxv:sourceRowLabel", "sxv:sourceColumnLabel", "sxv:sourceCell", "sxv:metric"]
+    }
+  ]
+}

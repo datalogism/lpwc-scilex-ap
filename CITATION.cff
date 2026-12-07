@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this profile, please cite it as below."
+title: "scilex-lpwc-ap"
+abstract: "SciLEx-AP: a general application profile of Linked Papers With Code and OpenCitations/SPAR for describing literature collections gathered with SciLEx, developed and validated iteration by iteration with X-DigCheck."
+license: "CC-BY-4.0"
+repository-code: "https://codeberg.org/cringwald/scilex-lpwc-ap"
+authors:
+  - family-names: "Ringwald"
+    given-names: "Celian"
+    affiliation: "University of Bologna"
+    email: "celian.ringwald@unibo.it"
+keywords:
+  - ontology
+  - application profile
+  - Linked Papers With Code
+  - SciLEx

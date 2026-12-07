@@ -1,0 +1,135 @@
+# scilex-lpwc-ap -- iteration 1 -- hand-written SHACL shapes, SPECIFIC level:
+# use case UCD, the SciLEx systematic review on relation extraction
+# (raw_data/SciLex_RE_SystLitReview.bib, coding grid of cq/specific/ucd_re_review_scq.md).
+#
+# These shapes encode the review's coding grid (dimensions, value types, implication
+# rules, completeness of coding), not the application profile. They complement the
+# general shapes in ../general/. All are warnings: they report annotation-quality
+# issues for the review team, they do not make the export invalid.
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix lpwcp:   <https://linkedpaperswithcode.com/property/> .
+@prefix sxsh:    <https://w3id.org/scilex/ap/lpwc/shapes#> .
+@prefix ucd:     <https://w3id.org/scilex/ap/lpwc/shapes/ucd#> .
+
+sxsh: sh:declare
+    [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+    [ sh:prefix "skos"    ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+    [ sh:prefix "lpwcp"   ; sh:namespace "https://linkedpaperswithcode.com/property/"^^xsd:anyURI ] ,
+    [ sh:prefix "coding"  ; sh:namespace "https://w3id.org/scilex/data/re-slr/coding/"^^xsd:anyURI ] .
+
+# ---------------------------------------------------------------------------
+# Tag grammar: every tag must be interpretable by the grid
+# ---------------------------------------------------------------------------
+
+ucd:InterpretableTagShape
+    a sh:NodeShape ;
+    rdfs:label "UCD: tags interpretable by the coding grid"@en ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Tag {?tag} could not be interpreted by the UCD grid (unknown prefix, or fragment of a value containing commas)." ;
+        sh:prefixes sxsh: ;
+        sh:select """
+            SELECT $this ?tag WHERE {
+              $this skos:inScheme coding:UNPARSED ; skos:notation ?tag .
+            }""" ] .
+
+# ---------------------------------------------------------------------------
+# Value types per dimension (ORSD UCR4 / UCR5)
+# ---------------------------------------------------------------------------
+
+ucd:BinaryDimensionShape
+    a sh:NodeShape ;
+    rdfs:label "UCD: *_BIN dimensions are 0 / 1 / unknown / not specified"@en ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value {?value} of binary dimension {?scheme} is not 0, 1, ? or NSP." ;
+        sh:prefixes sxsh: ;
+        sh:select """
+            SELECT $this ?scheme ?value WHERE {
+              $this skos:inScheme ?scheme ; skos:prefLabel ?value .
+              FILTER (STRENDS(STR(?scheme), "_BIN"))
+              FILTER (!REGEX(STR($this), "/(0|1|unknown|not-specified)$"))
+            }""" ] .
+
+ucd:OrderOfMagnitudeShape
+    a sh:NodeShape ;
+    rdfs:label "UCD: NB* dimensions are orders of magnitude (10^k) or counts"@en ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value {?value} of count dimension {?scheme} is neither 10^k, an integer, ?, NSP nor None." ;
+        sh:prefixes sxsh: ;
+        sh:select """
+            SELECT $this ?scheme ?value WHERE {
+              $this skos:inScheme ?scheme ; skos:prefLabel ?value .
+              FILTER (STRSTARTS(STR(?scheme), "https://w3id.org/scilex/data/re-slr/coding/NB"))
+              FILTER (!REGEX(STR($this), "/(1e[0-9]+|[0-9]+|unknown|not-specified|none)$"))
+            }""" ] .
+
+ucd:GranularityValuesShape
+    a sh:NodeShape ;
+    rdfs:label "UCD: GRANULARITY is Sentences or Document"@en ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "GRANULARITY value {?value} is outside the closed list (Sentences, Document, ?, NSP)." ;
+        sh:prefixes sxsh: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this skos:inScheme coding:GRANULARITY ; skos:prefLabel ?value .
+              FILTER (!REGEX(STR($this), "/(sentences|document|unknown|not-specified)$"))
+            }""" ] .
+
+# ---------------------------------------------------------------------------
+# Implication rules between TASK values (ORSD UCR20: RI / RC are sub-tasks of RE)
+# ---------------------------------------------------------------------------
+
+ucd:TaskImplicationShape
+    a sh:NodeShape ;
+    rdfs:label "UCD: relation identification / classification imply relation extraction"@en ;
+    sh:targetSubjectsOf lpwcp:hasTask ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Paper coded with TASK {?sub} but not with a relation-extraction task (Relationextraction / EndToEndRE)." ;
+        sh:prefixes sxsh: ;
+        sh:select """
+            SELECT $this ?sub WHERE {
+              VALUES ?subTask { coding:TASK\\/relationclassif coding:TASK\\/relationidentification }
+              $this lpwcp:hasTask ?subTask .
+              ?subTask skos:prefLabel ?sub .
+              FILTER NOT EXISTS {
+                VALUES ?re { coding:TASK\\/relationextraction coding:TASK\\/endtoendre }
+                $this lpwcp:hasTask ?re }
+            }""" ] .
+
+# ---------------------------------------------------------------------------
+# Completeness of coding for papers marked DONE
+# ---------------------------------------------------------------------------
+
+ucd:DonePaperCodedShape
+    a sh:NodeShape ;
+    rdfs:label "UCD: papers marked DONE are coded on the core dimensions"@en ;
+    sh:targetSubjectsOf dcterms:subject ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Paper marked DONE has no value for dimension {?dim}." ;
+        sh:prefixes sxsh: ;
+        sh:select """
+            SELECT $this ?dim WHERE {
+              $this dcterms:subject coding:WORKFLOW\\/done .
+              VALUES (?dim ?scheme) { ("TASK" coding:TASK) ("GRANULARITY" coding:GRANULARITY) ("LANG" coding:LANG) }
+              FILTER NOT EXISTS { $this dcterms:subject ?c . ?c skos:inScheme ?scheme }
+            }""" ] .

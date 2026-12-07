@@ -1,0 +1,39 @@
+# SCQ0.14 -- Which annotations violate the task hierarchy (RC or RI without RE)?
+#
+# Expected result: papers coded RelationClassif / RelationIdentification without a relation-extraction task
+# (same rule as shapes/manual/specific/ucd-re-review.shapes.ttl, ucd:TaskImplicationShape)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?paper ?title (GROUP_CONCAT(DISTINCT ?sub; separator=", ") AS ?subTasks)
+WHERE {
+  VALUES ?subTask { coding:TASK\/relationclassif coding:TASK\/relationidentification }
+  ?paper lpwcp:hasTask ?subTask ; dcterms:title ?title .
+  ?subTask skos:prefLabel ?sub .
+  FILTER NOT EXISTS {
+    VALUES ?re { coding:TASK\/relationextraction coding:TASK\/endtoendre }
+    ?paper lpwcp:hasTask ?re }
+}
+GROUP BY ?paper ?title
+ORDER BY ?title

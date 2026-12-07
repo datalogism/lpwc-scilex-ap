@@ -1,0 +1,94 @@
+{
+  "$schema": "../collection-profile.schema.json",
+  "schemaVersion": 1,
+  "slug": "re-slr",
+  "use_case": "UCD",
+  "source": "SciLex_RE_SystLitReview.bib",
+  "title": "SciLEx systematic literature review on Relation Extraction",
+  "description": "Completed systematic review of relation extraction (2019-2024): bibliographic records, citation links and the review coding grid.",
+  "extends": [
+    "_scilex-defaults"
+  ],
+  "tags": {
+    "dimensions": [
+      {
+        "name": "TASK",
+        "origin": "grid",
+        "lpwc": "task"
+      },
+      {
+        "name": "DATASET",
+        "origin": "grid",
+        "lpwc": "dataset"
+      },
+      {
+        "name": "DATASET_CREATED",
+        "origin": "grid",
+        "lpwc": "introducedBy",
+        "target": "DATASET"
+      },
+      {
+        "name": "PTM",
+        "origin": "grid",
+        "lpwc": "model"
+      },
+      {
+        "name": "MODEL",
+        "origin": "grid",
+        "lpwc": "model"
+      },
+      {
+        "name": "ARCHI",
+        "origin": "grid",
+        "lpwc": "method"
+      },
+      "LANG",
+      "GRANULARITY",
+      "SOURCE",
+      "DOMAIN",
+      "INPUT",
+      "LEARNINGMETHOD",
+      "DATASETSPLIT",
+      "DATATYPEPROP",
+      "NBTYPEREL",
+      "NBTYPEENTITY",
+      "NBDATASET",
+      "NBENTITY",
+      "NBTRIPLES",
+      "NBDOC",
+      "NBSENT",
+      "NBMODEL",
+      "MANUALANNOTATION",
+      "USE_NER",
+      "BENCHMARKTYPE",
+      "SELECTIONMETHOD",
+      "SYNTHGENERATION_BIN",
+      "OBJECTPROPERTIES_BIN",
+      "USENEGATIVEEXAMPLE_BIN",
+      "COSTEVAL_BIN",
+      "DECODINGMETHOD_BIN",
+      "LINEARIZEDGRAPH_BIN",
+      "LOSSUPDATE_BIN",
+      "SURVEY_METHODO_BIN"
+    ],
+    "dimension_patterns": [],
+    "dimension_aliases": {
+      "TASL": "TASK",
+      "DATSET": "DATASET",
+      "DARASET": "DATASET"
+    },
+    "slash_form": true,
+    "plain": {
+      "WORKFLOW": [
+        "DONE",
+        "TO_EXCLUDE?",
+        "EXAMPLE",
+        "STAR",
+        "TOCKECH",
+        "FILTER_STEP",
+        "2026",
+        "⚠️ INVALID DOI"
+      ]
+    }
+  }
+}

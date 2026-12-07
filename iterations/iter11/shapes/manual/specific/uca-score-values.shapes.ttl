@@ -1,0 +1,32 @@
+# scilex-lpwc-ap -- iteration 3 -- SHACL, SPECIFIC level: use case UCA (INFINITY T8.4 tools,
+# raw SciLEx collection, profile mappings/collections/t84-tools.json). Warning for the collection owner.
+# SciLEx-generated scores (REL_SCORE, QUALI_SCORE) and citation counts (CITAT) are numbers.
+# One targeted node shape per file; the SPARQL reads only the focus node's own triples.
+# No VALUES clause (forbidden in SHACL-SPARQL constraints); full IRIs, not escaped prefixed names.
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix uca:  <https://w3id.org/scilex/ap/lpwc/shapes/uca#> .
+
+uca: sh:declare
+    [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+
+uca:ScoreValueShape
+    a sh:NodeShape ;
+    rdfs:label "UCA: SciLEx scores and citation counts are numeric"@en ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value {?value} of {?scheme} is not a number." ;
+        sh:prefixes uca: ;
+        sh:select """
+            SELECT $this ?scheme ?value WHERE {
+              $this skos:inScheme ?scheme ; skos:prefLabel ?value .
+              FILTER (?scheme IN (<https://w3id.org/scilex/data/t84-tools/coding/REL_SCORE>,
+                                  <https://w3id.org/scilex/data/t84-tools/coding/QUALI_SCORE>,
+                                  <https://w3id.org/scilex/data/t84-tools/coding/CITAT>))
+              FILTER (!REGEX(STR(?value), "^[0-9]+([.][0-9]+)?$"))
+            }""" ] .

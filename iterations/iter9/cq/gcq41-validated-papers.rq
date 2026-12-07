@@ -1,0 +1,31 @@
+# GCQ41 (iter9) -- Which papers were validated, by whom, and which papers are not?
+#
+# Expected result: (validator, papers) rows, plus "(not validated)" with the papers of the
+#   collection that carry codes but no validation (oa:Annotation, oa:assessing, body
+#   sxv:Validated, target the paper; ORSD AR12).
+
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+
+SELECT ?validator (COUNT(DISTINCT ?paper) AS ?papers)
+WHERE {
+  {
+    ?v oa:hasBody sxv:Validated ; oa:hasTarget ?paper ; dcterms:creator ?a .
+    OPTIONAL { ?a foaf:name ?n }
+    BIND (COALESCE(?n, STR(?a)) AS ?validator)
+  } UNION {
+    ?paper a lpwc:paper .
+    FILTER EXISTS { ?an oa:hasTarget ?paper ; oa:motivatedBy oa:classifying }
+    FILTER NOT EXISTS { ?v oa:hasBody sxv:Validated ; oa:hasTarget ?paper }
+    BIND ("(not validated)" AS ?validator)
+  }
+}
+GROUP BY ?validator
+ORDER BY DESC(?papers)

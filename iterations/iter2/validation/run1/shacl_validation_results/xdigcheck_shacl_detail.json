@@ -1,0 +1,311 @@
+[
+ {
+  "file": "agent-role.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#AgentRoleShape",
+  "target_class": "http://purl.org/spar/pro/RoleInTime",
+  "status": "pass",
+  "instances": 1224,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "citation-count.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitationCountShape",
+  "target_class": "http://purl.org/spar/c4o/GlobalCitationCount",
+  "status": "pass",
+  "instances": 210,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "cited-work.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitedWorkShape",
+  "target_class": "http://purl.org/spar/fabio/Expression",
+  "status": "pass",
+  "instances": 6047,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "coding-concept.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CodingConceptShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "fail",
+  "instances": 799,
+  "violations_counted_by_xdc": 14,
+  "results": [
+   {
+    "source_shape": "n6bb2d6a246e240a28177d5f9b1fd7a40b3",
+    "path": "http://www.w3.org/2004/02/skos/core#notation",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "A coding value keeps the raw tag spelling(s) it was built from.",
+    "count": 14
+   }
+  ]
+ },
+ {
+  "file": "collection-item.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CollectionItemShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "pass",
+  "instances": 210,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "conference.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ConferenceShape",
+  "target_class": "https://linkedpaperswithcode.com/class/conference",
+  "status": "fail",
+  "instances": 72,
+  "violations_counted_by_xdc": 0,
+  "results": [
+   {
+    "source_shape": "nf27d7d235a8f4454bc2e26177ece8f3bb3",
+    "path": "https://w3id.org/scilex/vocab#eventPlace",
+    "severity": "Warning",
+    "component": "MaxCountConstraintComponent",
+    "message": "Several places for one conference: its eventtitle probably names more than one event (e.g. 'Findings 2021').",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "embodiment.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#EmbodimentShape",
+  "target_class": "http://purl.org/spar/fabio/Manifestation",
+  "status": "pass",
+  "instances": 210,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "identifier.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#IdentifierShape",
+  "target_class": "http://purl.org/spar/datacite/Identifier",
+  "status": "pass",
+  "instances": 6269,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "kg-dataset.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#KGDatasetShape",
+  "target_class": "http://www.w3.org/ns/dcat#Dataset",
+  "status": "pass",
+  "instances": 1,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/task",
+  "status": "pass",
+  "instances": 51,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/dataset",
+  "status": "pass",
+  "instances": 190,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/model",
+  "status": "pass",
+  "instances": 87,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/method",
+  "status": "pass",
+  "instances": 94,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "organization.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#OrganizationShape",
+  "target_class": "http://xmlns.com/foaf/0.1/Organization",
+  "status": "pass",
+  "instances": 21,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "person.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#PersonShape",
+  "target_class": "http://xmlns.com/foaf/0.1/Person",
+  "status": "pass",
+  "instances": 798,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "venue-book.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#BookShape",
+  "target_class": "http://purl.org/spar/fabio/Book",
+  "status": "pass",
+  "instances": 1,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "venue-journal.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#JournalShape",
+  "target_class": "http://purl.org/spar/fabio/Journal",
+  "status": "pass",
+  "instances": 25,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "venue-proceedings.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ProceedingsShape",
+  "target_class": "http://purl.org/spar/fabio/AcademicProceedings",
+  "status": "pass",
+  "instances": 63,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-binary-dimension.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "fail",
+  "instances": 799,
+  "violations_counted_by_xdc": 0,
+  "results": [
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value <triplet>s<subj> o <obj> p <subj>... of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value JsonData of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value HeadEntity: s TailEntity: o Relation:p of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value (entytyType: s, (r:o),...) of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value None of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value Subject: s Object: o Relation: p of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value [s]s[r]p[o]... of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value (s,p,o) of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value p(s,o) p(s,o) of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "ucd-done-paper-coded.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#DonePaperCodedShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "fail",
+  "instances": 210,
+  "violations_counted_by_xdc": 0,
+  "validation_failure": "A SPARQL Constraint must not contain a VALUES clause.",
+  "results": []
+ },
+ {
+  "file": "ucd-granularity-values.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#GranularityValuesShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 799,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-interpretable-tag.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#InterpretableTagShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 799,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-order-of-magnitude.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#OrderOfMagnitudeShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 799,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-task-implication.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "fail",
+  "instances": 210,
+  "violations_counted_by_xdc": 0,
+  "validation_failure": "A SPARQL Constraint must not contain a VALUES clause.",
+  "results": []
+ }
+]

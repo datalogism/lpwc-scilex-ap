@@ -1,0 +1,37 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Build / release artifacts
+dist/
+build/
+*.log
+
+# Secrets / local config
+.env
+.env.local
+*.local
+
+# cached source ontologies (build_ontology.py)
+iterations/*/ontology/scripts/.cache/
+
+# local git mirror for X-DigCheck (scripts/xdc_publish.sh)
+.xdc/
+.xdc-*.log

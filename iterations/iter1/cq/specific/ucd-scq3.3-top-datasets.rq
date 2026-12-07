@@ -1,0 +1,34 @@
+# SCQ3.3 -- Which datasets are used by most papers, and how many distinct datasets are used?
+#
+# Expected result: dataset label + number of papers using it, descending (e.g. FewRel, ACE2005, TACRED, NYT, DocRED)
+# Covers: lpwc:dataset concepts, merged spelling variants (skos:altLabel)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?dataset ?label (COUNT(DISTINCT ?paper) AS ?papers) (GROUP_CONCAT(DISTINCT ?variant; separator=" | ") AS ?spellings)
+WHERE {
+  ?paper lpwcp:usesDataset ?dataset .
+  ?dataset skos:prefLabel ?label .
+  OPTIONAL { ?dataset skos:altLabel ?variant }
+}
+GROUP BY ?dataset ?label
+ORDER BY DESC(?papers)
+LIMIT 25

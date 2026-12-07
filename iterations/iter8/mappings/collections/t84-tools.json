@@ -1,0 +1,24 @@
+{
+  "$schema": "../collection-profile.schema.json",
+  "schemaVersion": 1,
+  "slug": "t84-tools",
+  "use_case": "UCA",
+  "source": "8.4Tools.bib",
+  "survey": "8.4Tools.survey.json",
+  "title": "INFINITY T8.4 tools: machine-learning tasks for Cultural Heritage (raw SciLEx collection)",
+  "description": "Raw SciLEx output, enriched but not screened: a search matrix of ML task terms x Cultural Heritage domains, with SciLEx relevance / quality scores and sparse Papers-with-Code enrichment.",
+  "extends": [
+    "_scilex-defaults"
+  ],
+  "tags": {
+    "dimensions": [],
+    "dimension_patterns": [],
+    "dimension_aliases": {},
+    "slash_form": false,
+    "plain": {
+      "CONTRIBUTION": [
+        "DATASET"
+      ]
+    }
+  }
+}

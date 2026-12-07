@@ -1,0 +1,783 @@
+{
+ "profile_version": "0.12.0 (iteration 12)",
+ "modules": [
+  {
+   "id": "core",
+   "level": "general",
+   "title": "Profile header and module vocabulary",
+   "terms": 9
+  },
+  {
+   "id": "bibliography",
+   "level": "general",
+   "title": "Bibliographic records",
+   "terms": 35
+  },
+  {
+   "id": "agents",
+   "level": "general",
+   "title": "Agents and roles",
+   "terms": 14
+  },
+  {
+   "id": "citations",
+   "level": "general",
+   "title": "Citations and citation counts",
+   "terms": 6
+  },
+  {
+   "id": "venues",
+   "level": "general",
+   "title": "Venues",
+   "terms": 14
+  },
+  {
+   "id": "collection",
+   "level": "general",
+   "title": "Collection and its provenance",
+   "terms": 7
+  },
+  {
+   "id": "coding-grid",
+   "level": "general",
+   "title": "Coding grid",
+   "terms": 25
+  },
+  {
+   "id": "ml-content",
+   "level": "general",
+   "title": "Machine-learning content",
+   "terms": 14
+  },
+  {
+   "id": "workflow",
+   "level": "general",
+   "title": "Review workflow and annotation provenance",
+   "terms": 35
+  },
+  {
+   "id": "results",
+   "level": "general",
+   "title": "Reported results",
+   "terms": 17
+  },
+  {
+   "id": "chdo-lifecycle-grid",
+   "level": "specific",
+   "collection": "chdo-lifecycle",
+   "dimensions": 11
+  },
+  {
+   "id": "goblin-wg11-survey-grid",
+   "level": "specific",
+   "collection": "goblin-wg11-survey",
+   "dimensions": 51
+  },
+  {
+   "id": "re-slr-grid",
+   "level": "specific",
+   "collection": "re-slr",
+   "dimensions": 35
+  },
+  {
+   "id": "survey2026-grid",
+   "level": "specific",
+   "collection": "survey2026",
+   "dimensions": 90
+  }
+ ],
+ "cqs": [
+  {
+   "id": "gcq01-papers",
+   "file": "cq/gcq01-papers.rq",
+   "level": "general",
+   "question": "GCQ1 -- Which papers belong to each collection, with their type, publication year and DOI?",
+   "modules": [
+    "bibliography",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq02-papers-per-year",
+   "file": "cq/gcq02-papers-per-year.rq",
+   "level": "general",
+   "question": "GCQ2 -- How many papers were published per year?",
+   "modules": [
+    "bibliography",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq03-authors",
+   "file": "cq/gcq03-authors.rq",
+   "level": "general",
+   "question": "GCQ3 -- Who are the authors of a paper, in order?",
+   "modules": [
+    "agents"
+   ]
+  },
+  {
+   "id": "gcq04-abstract-link-oa",
+   "file": "cq/gcq04-abstract-link-oa.rq",
+   "level": "general",
+   "question": "GCQ4 -- Which papers have an abstract, a link (URL / PDF), or are open access?",
+   "modules": [
+    "bibliography",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq05-internal-citations",
+   "file": "cq/gcq05-internal-citations.rq",
+   "level": "general",
+   "question": "GCQ5 -- Which papers of the review cite other papers of the review?",
+   "modules": [
+    "bibliography",
+    "citations"
+   ]
+  },
+  {
+   "id": "gcq06-coauthors",
+   "file": "cq/gcq06-coauthors.rq",
+   "level": "general",
+   "question": "GCQ6 -- Which authors co-authored papers in the collection?",
+   "modules": [
+    "agents",
+    "bibliography"
+   ]
+  },
+  {
+   "id": "gcq07-most-cited",
+   "file": "cq/gcq07-most-cited.rq",
+   "level": "general",
+   "question": "GCQ7 -- What are the most cited papers of the review?",
+   "modules": [
+    "bibliography",
+    "citations"
+   ]
+  },
+  {
+   "id": "gcq08-venues",
+   "file": "cq/gcq08-venues.rq",
+   "level": "general",
+   "question": "GCQ8 -- In which journal (volume, issue, ISSN, publisher) or proceedings / conference was a paper published?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "venues"
+   ]
+  },
+  {
+   "id": "gcq11-conference-editions",
+   "file": "cq/gcq11-conference-editions.rq",
+   "level": "general",
+   "question": "GCQ11 -- Which editions of a conference series are represented, and which LPWC conference do they match?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "collection",
+    "venues"
+   ]
+  },
+  {
+   "id": "gcq17-paper-tasks",
+   "file": "cq/gcq17-paper-tasks.rq",
+   "level": "general",
+   "question": "GCQ17 -- Which tasks does a paper address?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "ml-content"
+   ]
+  },
+  {
+   "id": "gcq18-paper-methods-models",
+   "file": "cq/gcq18-paper-methods-models.rq",
+   "level": "general",
+   "question": "GCQ18 -- Which methods and models does a paper use?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "ml-content"
+   ]
+  },
+  {
+   "id": "gcq19-paper-datasets",
+   "file": "cq/gcq19-paper-datasets.rq",
+   "level": "general",
+   "question": "GCQ19 -- Which datasets / benchmarks is a paper evaluated on?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "ml-content",
+    "results"
+   ]
+  },
+  {
+   "id": "gcq23-workflow-activities",
+   "file": "cq/gcq23-workflow-activities.rq",
+   "level": "general",
+   "question": "GCQ23 (partial, iter9) -- Which activities made the review, by whom and when?",
+   "modules": [
+    "agents",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq28-exclusions",
+   "file": "cq/gcq28-exclusions.rq",
+   "level": "general",
+   "question": "GCQ28 (iter9) -- Which papers were excluded, by whom or which criterion, and why?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq36-campaigns",
+   "file": "cq/gcq36-campaigns.rq",
+   "level": "general",
+   "question": "GCQ36 (iter9) -- Which annotation campaigns exist, since when, and who took part?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq37-annotated-papers",
+   "file": "cq/gcq37-annotated-papers.rq",
+   "level": "general",
+   "question": "GCQ37 -- Which papers were annotated by whom, and which remain unannotated?",
+   "modules": [
+    "bibliography",
+    "coding-grid",
+    "collection",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq40-automatic-annotations",
+   "file": "cq/gcq40-automatic-annotations.rq",
+   "level": "general",
+   "question": "GCQ40 (iter9) -- Which annotations were produced automatically, by which agent, with which confidence, and what became of them?",
+   "modules": [
+    "coding-grid",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq40-pending-proposals",
+   "file": "cq/gcq40-pending-proposals.rq",
+   "level": "general",
+   "question": "GCQ40 (iter11, second part) -- Which automatic proposals has no person decided on yet, per collection and dimension?",
+   "modules": [
+    "bibliography",
+    "coding-grid",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq41-validated-papers",
+   "file": "cq/gcq41-validated-papers.rq",
+   "level": "general",
+   "question": "GCQ41 (iter9) -- Which papers were validated, by whom, and which papers are not?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq42-decisions-on-annotations",
+   "file": "cq/gcq42-decisions-on-annotations.rq",
+   "level": "general",
+   "question": "GCQ42 (iter9) -- Which automatic annotations were accepted, corrected or rejected, by whom, and what is the value in force?",
+   "modules": [
+    "agents",
+    "coding-grid",
+    "collection",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq50-non-paper-items",
+   "file": "cq/gcq50-non-paper-items.rq",
+   "level": "general",
+   "question": "GCQ50 -- Which items of a collection are not papers (software, online resources, reports...), with their licence and version?",
+   "modules": [
+    "bibliography",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq51-grid-dimensions",
+   "file": "cq/gcq51-grid-dimensions.rq",
+   "level": "general",
+   "question": "GCQ51 -- Which grid dimensions does a collection use, with which value type, and how many of their values are outside the declaration?",
+   "modules": [
+    "coding-grid",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq52-uninterpretable-tags",
+   "file": "cq/gcq52-uninterpretable-tags.rq",
+   "level": "general",
+   "question": "GCQ52 -- Which tags of a collection could not be interpreted by its grid declaration (unknown prefix, unmapped value)?",
+   "modules": [
+    "coding-grid"
+   ]
+  },
+  {
+   "id": "gcq53-value-states",
+   "file": "cq/gcq53-value-states.rq",
+   "level": "general",
+   "question": "GCQ53 -- For each dimension, how many papers have a value, none, unknown, or not specified?",
+   "modules": [
+    "coding-grid",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq54-workflow-status",
+   "file": "cq/gcq54-workflow-status.rq",
+   "level": "general",
+   "question": "GCQ54 -- What is the workflow / screening status of the items of each collection?",
+   "modules": [
+    "coding-grid",
+    "collection"
+   ]
+  },
+  {
+   "id": "gcq61-implication-violations",
+   "file": "cq/gcq61-implication-violations.rq",
+   "level": "general",
+   "question": "GCQ61 -- Which annotations violate the implication rules of the grid (e.g. relation classification without relation extraction)?",
+   "modules": [
+    "coding-grid",
+    "collection",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq62-members-vs-cited",
+   "file": "cq/gcq62-members-vs-cited.rq",
+   "level": "general",
+   "question": "GCQ62 -- Which papers are collection members, and which are only cited?",
+   "modules": [
+    "bibliography",
+    "citations"
+   ]
+  },
+  {
+   "id": "gcq63-dataset-versions",
+   "file": "cq/gcq63-dataset-versions.rq",
+   "level": "general",
+   "question": "GCQ63 -- Which datasets are versions of others, and which results were reported on which version?",
+   "modules": [
+    "agents",
+    "collection",
+    "ml-content",
+    "results"
+   ]
+  },
+  {
+   "id": "gcq64-dataset-uses",
+   "file": "cq/gcq64-dataset-uses.rq",
+   "level": "general",
+   "question": "GCQ64 -- For a paper, which datasets were used for training, for evaluation, introduced or extended?",
+   "modules": [
+    "agents",
+    "ml-content",
+    "results"
+   ]
+  },
+  {
+   "id": "gcq76-reported-results",
+   "file": "cq/gcq76-reported-results.rq",
+   "level": "general",
+   "question": "GCQ76 -- Which results does a paper report (system, its own or a third party's, dataset and version, split, setting, metric, value), from which table, read by which model, kept by whom?",
+   "modules": [
+    "agents",
+    "ml-content",
+    "results",
+    "workflow"
+   ]
+  },
+  {
+   "id": "gcq77-best-results",
+   "file": "cq/gcq77-best-results.rq",
+   "level": "general",
+   "question": "GCQ77 -- What is the best reported score per dataset (or version) and metric, by which system and paper, out of how many results?",
+   "modules": [
+    "agents",
+    "coding-grid",
+    "ml-content",
+    "results"
+   ]
+  },
+  {
+   "id": "gcq78-score-scale",
+   "file": "cq/gcq78-score-scale.rq",
+   "level": "general",
+   "question": "GCQ78 -- Which scores are on another scale than the other scores of the same dataset and metric (a fraction among percentages, or the reverse)?",
+   "modules": [
+    "agents",
+    "coding-grid",
+    "results"
+   ]
+  },
+  {
+   "id": "uca-scores",
+   "file": "cq/uca-scores.rq",
+   "level": "specific",
+   "question": "UCA-2 -- What are the SciLEx relevance and quality scores and citation counts of the raw collection (top 20 by relevance)?",
+   "modules": [
+    "bibliography",
+    "coding-grid",
+    "collection"
+   ]
+  },
+  {
+   "id": "uca-search-matrix",
+   "file": "cq/uca-search-matrix.rq",
+   "level": "specific",
+   "question": "UCA-1 -- How many papers did each search-term pair (Collect_KW1 ML task x Collect_KW2 CH domain) retrieve?",
+   "modules": [
+    "coding-grid",
+    "collection"
+   ]
+  },
+  {
+   "id": "ucb-annotator-scores",
+   "file": "cq/ucb-annotator-scores.rq",
+   "level": "specific",
+   "question": "UCB-1 -- For each annotator, how many papers were assigned (ANNOT:<initials>), how many did they score, and with which scores?",
+   "modules": [
+    "coding-grid",
+    "collection"
+   ],
+   "grid_module": "chdo-lifecycle-grid",
+   "collection": "chdo-lifecycle",
+   "dimensions": [
+    "ANNOT"
+   ]
+  },
+  {
+   "id": "ucb-lifecycle-steps",
+   "file": "cq/ucb-lifecycle-steps.rq",
+   "level": "specific",
+   "question": "UCB-2 -- How many in-scope papers address each lifecycle step, and with which ontologies?",
+   "modules": [
+    "coding-grid",
+    "collection"
+   ],
+   "grid_module": "chdo-lifecycle-grid",
+   "collection": "chdo-lifecycle",
+   "dimensions": [
+    "LIFECYCLESTEP",
+    "ONTOLOGY"
+   ]
+  },
+  {
+   "id": "ucc-described-entities",
+   "file": "cq/ucc-described-entities.rq",
+   "level": "specific",
+   "question": "UCC-1 -- Which entities (tools, methodologies, quality approaches, resources) are described by items of the survey?",
+   "modules": [
+    "coding-grid",
+    "collection"
+   ],
+   "grid_module": "goblin-wg11-survey-grid",
+   "collection": "goblin-wg11-survey",
+   "dimensions": [
+    "KE_ID"
+   ]
+  },
+  {
+   "id": "ucc-entity-links",
+   "file": "cq/ucc-entity-links.rq",
+   "level": "specific",
+   "question": "UCC-2 -- Which typed links between described entities does the survey record (implementedBy, extends, testedWith, ...)?",
+   "modules": [
+    "bibliography",
+    "coding-grid",
+    "collection"
+   ],
+   "grid_module": "goblin-wg11-survey-grid",
+   "collection": "goblin-wg11-survey",
+   "dimensions": [
+    "KE_ID"
+   ]
+  },
+  {
+   "id": "ucd-scq0.14-task-hierarchy",
+   "file": "cq/ucd-scq0.14-task-hierarchy.rq",
+   "level": "specific",
+   "question": "SCQ0.14 -- Which annotations violate the task hierarchy (RC or RI without RE)?",
+   "modules": [
+    "bibliography",
+    "coding-grid",
+    "ml-content"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr",
+   "dimensions": [
+    "TASK"
+   ]
+  },
+  {
+   "id": "ucd-scq1.8-systematic-surveys",
+   "file": "cq/ucd-scq1.8-systematic-surveys.rq",
+   "level": "specific",
+   "question": "SCQ1.8 -- Which surveys follow a systematic methodology (SURVEY_METHODO_BIN:1)?",
+   "modules": [
+    "bibliography",
+    "coding-grid"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr",
+   "dimensions": [
+    "SURVEY_METHODO_BIN"
+   ]
+  },
+  {
+   "id": "ucd-scq2.11-datasets-created",
+   "file": "cq/ucd-scq2.11-datasets-created.rq",
+   "level": "specific",
+   "question": "SCQ2.11 -- Which datasets were introduced by papers of the corpus (DATASET_CREATED)?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "ml-content"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq2.2-granularity",
+   "file": "cq/ucd-scq2.2-granularity.rq",
+   "level": "specific",
+   "question": "SCQ2.2 -- How many papers are sentence-level, document-level, or both (GRANULARITY)?",
+   "modules": [
+    "coding-grid"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr",
+   "dimensions": [
+    "GRANULARITY"
+   ]
+  },
+  {
+   "id": "ucd-scq2.6-magnitudes",
+   "file": "cq/ucd-scq2.6-magnitudes.rq",
+   "level": "specific",
+   "question": "SCQ2.6 -- Min / mean / max order of magnitude of documents, sentences, triples, relation types, entities and entity types?",
+   "modules": [
+    "coding-grid"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq3.3-top-datasets",
+   "file": "cq/ucd-scq3.3-top-datasets.rq",
+   "level": "specific",
+   "question": "SCQ3.3 -- Which datasets are used by most papers, and how many distinct datasets are used?",
+   "modules": [
+    "coding-grid",
+    "ml-content"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq3.9-pretrained-models",
+   "file": "cq/ucd-scq3.9-pretrained-models.rq",
+   "level": "specific",
+   "question": "SCQ3.9 -- Which pre-trained models are used, and by how many papers (per year)?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "ml-content"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq4.1-metrics",
+   "file": "cq/ucd-scq4.1-metrics.rq",
+   "level": "specific",
+   "question": "SCQ4.1 -- Which evaluation metrics are reported, and by how many model papers?",
+   "modules": [
+    "coding-grid",
+    "results"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq4.2-mixed-versions",
+   "file": "cq/ucd-scq4.2-mixed-versions.rq",
+   "level": "specific",
+   "question": "SCQ4.2 -- Which systems report results on more than one version of a dataset family?",
+   "modules": [
+    "agents",
+    "ml-content",
+    "results"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq4.3-result-sources",
+   "file": "cq/ucd-scq4.3-result-sources.rq",
+   "level": "specific",
+   "question": "SCQ4.3 -- Which datasets have results, on how many systems, and how many results are the reporting paper's own system vs. a third party's?",
+   "modules": [
+    "agents",
+    "collection",
+    "ml-content",
+    "results"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq4.4-saturated",
+   "file": "cq/ucd-scq4.4-saturated.rq",
+   "level": "specific",
+   "question": "SCQ4.4 -- Which benchmarks are saturated (best F1 at or above a threshold), and by how many systems?",
+   "modules": [
+    "agents",
+    "coding-grid",
+    "ml-content",
+    "results"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq4.5-best-per-year",
+   "file": "cq/ucd-scq4.5-best-per-year.rq",
+   "level": "specific",
+   "question": "SCQ4.5 -- How has the best score evolved per year on each dataset (TACRED, DocRED, WebNLG, NYT-10)?",
+   "modules": [
+    "agents",
+    "bibliography",
+    "results"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-scq4.6-few-shot",
+   "file": "cq/ucd-scq4.6-few-shot.rq",
+   "level": "specific",
+   "question": "SCQ4.6 -- For few-shot / zero-shot settings, which systems report which setting and score on FewRel, FewRel 2.0, FS-TACRED?",
+   "modules": [
+    "agents",
+    "ml-content",
+    "results"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "ucd-workflow-exclusion",
+   "file": "cq/ucd-workflow-exclusion.rq",
+   "level": "specific",
+   "question": "UCD-WF -- Which papers were flagged for exclusion during screening, and which are fully coded?",
+   "modules": [
+    "bibliography",
+    "coding-grid"
+   ],
+   "grid_module": "re-slr-grid",
+   "collection": "re-slr"
+  },
+  {
+   "id": "uce-coded-vs-reported",
+   "file": "cq/uce-coded-vs-reported.rq",
+   "level": "specific",
+   "question": "UCE (Survey2026 grid) -- Which papers are coded as evaluating on a dataset (DATASET_EVAL) but have no reported score on it, and the reverse?",
+   "modules": [
+    "agents",
+    "coding-grid",
+    "ml-content",
+    "results"
+   ],
+   "grid_module": "survey2026-grid",
+   "collection": "survey2026",
+   "dimensions": [
+    "DATASET_EVAL"
+   ]
+  },
+  {
+   "id": "uce-eval-settings",
+   "file": "cq/uce-eval-settings.rq",
+   "level": "specific",
+   "question": "UCE (Survey2026 grid) -- How many papers per evaluation setting (EVAL_SETTING) and training regime (TRAINING_REGIME)?",
+   "modules": [
+    "coding-grid"
+   ],
+   "grid_module": "survey2026-grid",
+   "collection": "survey2026",
+   "dimensions": [
+    "EVAL_SETTING",
+    "TRAINING_REGIME"
+   ]
+  },
+  {
+   "id": "uce-llm-role-per-year",
+   "file": "cq/uce-llm-role-per-year.rq",
+   "level": "specific",
+   "question": "UCE (Survey2026 grid) -- What role do large language models play in the papers (LLM_ROLE), per publication year?",
+   "modules": [
+    "bibliography",
+    "coding-grid"
+   ],
+   "grid_module": "survey2026-grid",
+   "collection": "survey2026",
+   "dimensions": [
+    "LLM_ROLE"
+   ]
+  },
+  {
+   "id": "uce-paper-types",
+   "file": "cq/uce-paper-types.rq",
+   "level": "specific",
+   "question": "UCE (Survey2026 grid) -- How many papers per paper type (PAPER_TYPE) and sub-corpus, and how many of them have reported results?",
+   "modules": [
+    "bibliography",
+    "coding-grid",
+    "collection",
+    "results"
+   ],
+   "grid_module": "survey2026-grid",
+   "collection": "survey2026",
+   "dimensions": [
+    "PAPER_TYPE"
+   ]
+  },
+  {
+   "id": "uce-train-vs-eval-datasets",
+   "file": "cq/uce-train-vs-eval-datasets.rq",
+   "level": "specific",
+   "question": "UCE (Survey2026 grid) -- For each dataset, how many papers train on it, evaluate on it, and report scores on it?",
+   "modules": [
+    "agents",
+    "coding-grid",
+    "ml-content",
+    "results"
+   ],
+   "grid_module": "survey2026-grid",
+   "collection": "survey2026",
+   "dimensions": [
+    "DATASET_EVAL",
+    "DATASET_TRAIN"
+   ]
+  }
+ ]
+}

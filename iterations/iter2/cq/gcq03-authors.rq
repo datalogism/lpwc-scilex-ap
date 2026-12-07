@@ -1,0 +1,36 @@
+# GCQ3 -- Who are the authors of a paper, in order?
+#
+# Expected result: ordered author list (position, given name, family name) of br:tan_revisiting_2022
+# Covers: OCDM ar/ra (pro:isDocumentContextFor, pro:withRole pro:author, pro:isHeldBy, oco:hasNext, sxv:position)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?position ?given ?family ?next
+WHERE {
+  br:tan_revisiting_2022 pro:isDocumentContextFor ?role .
+  ?role pro:withRole pro:author ;
+        sxv:position ?position ;
+        pro:isHeldBy ?person .
+  ?person foaf:familyName ?family .
+  OPTIONAL { ?person foaf:givenName ?given }
+  OPTIONAL { ?role oco:hasNext/pro:isHeldBy/foaf:familyName ?next }
+}
+ORDER BY ?position

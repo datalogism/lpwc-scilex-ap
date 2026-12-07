@@ -1,0 +1,42 @@
+# scilex-lpwc-ap -- iteration 6, widened in iterations 9 and 10 -- SHACL, GENERAL level (valid for any SciLEx collection).
+# Codes as W3C Web Annotations (ORSD AR3): one oa:Annotation per (paper, code), written by
+# sparql/03c. The annotator and the date come with the survey bundle (iter5, SR8); they are
+# optional here. iter9 (sparql/03d): automatic proposals (classifying, created by a software
+# agent), decisions on them (assessing, target the proposal), paper validation and screening
+# decisions (assessing) and exclusions (moderating); their bodies are sxv:WorkflowStatuses.
+# iter10 (sparql/03e): the review of a reported result (assessing, target an lpwc:evaluation).
+# One targeted node shape per file, constraints on the focus node's own triples only
+# (see ../README.md: how X-DigCheck evaluates shapes).
+
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix oa:       <http://www.w3.org/ns/oa#> .
+@prefix lpwc:     <https://linkedpaperswithcode.com/class/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix sxv:      <https://w3id.org/scilex/vocab#> .
+@prefix sxsh:     <https://w3id.org/scilex/ap/lpwc/shapes#> .
+
+sxsh:AnnotationShape
+    a sh:NodeShape ;
+    rdfs:label "Annotation: a code, a proposal, or an assessment of a paper or of an annotation"@en ;
+    sh:targetClass oa:Annotation ;
+    sh:property [
+        sh:path oa:hasTarget ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:class lpwc:paper ] [ sh:class oa:Annotation ] [ sh:class lpwc:evaluation ] ) ;
+        sh:message "An annotation has exactly one target: the paper it codes or assesses, the annotation it assesses (iter9, AR13), or the reported result it keeps (iter10, UCR23)." ] ;
+    sh:property [
+        sh:path oa:hasBody ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ;
+        sh:message "An annotation has exactly one body: a value of a grid dimension, or a workflow status (SKOS concept)." ] ;
+    sh:property [
+        sh:path oa:motivatedBy ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( oa:classifying oa:tagging oa:assessing oa:moderating ) ] ;
+    sh:property [ sh:path dcterms:creator ; sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class prov:Agent ] [ sh:class prov:SoftwareAgent ] ) ;
+        sh:message "The creator of an annotation is a person or a software agent (iter9, AR3, AR9)." ] ;
+    sh:property [ sh:path dcterms:created ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:class oa:Annotation ;
+        sh:message "A code derives from the automatic proposals a person accepted or corrected (iter9, AR13)." ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:maxCount 1 ; sh:class sxv:AnnotationCampaign ] .

@@ -1,0 +1,44 @@
+# UCE (Survey2026 grid) -- For each dataset, how many papers train on it, evaluate on it, and
+# report scores on it?
+#
+# Dimensions DATASET_TRAIN (sxv:trainsOn), DATASET_EVAL (sxv:evaluatesOn) and the reported results
+# (lpwcp:hasEvaluation). A dataset many papers evaluate on but few report scores for is one whose
+# tables were not read yet.
+# Expected result: (dataset, papers training, papers evaluating, papers with scores, scores)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/survey2026/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/survey2026/br/>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+
+SELECT ?dataset (COUNT(DISTINCT ?pt) AS ?papersTraining) (COUNT(DISTINCT ?pe) AS ?papersEvaluating)
+       (COUNT(DISTINCT ?pr) AS ?papersWithScores) (COUNT(DISTINCT ?ev) AS ?scores)
+WHERE {
+  ?d skos:inScheme coding:DATASET_EVAL ; foaf:name ?dataset .
+  OPTIONAL { ?pe sxv:evaluatesOn ?d }
+  OPTIONAL { ?t skos:exactMatch ?d ; skos:inScheme coding:DATASET_TRAIN . ?pt sxv:trainsOn ?t }
+  OPTIONAL { ?pr lpwcp:hasEvaluation ?ev . ?ev lpwcp:hasDataset ?d }
+}
+GROUP BY ?dataset
+HAVING (COUNT(DISTINCT ?pe) + COUNT(DISTINCT ?pt) + COUNT(DISTINCT ?pr) > 0)
+ORDER BY DESC(?papersEvaluating) ?dataset

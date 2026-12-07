@@ -1,0 +1,33 @@
+# GCQ7 -- What are the most cited papers of the review?
+#
+# Expected result: top papers by C4O global citation count, with year
+# Covers: c4o:hasGlobalCitationFrequency / c4o:GlobalCitationCount
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?paper ?title ?year ?citations
+WHERE {
+  ?paper c4o:hasGlobalCitationFrequency/c4o:hasGlobalCountValue ?citations ;
+         dcterms:title ?title .
+  OPTIONAL { ?paper prism:publicationDate ?d . BIND (SUBSTR(STR(?d), 1, 4) AS ?year) }
+}
+ORDER BY DESC(?citations)
+LIMIT 20

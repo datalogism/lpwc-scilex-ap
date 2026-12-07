@@ -1,0 +1,49 @@
+# GCQ63 -- Which datasets are versions of others, and which results were reported on which version?
+#
+# iter10 (UCR22): the lineage the grid declares (prov:wasRevisionOf, prov:wasDerivedFrom, sparql/03f:
+# TACREV and Re-TACRED revise TACRED) and the versions named in results that the grid does not
+# code (dcterms:isVersionOf). Results and papers count reported results and grid codes.
+# Expected result: (dataset, derived dataset or "(original)", relation, results, papers coding it)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+
+SELECT ?dataset ?derived ?relation (COUNT(DISTINCT ?ev) AS ?results) (COUNT(DISTINCT ?coder) AS ?papers)
+WHERE {
+  {
+    ?family a lpwc:dataset ; foaf:name ?dataset .
+    FILTER EXISTS { ?x dcterms:isVersionOf|prov:wasRevisionOf|prov:wasDerivedFrom ?family }
+    FILTER NOT EXISTS { ?family dcterms:isVersionOf|prov:wasRevisionOf|prov:wasDerivedFrom ?up }
+    BIND (?family AS ?d) BIND ("(original)" AS ?derived) BIND ("" AS ?relation)
+  } UNION {
+    VALUES (?rel ?relation) { (dcterms:isVersionOf "version") (prov:wasRevisionOf "revision") (prov:wasDerivedFrom "derived") }
+    ?d ?rel ?family ; foaf:name ?derived .
+    ?family a lpwc:dataset ; foaf:name ?dataset .
+  }
+  OPTIONAL { ?ev lpwcp:hasDataset ?d }
+  OPTIONAL { ?coder lpwcp:usesDataset ?d }
+}
+GROUP BY ?dataset ?derived ?relation
+ORDER BY ?dataset ?relation ?derived

@@ -1,0 +1,27 @@
+# GCQ28 (iter9) -- Which papers were excluded, by whom or which criterion, and why?
+#
+# Expected result: (paper, title, excluded by, criterion, cause), one row per exclusion
+#   (oa:Annotation, oa:moderating, body sxv:Excluded; ORSD LR6, UCR17). "excluded by" is a person
+#   or an eligibility filter (prov:SoftwareAgent "SciLEx eligibility filter C<n>"). A release
+#   graph holds only the papers kept: its exclusions are those a person overrode.
+
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+
+SELECT ?paper ?title ?by ?criterion ?cause
+WHERE {
+  ?e oa:hasBody sxv:Excluded ; oa:hasTarget ?paper .
+  OPTIONAL { ?paper dcterms:title ?title }
+  OPTIONAL { ?e dcterms:creator ?a . OPTIONAL { ?a rdfs:label ?l } OPTIONAL { ?a foaf:name ?n } }
+  BIND (COALESCE(?n, ?l, STR(?a)) AS ?by)
+  OPTIONAL { ?e sxv:criterion ?criterion }
+  OPTIONAL { ?e rdfs:comment ?cause }
+}
+ORDER BY ?criterion ?paper

@@ -1,0 +1,41 @@
+# GCQ50 -- Which items of a collection are not papers (software, online resources, reports...), with their licence and version?
+#
+# Expected result: items whose FaBiO type is not an article / proceedings paper / chapter, with type, title, licence (rights) and version
+# Covers: FaBiO types of the OCDM table (fabio:ComputerProgram, fabio:WebContent, fabio:ReportDocument, ...), dcterms:rights, prism:versionIdentifier
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?collection ?type (COUNT(DISTINCT ?item) AS ?items)
+       (SAMPLE(?title) AS ?example) (GROUP_CONCAT(DISTINCT ?licence; separator=" | ") AS ?licences)
+       (COUNT(DISTINCT ?versioned) AS ?withVersion)
+WHERE {
+  ?item a lpwc:paper ; a ?t ; dcterms:title ?title ; void:inDataset/rdfs:label ?collection .
+  FILTER (STRSTARTS(STR(?t), STR(fabio:)))
+  FILTER (?t NOT IN (fabio:JournalArticle, fabio:ProceedingsPaper, fabio:BookChapter))
+  BIND (STRAFTER(STR(?t), STR(fabio:)) AS ?type)
+  OPTIONAL { ?item dcterms:rights ?licence }
+  OPTIONAL { ?item prism:versionIdentifier ?v . BIND (?item AS ?versioned) }
+}
+GROUP BY ?collection ?type
+ORDER BY ?collection DESC(?items)

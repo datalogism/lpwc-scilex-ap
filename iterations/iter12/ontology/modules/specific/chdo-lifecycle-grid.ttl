@@ -1,0 +1,70 @@
+@prefix coding: <https://w3id.org/scilex/data/chdo-lifecycle/coding/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+
+coding:ANNOT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "ANNOT" .
+
+coding:FFDS-JS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "FFDS-JS" .
+
+coding:LIFECYCLESTEP a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "LIFECYCLESTEP" .
+
+coding:ONTOLOGY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "ONTOLOGY" .
+
+coding:PROJECT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "PROJECT" .
+
+coding:SEMWEBTECHNO a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "SEMWEBTECHNO" .
+
+coding:STANDARD a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "STANDARD" .
+
+coding:TOOL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "TOOL" .
+
+coding:TOOLTYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "TOOLTYPE" .
+
+coding:UEDIN-SB a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "UEDIN-SB" .
+
+coding:UNIBO-CR a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> ;
+    skos:prefLabel "UNIBO-CR" .
+
+<https://w3id.org/scilex/ap/lpwc/module/chdo-lifecycle-grid> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Specific module: the 11 dimensions of the annotation grid of the collection 'chdo-lifecycle' (UCB), from its collection profile (mappings/collections/chdo-lifecycle.json). Each dimension is the SKOS concept scheme https://w3id.org/scilex/data/chdo-lifecycle/coding/<DIMENSION>; its values are concepts minted from the papers' codes."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:subject <https://w3id.org/scilex/data/chdo-lifecycle> ;
+    dcterms:title "Annotation grid of Cultural Heritage digital-object lifecycle (curated, multi-annotator)"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+

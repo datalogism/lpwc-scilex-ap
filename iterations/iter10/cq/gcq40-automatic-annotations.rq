@@ -1,0 +1,28 @@
+# GCQ40 (iter9) -- Which annotations were produced automatically, by which agent, with which
+# confidence, and what became of them?
+#
+# Expected result: (agent, confidence, decision, proposals), one row per automatic annotator,
+#   stated confidence and decision on the proposal (ORSD AR9, AR13): accepted, corrected,
+#   rejected, or "(pending)" when no person decided yet.
+
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+
+SELECT ?agent ?confidence ?decision (COUNT(DISTINCT ?pa) AS ?proposals)
+WHERE {
+  ?m a prov:SoftwareAgent ; rdfs:label ?agent .
+  ?pa dcterms:creator ?m ; oa:motivatedBy oa:classifying .
+  OPTIONAL { ?pa sxv:confidence ?c }
+  BIND (COALESCE(?c, "(not stated)") AS ?confidence)
+  OPTIONAL { ?r oa:hasTarget ?pa ; oa:hasBody ?s . ?s skos:prefLabel ?sl }
+  BIND (COALESCE(STR(?sl), "(pending)") AS ?decision)
+}
+GROUP BY ?agent ?confidence ?decision
+ORDER BY ?agent ?confidence ?decision

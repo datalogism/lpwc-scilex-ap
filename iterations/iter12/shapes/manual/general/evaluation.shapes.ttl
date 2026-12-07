@@ -1,0 +1,60 @@
+# scilex-lpwc-ap -- iteration 10 -- SHACL, GENERAL level (valid for any SciLEx collection).
+# A result a paper reports (ORSD UCR22, UCR23), written by sparql/03e from the survey bundle part
+# `results`: LPWC evaluation of one system on one dataset (or dataset version), with its source
+# (the reporting paper), the model that read it, and the paper-level qualifiers.
+# One targeted node shape per file, constraints on the focus node's own triples only
+# (see ../README.md: how X-DigCheck evaluates shapes).
+
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix foaf:     <http://xmlns.com/foaf/0.1/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix fabio:    <http://purl.org/spar/fabio/> .
+@prefix frbr:     <http://purl.org/vocab/frbr/core#> .
+@prefix cito:     <http://purl.org/spar/cito/> .
+@prefix c4o:      <http://purl.org/spar/c4o/> .
+@prefix pro:      <http://purl.org/spar/pro/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix literal:  <http://www.essepuntato.it/2010/06/literalreification/> .
+@prefix prism:    <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix oco:      <https://w3id.org/oc/ontology/> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix lpwc:     <https://linkedpaperswithcode.com/class/> .
+@prefix lpwcp:    <https://linkedpaperswithcode.com/property/> .
+@prefix sxv:      <https://w3id.org/scilex/vocab#> .
+@prefix sxsh:     <https://w3id.org/scilex/ap/lpwc/shapes#> .
+@prefix ucd:      <https://w3id.org/scilex/ap/lpwc/shapes/ucd#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+
+sxsh:EvaluationShape
+    a sh:NodeShape ;
+    rdfs:label "Reported result (LPWC evaluation)"@en ;
+    sh:targetClass lpwc:evaluation ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path lpwcp:hasDataset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lpwc:dataset ;
+        sh:message "A result is measured on exactly one dataset, or one named version of it (UCR22)." ] ;
+    sh:property [ sh:path lpwcp:hasEvaluationResult ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lpwc:evaluationresult ;
+        sh:message "A result has exactly one score (metric and value)." ] ;
+    sh:property [ sh:path lpwcp:hasModel ; sh:maxCount 1 ; sh:class lpwc:model ] ;
+    sh:property [ sh:path lpwcp:hasModel ; sh:minCount 1 ; sh:severity sh:Warning ;
+        sh:message "The system the score belongs to is not named." ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:class lpwc:paper ;
+        sh:message "A result names its source: the paper that reports it (UCR23)." ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class prov:Agent ] [ sh:class prov:SoftwareAgent ] ) ] ;
+    sh:property [ sh:path sxv:proposedSystem ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+        sh:message "A result says whether the system is the paper's own or a third party's (UCR23)." ] ;
+    sh:property [ sh:path sxv:datasetSplit ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path sxv:evaluationSetting ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path sxv:sourceTable ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    # optional fields, present when the bundle gives them (SciLEx request SX-25)
+    sh:property [ sh:path lpwcp:hasTask ; sh:class lpwc:task ] ;
+    sh:property [ sh:path sxv:tableKind ; sh:maxCount 1 ; sh:in ( "main" "ablation" "analysis" ) ;
+        sh:message "Table kind is main, ablation or analysis (SciLEx Annotator)." ] ;
+    sh:property [ sh:path sxv:sourceCaption ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path sxv:sourceRowLabel ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path sxv:sourceColumnLabel ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path sxv:sourceCell ; sh:maxCount 1 ; sh:datatype xsd:string ] .

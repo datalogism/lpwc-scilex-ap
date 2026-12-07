@@ -1,0 +1,55 @@
+# scilex-lpwc-ap -- iteration 2 -- SHACL, SPECIFIC level: use case UCD (relation-extraction
+# systematic review, coding grid of cq/specific/ucd_re_review_scq.md). Warnings for the review team.
+# Implication rule RI / RC => RE (ORSD UCR20, GCQ61). iter1 used targetSubjectsOf, which X-DigCheck does not evaluate.
+# NB: no VALUES clause (forbidden in SHACL-SPARQL constraints, pyshacl rejects the shape).
+# NB: full IRIs, not escaped prefixed names (<https://w3id.org/scilex/data/re-slr/coding/TASK/x>): rdflib's SPARQL parser,
+# used by pyshacl / X-DigCheck, keeps the backslash in the IRI, so iter1's rules never matched.
+# One targeted node shape per file; the SPARQL only reads the focus node's own triples
+# (and IRIs, whose layout coding/<DIM>/<value> is fixed by the mapping).
+
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix foaf:     <http://xmlns.com/foaf/0.1/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix fabio:    <http://purl.org/spar/fabio/> .
+@prefix frbr:     <http://purl.org/vocab/frbr/core#> .
+@prefix cito:     <http://purl.org/spar/cito/> .
+@prefix c4o:      <http://purl.org/spar/c4o/> .
+@prefix pro:      <http://purl.org/spar/pro/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix literal:  <http://www.essepuntato.it/2010/06/literalreification/> .
+@prefix prism:    <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix oco:      <https://w3id.org/oc/ontology/> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix lpwc:     <https://linkedpaperswithcode.com/class/> .
+@prefix lpwcp:    <https://linkedpaperswithcode.com/property/> .
+@prefix sxv:      <https://w3id.org/scilex/vocab#> .
+@prefix sxsh:     <https://w3id.org/scilex/ap/lpwc/shapes#> .
+@prefix ucd:      <https://w3id.org/scilex/ap/lpwc/shapes/ucd#> .
+
+ucd: sh:declare
+    [ sh:prefix "dcterms" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+    [ sh:prefix "skos"    ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+    [ sh:prefix "lpwcp"   ; sh:namespace "https://linkedpaperswithcode.com/property/"^^xsd:anyURI ] ,
+    [ sh:prefix "coding"  ; sh:namespace "https://w3id.org/scilex/data/re-slr/coding/"^^xsd:anyURI ] .
+
+ucd:TaskImplicationShape
+    a sh:NodeShape ;
+    rdfs:label "UCD: relation identification / classification imply relation extraction"@en ;
+    sh:targetClass lpwc:paper ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Paper coded with TASK {?sub} but not with a relation-extraction task (Relationextraction / EndToEndRE)." ;
+        sh:prefixes ucd: ;
+        sh:select """
+            SELECT $this ?sub WHERE {
+              $this lpwcp:hasTask ?sub .
+              FILTER (?sub IN (<https://w3id.org/scilex/data/re-slr/coding/TASK/relationclassif>, <https://w3id.org/scilex/data/re-slr/coding/TASK/relationidentification>))
+              FILTER NOT EXISTS {
+                $this lpwcp:hasTask ?re .
+                FILTER (?re IN (<https://w3id.org/scilex/data/re-slr/coding/TASK/relationextraction>, <https://w3id.org/scilex/data/re-slr/coding/TASK/endtoendre>)) }
+            }""" ] .

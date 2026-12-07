@@ -1,0 +1,436 @@
+{
+ "project": "scilex-lpwc-ap-local-mirror-262504",
+ "iteration": {
+  "id": "d1e8ece1ced443dd98d379ece7881363",
+  "name": "iter2",
+  "status": "ready",
+  "computed_at": "2026-11-10T13:08:01.513377+00:00",
+  "note": {
+   "type": "correction",
+   "participants": "- C. Ringwald (Champion). - Claude Code (Anthropic, Opus 5.5), AI assistant for the analysis of the report, the corrections to the pipeline, the shapes and the CQs. Its work is to be reviewed by a human contributor per [`AI_USAGE.md`](../../AI_USAGE.md).",
+   "reason": "The X-DigCheck report of iter1 scored **8 / 8 CQs** and **10 / 24 shape pairs** (see [`../iter1/validation/`](../iter1/validation/README.md)). The analysis found two causes: - **Most failures were artefacts.** The iter1 shapes were written for whole-graph validation. X-DigCheck validates each class on its instances' own triples, plus only the types of linked nodes, file by file. - **There were 4 real data defects:** - BibTeX names were badly split (294 persons without a family name, 76 with two given names); - publisher roles were held by nobody (63); - ISSN pairs were minted as one identifier; - SPARQL rule shapes could never match, because of a parser quirk.",
+   "supersedes": "iter1",
+   "documented": true
+  }
+ },
+ "metrics": {
+  "kg_triples": 67637,
+  "onto_triples": 365,
+  "nb_cq": 21,
+  "nb_valid_cq": 20,
+  "cq_pass_rate_pct": 95.2,
+  "nb_shapes": 24,
+  "nb_validated_shapes": 19,
+  "shape_pass_rate_pct": 79.2,
+  "nb_shapes_no_data": 0,
+  "onto_classes": 26,
+  "onto_properties": 48,
+  "kg_classes": 24,
+  "kg_properties": 42,
+  "unused_classes_pct": 0.0,
+  "unused_properties_pct": 2.0,
+  "undeclared_kg_classes": 0,
+  "undeclared_kg_properties": 0,
+  "computed_at": "2026-11-10T13:08:01.508579+00:00"
+ },
+ "shapes": [
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#AgentRoleShape -> http://purl.org/spar/pro/RoleInTime",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#AgentRoleShape",
+   "target_class": "http://purl.org/spar/pro/RoleInTime",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#PersonShape -> http://xmlns.com/foaf/0.1/Person",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#PersonShape",
+   "target_class": "http://xmlns.com/foaf/0.1/Person",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#OrganizationShape -> http://xmlns.com/foaf/0.1/Organization",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#OrganizationShape",
+   "target_class": "http://xmlns.com/foaf/0.1/Organization",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#IdentifierShape -> http://purl.org/spar/datacite/Identifier",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#IdentifierShape",
+   "target_class": "http://purl.org/spar/datacite/Identifier",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#EmbodimentShape -> http://purl.org/spar/fabio/Manifestation",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#EmbodimentShape",
+   "target_class": "http://purl.org/spar/fabio/Manifestation",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#ConferenceShape -> https://linkedpaperswithcode.com/class/conference",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ConferenceShape",
+   "target_class": "https://linkedpaperswithcode.com/class/conference",
+   "status": "fail",
+   "violations": 0
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#CitationCountShape -> http://purl.org/spar/c4o/GlobalCitationCount",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitationCountShape",
+   "target_class": "http://purl.org/spar/c4o/GlobalCitationCount",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#CodingConceptShape -> http://www.w3.org/2004/02/skos/core#Concept",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CodingConceptShape",
+   "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+   "status": "fail",
+   "violations": 14
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#KGDatasetShape -> http://www.w3.org/ns/dcat#Dataset",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#KGDatasetShape",
+   "target_class": "http://www.w3.org/ns/dcat#Dataset",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#InterpretableTagShape -> http://www.w3.org/2004/02/skos/core#Concept",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#InterpretableTagShape",
+   "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape -> http://www.w3.org/2004/02/skos/core#Concept",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+   "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+   "status": "fail",
+   "violations": 0
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#OrderOfMagnitudeShape -> http://www.w3.org/2004/02/skos/core#Concept",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#OrderOfMagnitudeShape",
+   "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#GranularityValuesShape -> http://www.w3.org/2004/02/skos/core#Concept",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#GranularityValuesShape",
+   "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#CitedWorkShape -> http://purl.org/spar/fabio/Expression",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitedWorkShape",
+   "target_class": "http://purl.org/spar/fabio/Expression",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#CollectionItemShape -> https://linkedpaperswithcode.com/class/paper",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CollectionItemShape",
+   "target_class": "https://linkedpaperswithcode.com/class/paper",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape -> https://linkedpaperswithcode.com/class/task",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+   "target_class": "https://linkedpaperswithcode.com/class/task",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape -> https://linkedpaperswithcode.com/class/dataset",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+   "target_class": "https://linkedpaperswithcode.com/class/dataset",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape -> https://linkedpaperswithcode.com/class/model",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+   "target_class": "https://linkedpaperswithcode.com/class/model",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape -> https://linkedpaperswithcode.com/class/method",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+   "target_class": "https://linkedpaperswithcode.com/class/method",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#BookShape -> http://purl.org/spar/fabio/Book",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#BookShape",
+   "target_class": "http://purl.org/spar/fabio/Book",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#JournalShape -> http://purl.org/spar/fabio/Journal",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#JournalShape",
+   "target_class": "http://purl.org/spar/fabio/Journal",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes#ProceedingsShape -> http://purl.org/spar/fabio/AcademicProceedings",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ProceedingsShape",
+   "target_class": "http://purl.org/spar/fabio/AcademicProceedings",
+   "status": "pass",
+   "violations": null
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#DonePaperCodedShape -> https://linkedpaperswithcode.com/class/paper",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#DonePaperCodedShape",
+   "target_class": "https://linkedpaperswithcode.com/class/paper",
+   "status": "fail",
+   "violations": 0
+  },
+  {
+   "key": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape -> https://linkedpaperswithcode.com/class/paper",
+   "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+   "target_class": "https://linkedpaperswithcode.com/class/paper",
+   "status": "fail",
+   "violations": 0
+  }
+ ],
+ "cqs": [
+  {
+   "id": "gcq01-papers",
+   "question": "GCQ1 -- Which papers belong to the review, with their type, publication year and DOI? Covers: OCDM br + id (fabio:*, prism:publicationDate, datacite/literal identifiers)",
+   "status": "ok",
+   "count": 210
+  },
+  {
+   "id": "gcq02-papers-per-year",
+   "question": "GCQ2 -- How many papers were published per year?",
+   "status": "ok",
+   "count": 19
+  },
+  {
+   "id": "gcq03-authors",
+   "question": "GCQ3 -- Who are the authors of a paper, in order? Covers: OCDM ar/ra (pro:isDocumentContextFor, pro:withRole pro:author, pro:isHeldBy, oco:hasNext, sxv:position)",
+   "status": "ok",
+   "count": 5
+  },
+  {
+   "id": "gcq05-internal-citations",
+   "question": "GCQ5 -- Which papers of the review cite other papers of the review? Covers: cito:cites from the SciLEx citation note, stub->corpus merge (sparql/03)",
+   "status": "ok",
+   "count": 213
+  },
+  {
+   "id": "gcq07-most-cited",
+   "question": "GCQ7 -- What are the most cited papers of the review? Covers: c4o:hasGlobalCitationFrequency / c4o:GlobalCitationCount",
+   "status": "ok",
+   "count": 20
+  },
+  {
+   "id": "gcq17-paper-tasks",
+   "question": "GCQ17 -- Which tasks does a paper address?",
+   "status": "ok",
+   "count": 206
+  },
+  {
+   "id": "gcq19-paper-datasets",
+   "question": "GCQ19 -- Which datasets / benchmarks is a paper evaluated on?",
+   "status": "ok",
+   "count": 126
+  },
+  {
+   "id": "gcq53-value-states",
+   "question": "GCQ53 -- For each dimension, how many papers have a value, none, unknown, or not specified? (<scheme>/none, <scheme>/unknown, <scheme>/not-specified) vs. any other value",
+   "status": "ok",
+   "count": 96
+  },
+  {
+   "id": "gcq06-coauthors",
+   "question": "GCQ6 -- Which authors co-authored papers in the collection? Covers: OCDM ar/ra on collection items (lpwc:paper)",
+   "status": "ok",
+   "count": 25
+  },
+  {
+   "id": "gcq08-venues",
+   "question": "GCQ8 -- In which journal (volume, issue, ISSN, publisher) or proceedings / conference was a paper published? Covers: frbr:partOf + fabio venue classes, prism:volume / prism:number, datacite ISSN / ISBN on the venue, pro:publisher role, lpwcp:hasConference",
+   "status": "ok",
+   "count": 130
+  },
+  {
+   "id": "gcq18-paper-methods-models",
+   "question": "GCQ18 -- Which methods and models does a paper use? Covers: lpwcp:hasMethod / lpwc:method, lpwcp:hasModel / lpwc:model",
+   "status": "ok",
+   "count": 138
+  },
+  {
+   "id": "gcq52-uninterpretable-tags",
+   "question": "GCQ52 -- Which tags of a collection could not be interpreted by its grid (unknown prefix, malformed value)? Covers: coding scheme convention (coding/UNPARSED), skos:notation = raw tag",
+   "status": "no_results",
+   "count": 0
+  },
+  {
+   "id": "gcq62-members-vs-cited",
+   "question": "GCQ62 -- Which papers are collection members, and which are only cited? Covers: lpwc:paper + dcterms:identifier (member) vs. fabio:Expression stubs with a DOI only (cited-only), cito:cites",
+   "status": "ok",
+   "count": 3
+  },
+  {
+   "id": "ucd-scq0.14-task-hierarchy",
+   "question": "SCQ0.14 -- Which annotations violate the task hierarchy (RC or RI without RE)? (same rule as shapes/manual/specific/ucd-re-review.shapes.ttl, ucd:TaskImplicationShape)",
+   "status": "ok",
+   "count": 116
+  },
+  {
+   "id": "ucd-scq1.8-systematic-surveys",
+   "question": "SCQ1.8 -- Which surveys follow a systematic methodology (SURVEY_METHODO_BIN:1)?",
+   "status": "ok",
+   "count": 7
+  },
+  {
+   "id": "ucd-scq2.11-datasets-created",
+   "question": "SCQ2.11 -- Which datasets were introduced by papers of the corpus (DATASET_CREATED)?",
+   "status": "ok",
+   "count": 19
+  },
+  {
+   "id": "ucd-scq2.2-granularity",
+   "question": "SCQ2.2 -- How many papers are sentence-level, document-level, or both (GRANULARITY)? Covers: SKOS coding scheme (skos:inScheme, normalised concepts)",
+   "status": "ok",
+   "count": 4
+  },
+  {
+   "id": "ucd-scq2.6-magnitudes",
+   "question": "SCQ2.6 -- Min / mean / max order of magnitude of documents, sentences, triples, relation types, entities and entity types?",
+   "status": "ok",
+   "count": 8
+  },
+  {
+   "id": "ucd-scq3.3-top-datasets",
+   "question": "SCQ3.3 -- Which datasets are used by most papers, and how many distinct datasets are used? Covers: lpwc:dataset concepts, merged spelling variants (skos:altLabel)",
+   "status": "ok",
+   "count": 25
+  },
+  {
+   "id": "ucd-scq3.9-pretrained-models",
+   "question": "SCQ3.9 -- Which pre-trained models are used, and by how many papers (per year)?",
+   "status": "ok",
+   "count": 84
+  },
+  {
+   "id": "ucd-workflow-exclusion",
+   "question": "UCD-WF -- Which papers were flagged for exclusion during screening, and which are fully coded? Covers: WORKFLOW concept scheme of the review coding",
+   "status": "ok",
+   "count": 26
+  }
+ ],
+ "classes": [
+  {
+   "class": "datacite:Identifier",
+   "uri": "http://purl.org/spar/datacite/Identifier",
+   "instances": 6269
+  },
+  {
+   "class": "fabio:Expression",
+   "uri": "http://purl.org/spar/fabio/Expression",
+   "instances": 6047
+  },
+  {
+   "class": "pro:RoleInTime",
+   "uri": "http://purl.org/spar/pro/RoleInTime",
+   "instances": 1224
+  },
+  {
+   "class": "skos:Concept",
+   "uri": "http://www.w3.org/2004/02/skos/core#Concept",
+   "instances": 799
+  },
+  {
+   "class": "foaf:Person",
+   "uri": "http://xmlns.com/foaf/0.1/Person",
+   "instances": 798
+  },
+  {
+   "class": "fabio:Manifestation",
+   "uri": "http://purl.org/spar/fabio/Manifestation",
+   "instances": 210
+  },
+  {
+   "class": "c4o:GlobalCitationCount",
+   "uri": "http://purl.org/spar/c4o/GlobalCitationCount",
+   "instances": 210
+  },
+  {
+   "class": "lpwc:paper",
+   "uri": "https://linkedpaperswithcode.com/class/paper",
+   "instances": 210
+  },
+  {
+   "class": "lpwc:dataset",
+   "uri": "https://linkedpaperswithcode.com/class/dataset",
+   "instances": 190
+  },
+  {
+   "class": "fabio:ProceedingsPaper",
+   "uri": "http://purl.org/spar/fabio/ProceedingsPaper",
+   "instances": 162
+  },
+  {
+   "class": "lpwc:method",
+   "uri": "https://linkedpaperswithcode.com/class/method",
+   "instances": 94
+  },
+  {
+   "class": "lpwc:model",
+   "uri": "https://linkedpaperswithcode.com/class/model",
+   "instances": 87
+  },
+  {
+   "class": "lpwc:conference",
+   "uri": "https://linkedpaperswithcode.com/class/conference",
+   "instances": 72
+  },
+  {
+   "class": "fabio:AcademicProceedings",
+   "uri": "http://purl.org/spar/fabio/AcademicProceedings",
+   "instances": 63
+  },
+  {
+   "class": "lpwc:task",
+   "uri": "https://linkedpaperswithcode.com/class/task",
+   "instances": 51
+  },
+  {
+   "class": "fabio:JournalArticle",
+   "uri": "http://purl.org/spar/fabio/JournalArticle",
+   "instances": 40
+  },
+  {
+   "class": "skos:ConceptScheme",
+   "uri": "http://www.w3.org/2004/02/skos/core#ConceptScheme",
+   "instances": 36
+  },
+  {
+   "class": "fabio:Journal",
+   "uri": "http://purl.org/spar/fabio/Journal",
+   "instances": 25
+  },
+  {
+   "class": "foaf:Organization",
+   "uri": "http://xmlns.com/foaf/0.1/Organization",
+   "instances": 21
+  },
+  {
+   "class": "fabio:BookChapter",
+   "uri": "http://purl.org/spar/fabio/BookChapter",
+   "instances": 2
+  }
+ ]
+}

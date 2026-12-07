@@ -1,0 +1,40 @@
+# GCQ1 -- Which papers belong to each collection, with their type, publication year and DOI?
+#
+# Expected result: one row per BibLaTeX entry of every collection (iter3: 1,083), with its collection (UC label), FaBiO type, year, DOI (if any)
+# Covers: OCDM br + id (fabio:*, prism:publicationDate, datacite/literal identifiers)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?collection ?paper ?key ?type ?year ?title ?doi
+WHERE {
+  ?paper void:inDataset/rdfs:label ?collection .
+  ?paper dcterms:identifier ?key ;
+         a ?type ;
+         dcterms:title ?title .
+  FILTER (STRSTARTS(STR(?type), STR(fabio:)))
+  OPTIONAL { ?paper prism:publicationDate ?date . BIND (SUBSTR(STR(?date), 1, 4) AS ?year) }
+  OPTIONAL { ?paper datacite:hasIdentifier [ datacite:usesIdentifierScheme datacite:doi ;
+                                              literal:hasLiteralValue ?doi ] }
+}
+ORDER BY ?collection ?key

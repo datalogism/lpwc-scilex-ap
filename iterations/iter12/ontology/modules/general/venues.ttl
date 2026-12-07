@@ -1,0 +1,95 @@
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix frbr: <http://purl.org/vocab/frbr/core#> .
+@prefix lpwc: <https://linkedpaperswithcode.com/class/> .
+@prefix lpwcp: <https://linkedpaperswithcode.com/property/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+prism:issueIdentifier a owl:DatatypeProperty ;
+    rdfs:label "issueIdentifier"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:number a owl:DatatypeProperty ;
+    rdfs:label "number"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:volume a owl:DatatypeProperty ;
+    rdfs:label "volume"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+dcterms:isPartOf a rdf:Property ;
+    rdfs:label "Is Part Of"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A related resource in which the described resource is physically or logically included."@en .
+
+bibo:presentedAt a owl:ObjectProperty ;
+    rdfs:label "presentedAt"@en ;
+    rdfs:isDefinedBy bibo: ;
+    sxv:declarationInferred true .
+
+fabio:AcademicProceedings a owl:Class ;
+    rdfs:label "academic proceedings"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A document containing the programme and collected papers, or their abstracts, presented at an academic meeting."@en .
+
+fabio:Book a owl:Class ;
+    rdfs:label "book"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A non-serial document that is complete in one volume or a designated finite number of volumes. A book published by a publisher is usually identified by an International Standard Book Number (ISBN), and may be manifested as a physical printed publication on paper bound in a hard or soft cover, or in electronic format as an 'e-book'."@en .
+
+fabio:BookSeries a owl:Class ;
+    rdfs:label "book series"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A sequence of books having certain characteristics in common that are formally identified together as a group."@en .
+
+fabio:Journal a owl:Class ;
+    rdfs:label "journal"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A scholarly periodical primarily devoted to the publication of original research papers."@en .
+
+frbr:partOf a owl:ObjectProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:isDefinedBy <http://purl.org/vocab/frbr/core> ;
+    skos:definition "An endeavour incorporating an endeavour."@en .
+
+lpwcp:hasConference a owl:ObjectProperty ;
+    rdfs:label "has conference"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the conference of a paper"@en .
+
+<https://w3id.org/scilex/ap/lpwc/module/venues> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Journals, proceedings, books, book series, conference series and their editions, with the chain from a paper to its venue."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:title "Venues"@en ;
+    owl:versionInfo "0.12.0 (iteration 12)" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+sxv:eventPlace a owl:DatatypeProperty ;
+    rdfs:label "event place"@en ;
+    rdfs:comment "Place where a conference edition took place, as a free-text string (BibLaTeX location). iter8: on the edition (bibo:Conference), not on the series (lpwc:conference)."@en ;
+    rdfs:domain bibo:Conference ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+bibo:Conference a owl:Class ;
+    rdfs:label "Conference"@en ;
+    rdfs:isDefinedBy bibo: ;
+    rdfs:seeAlso lpwc:conference ;
+    sxv:declarationInferred true .
+
+lpwc:conference a owl:Class ;
+    rdfs:label "Conference"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "A Conference where Papers are published"@en .
+

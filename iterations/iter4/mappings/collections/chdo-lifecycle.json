@@ -1,0 +1,39 @@
+{
+  "$schema": "../collection-profile.schema.json",
+  "schemaVersion": 1,
+  "slug": "chdo-lifecycle",
+  "use_case": "UCB",
+  "source": "CHDO_Lifecycle.bib",
+  "title": "Cultural Heritage digital-object lifecycle (curated, multi-annotator)",
+  "description": "Curated collection on the lifecycle of Cultural Heritage digital objects, annotated by three annotators (per-annotator relevance scores) on a lifecycle-step / ontology / tool grid.",
+  "extends": [
+    "_scilex-defaults"
+  ],
+  "tags": {
+    "dimensions": [
+      "LIFECYCLESTEP",
+      "ONTOLOGY",
+      "TOOL",
+      "TOOLTYPE",
+      "SEMWEBTECHNO",
+      "PROJECT",
+      "STANDARD",
+      "ANNOT",
+      "UNIBO-CR",
+      "UEDIN-SB",
+      "FFDS-JS"
+    ],
+    "dimension_patterns": [],
+    "dimension_aliases": {},
+    "slash_form": false,
+    "plain": {
+      "ACQUISITION": [
+        "ManuallyAdded"
+      ],
+      "WORKFLOW": [
+        "OutOfScope",
+        "star"
+      ]
+    }
+  }
+}

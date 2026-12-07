@@ -1,0 +1,93 @@
+# scilex-lpwc-ap -- iteration 10 -- RML: results the papers report (survey bundle part `results`).
+# ORSD UCR22, UCR23, GCQ19, GCQ63, GCQ64, GCQ76-78.
+#
+# One row = one score: the paper reporting it, the system it belongs to (and whether it is the
+# paper's own system), the dataset and its named version, the split, the setting, the metric,
+# the value, the table it was read from, the model that read it, and the person who kept or
+# corrected it (SciLEx scilex/kg/bundle.py, only kept / corrected results are exported).
+#
+# Run only for a collection whose profile names a survey bundle ({{SURVEY}}). Everything is
+# staged (urn:scilex:staging#res* predicates) and sparql/09-results.ru builds the triples for
+# the papers of the graph only (a release keeps only the papers kept; results extracted on
+# excluded papers are left out). Agent strings are staged on their own node with st:wfAgent,
+# so sparql/03d (a) resolves them like every other agent of the bundle.
+
+@prefix rml:     <http://w3id.org/rml/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix sxfn:    <https://w3id.org/scilex/fn#> .
+@prefix st:      <urn:scilex:staging#> .
+@prefix :        <https://w3id.org/scilex/mapping/results#> .
+
+:results rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.results[*]" .
+
+:Result
+    rml:logicalSource :results ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:result/{result}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:resId ; rml:objectMap [ rml:reference "result" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resPaper ; rml:objectMap [ rml:template "{{BASE}}br/{paper}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resSystem ; rml:objectMap [ rml:reference "system" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resSystemIri ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:resultSystem ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "system" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resProposed ;
+        rml:objectMap [ rml:reference "proposed" ] ] ;  # typed in sparql/09 (JSON true -> "True")
+    rml:predicateObjectMap [ rml:predicate st:resDatasetName ; rml:objectMap [ rml:reference "dataset" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resDataset ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:resultDataset ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "dataset" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resDatasetNotation ;
+        rml:objectMap [
+            rml:functionExecution [ rml:function sxfn:resultDatasetNotation ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "dataset" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resVersion ; rml:objectMap [ rml:reference "version" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resVersionIri ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:resultDatasetVersion ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "dataset" ] ] ,
+                          [ rml:parameter sxfn:value2 ; rml:inputValueMap [ rml:reference "version" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resVersionNotation ;
+        rml:objectMap [
+            rml:functionExecution [ rml:function sxfn:resultDatasetVersionNotation ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "dataset" ] ] ,
+                          [ rml:parameter sxfn:value2 ; rml:inputValueMap [ rml:reference "version" ] ] ] ] ] ;
+    # optional fields (iter10): mapped when the bundle gives them (SciLEx request SX-25)
+    rml:predicateObjectMap [ rml:predicate st:resTask ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:resultTask ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "task" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resTaskNotation ;
+        rml:objectMap [
+            rml:functionExecution [ rml:function sxfn:resultTaskNotation ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "task" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resKind ; rml:objectMap [ rml:reference "kind" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resCaption ; rml:objectMap [ rml:reference "caption" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resRowLabel ; rml:objectMap [ rml:reference "row_label" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resColumnLabel ; rml:objectMap [ rml:reference "column_label" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resCell ; rml:objectMap [ rml:reference "cell" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resSplit ; rml:objectMap [ rml:reference "split" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resSetting ; rml:objectMap [ rml:reference "setting" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resMetric ; rml:objectMap [ rml:reference "metric" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resMetricIri ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:entityIri ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:constant "metric" ] ] ,
+                          [ rml:parameter sxfn:value2 ; rml:inputValueMap [ rml:reference "metric" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resValue ; rml:objectMap [ rml:reference "value" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resTable ; rml:objectMap [ rml:reference "table" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resExtractor ; rml:objectMap [ rml:reference "extracted_by" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resOutcome ; rml:objectMap [ rml:reference "outcome" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resReviewer ; rml:objectMap [ rml:reference "reviewer" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:resAt ; rml:objectMap [ rml:reference "at" ] ] .
+
+# agents, resolved by sparql/03d (a)
+:Extractor
+    rml:logicalSource :results ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:result-agent/{extracted_by}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "extracted_by" ] ] .
+
+:Reviewer
+    rml:logicalSource :results ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:result-agent/{reviewer}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "reviewer" ] ] .

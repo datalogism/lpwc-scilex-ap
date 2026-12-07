@@ -1,0 +1,170 @@
+# scilex-lpwc-ap -- iteration 9 -- RML: workflow provenance of the survey bundle
+# (ORSD AR1, AR3, AR9, AR12, AR13, LR1, LR5, LR6, UCR6, UCR17).
+#
+# Who did what in the review: annotation campaigns, automatic proposals and the human
+# decisions on them, who set each code, paper validation, screening decisions, exclusions,
+# the review's journal. Parts written by SciLEx (scilex/kg/bundle.py, survey bundle
+# schema 1): campaigns, campaign_agents, proposals, proposal_codes, proposal_models,
+# code_provenance, assignments, screening, excluded, journal, members.
+#
+# Run only for a collection whose profile names a survey bundle ({{SURVEY}}). Agents arrive
+# as text (an ORCID iD IRI, a pseudonym "agent/<n>", a user name, "model:<id>" for an
+# automatic annotator, "filter:<criterion>" for an eligibility filter): this mapping stages
+# the rows (urn:scilex:staging#wf* predicates) and sparql/03d-workflow.ru resolves the agents,
+# builds the annotations and deletes nothing; sparql/99 deletes the staging triples.
+# Proposed values get their coding concepts here, like the codes (:CodingConcept), so the
+# grid steps of sparql/03c and the labels of sparql/04 apply to them too.
+
+@prefix rml:     <http://w3id.org/rml/> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix sxv:     <https://w3id.org/scilex/vocab#> .
+@prefix sxfn:    <https://w3id.org/scilex/fn#> .
+@prefix st:      <urn:scilex:staging#> .
+@prefix :        <https://w3id.org/scilex/mapping/workflow#> .
+
+:campaigns      rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.campaigns[*]" .
+:campaignAgents rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.campaign_agents[*]" .
+:proposals      rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.proposals[*]" .
+:proposalCodes  rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.proposal_codes[*]" .
+:proposalModels rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.proposal_models[*]" .
+:codeProvenance rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.code_provenance[*]" .
+:assignments    rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.assignments[*]" .
+:screening      rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.screening[*]" .
+:excluded       rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.excluded[*]" .
+:journal        rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.journal[*]" .
+:members        rml:source "{{SURVEY}}" ; rml:referenceFormulation rml:JSONPath ; rml:iterator "$.members[*]" .
+
+# ---------------------------------------------------------------------------
+# Annotation campaigns (AR1): the activity, its participants (people and models)
+# ---------------------------------------------------------------------------
+
+:Campaign
+    rml:logicalSource :campaigns ;
+    rml:subjectMap [ rml:template "{{BASE}}campaign/{campaign}" ;
+        rml:class sxv:AnnotationCampaign , prov:Activity ] ;
+    rml:predicateObjectMap [ rml:predicate dcterms:title ; rml:objectMap [ rml:reference "name" ] ] ;
+    rml:predicateObjectMap [ rml:predicate dcterms:identifier ; rml:objectMap [ rml:reference "campaign" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAt ; rml:objectMap [ rml:reference "created_at" ] ] .
+
+:CampaignAgent
+    rml:logicalSource :campaignAgents ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:campaign-agent/{campaign}/{agent}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfCampaign ;
+        rml:objectMap [ rml:template "{{BASE}}campaign/{campaign}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "agent" ] ] .
+
+# ---------------------------------------------------------------------------
+# Automatic proposals and the decisions on them (AR9, AR13)
+# ---------------------------------------------------------------------------
+
+:Proposal
+    rml:logicalSource :proposals ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:proposal/{proposal}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfPaper ; rml:objectMap [ rml:template "{{BASE}}br/{paper}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfCampaign ;
+        rml:objectMap [ rml:template "{{BASE}}campaign/{campaign}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfCampaignId ; rml:objectMap [ rml:reference "campaign" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfOutcome ; rml:objectMap [ rml:reference "outcome" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "reviewer" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAt ; rml:objectMap [ rml:reference "at" ] ] .
+
+:ProposalCode
+    rml:logicalSource :proposalCodes ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:proposal-code/{proposal}/{side}/{code}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfProposal ;
+        rml:objectMap [ rml:template "urn:scilex:staging:proposal/{proposal}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfSide ; rml:objectMap [ rml:reference "side" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfConcept ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:codingConcept ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "code" ] ] ] ] ] .
+
+# The value a model proposed is a value of the grid dimension, coded or not.
+:ProposalConcept
+    rml:logicalSource :proposalCodes ;
+    rml:subjectMap [ rml:class skos:Concept ;
+        rml:functionExecution [ rml:function sxfn:codingConcept ;
+            rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "code" ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate skos:inScheme ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:codingScheme ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "code" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate skos:notation ; rml:objectMap [ rml:reference "code" ] ] .
+
+:ProposalModel
+    rml:logicalSource :proposalModels ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:proposal-model/{proposal}/{agent}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfProposal ;
+        rml:objectMap [ rml:template "urn:scilex:staging:proposal/{proposal}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "agent" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAt ; rml:objectMap [ rml:reference "at" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfConfidence ; rml:objectMap [ rml:reference "confidence" ] ] .
+
+# ---------------------------------------------------------------------------
+# Who set each current code (AR3, UCR6)
+# ---------------------------------------------------------------------------
+
+:CodeProvenance
+    rml:logicalSource :codeProvenance ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:code/{paper}/{code}/{agent}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfPaper ; rml:objectMap [ rml:template "{{BASE}}br/{paper}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfConcept ;
+        rml:objectMap [ rml:termType rml:IRI ;
+            rml:functionExecution [ rml:function sxfn:codingConcept ;
+                rml:input [ rml:parameter sxfn:value ; rml:inputValueMap [ rml:reference "code" ] ] ] ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "agent" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfHow ; rml:objectMap [ rml:reference "how" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAt ; rml:objectMap [ rml:reference "at" ] ] .
+
+# ---------------------------------------------------------------------------
+# Paper level: assignment and validation (UCR6, AR12), screening, exclusion (LR6, UCR17)
+# ---------------------------------------------------------------------------
+
+:Assignment
+    rml:logicalSource :assignments ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:assignment/{paper}/{role}/{agent}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfPaper ; rml:objectMap [ rml:template "{{BASE}}br/{paper}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfRole ; rml:objectMap [ rml:reference "role" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "agent" ] ] .
+
+:Screening
+    rml:logicalSource :screening ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:screening/{paper}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfPaper ; rml:objectMap [ rml:template "{{BASE}}br/{paper}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfDecision ; rml:objectMap [ rml:reference "decision" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "by" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAt ; rml:objectMap [ rml:reference "at" ] ] .
+
+:Exclusion
+    rml:logicalSource :excluded ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:exclusion/{paper}/{by}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfPaper ; rml:objectMap [ rml:template "{{BASE}}br/{paper}" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "by" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfCriterion ; rml:objectMap [ rml:reference "criterion" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfCause ; rml:objectMap [ rml:reference "cause" ] ] .
+
+# ---------------------------------------------------------------------------
+# The review's journal (LR1, LR5): one activity per event
+# ---------------------------------------------------------------------------
+
+:JournalEvent
+    rml:logicalSource :journal ;
+    rml:subjectMap [ rml:template "{{BASE}}activity/journal/{n}" ;
+        rml:class sxv:WorkflowActivity , prov:Activity ] ;
+    rml:predicateObjectMap [ rml:predicate sxv:activityType ; rml:objectMap [ rml:reference "activity" ] ] ;
+    rml:predicateObjectMap [ rml:predicate dcterms:description ; rml:objectMap [ rml:reference "message" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "agent" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAt ; rml:objectMap [ rml:reference "at" ] ] .
+
+# ---------------------------------------------------------------------------
+# Members: their names, when the dump's disclosure level gives them
+# ---------------------------------------------------------------------------
+
+:Member
+    rml:logicalSource :members ;
+    rml:subjectMap [ rml:template "urn:scilex:staging:member/{id}" ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfAgent ; rml:objectMap [ rml:reference "id" ] ] ;
+    rml:predicateObjectMap [ rml:predicate st:wfName ; rml:objectMap [ rml:reference "name" ] ] .

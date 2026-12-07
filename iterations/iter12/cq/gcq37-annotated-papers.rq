@@ -1,0 +1,46 @@
+# GCQ37 -- Which papers were annotated by whom, and which remain unannotated?
+#
+# Expected result: (collection, annotator, papers, annotations) and a row "(not annotated)" with the
+#   collection members that carry no code of a grid dimension. Every code is an oa:Annotation
+#   (iter6, ORSD AR3); the annotator (dcterms:creator) comes with the survey bundle (iter5, SR8),
+#   so collections mapped from their BibLaTeX export only show "(unknown annotator)". Free keywords
+#   (oa:tagging) and SciLEx / workflow tags are not grid annotations and are left out.
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+
+SELECT ?collection ?annotator (COUNT(DISTINCT ?paper) AS ?papers) (COUNT(DISTINCT ?an) AS ?annotations)
+WHERE {
+  { ?an a oa:Annotation ; oa:hasTarget ?paper ; oa:hasBody ?c ; oa:motivatedBy oa:classifying .
+    ?c skos:inScheme ?scheme . ?scheme dcterms:type sxv:GridTags .
+    OPTIONAL { ?an dcterms:creator ?who }
+    BIND (COALESCE(STR(?who), "(unknown annotator)") AS ?annotator) }
+  UNION
+  { ?paper a lpwc:paper .
+    FILTER NOT EXISTS { ?paper dcterms:subject ?c2 . ?c2 skos:inScheme ?s2 . ?s2 dcterms:type sxv:GridTags }
+    BIND ("(not annotated)" AS ?annotator) }
+  ?paper void:inDataset/rdfs:label ?collection .
+}
+GROUP BY ?collection ?annotator
+ORDER BY ?collection ?annotator

@@ -1,0 +1,224 @@
+{
+  "$schema": "../collection-profile.schema.json",
+  "schemaVersion": 1,
+  "slug": "re-slr",
+  "use_case": "UCD",
+  "source": "SciLex_RE_SystLitReview.bib",
+  "title": "SciLEx systematic literature review on Relation Extraction",
+  "description": "Completed systematic review of relation extraction (2019-2024): bibliographic records, citation links and the review coding grid.",
+  "extends": [
+    "_scilex-defaults"
+  ],
+  "tags": {
+    "dimensions": [
+      {
+        "name": "TASK",
+        "origin": "grid",
+        "lpwc": "task",
+        "broader": {
+          "EndToEndRE": [
+            "RelationExtraction"
+          ]
+        },
+        "implies": {
+          "RelationClassif": [
+            "RelationExtraction"
+          ],
+          "RelationIdentification": [
+            "RelationExtraction"
+          ]
+        }
+      },
+      {
+        "name": "DATASET",
+        "origin": "grid",
+        "lpwc": "dataset"
+      },
+      {
+        "name": "DATASET_CREATED",
+        "origin": "grid",
+        "lpwc": "introducedBy",
+        "target": "DATASET"
+      },
+      {
+        "name": "PTM",
+        "origin": "grid",
+        "lpwc": "model"
+      },
+      {
+        "name": "MODEL",
+        "origin": "grid",
+        "lpwc": "model"
+      },
+      {
+        "name": "ARCHI",
+        "origin": "grid",
+        "lpwc": "method"
+      },
+      "LANG",
+      {
+        "name": "GRANULARITY",
+        "values": {
+          "type": "closed",
+          "list": [
+            "Sentences",
+            "Document"
+          ]
+        }
+      },
+      "SOURCE",
+      "DOMAIN",
+      "INPUT",
+      "LEARNINGMETHOD",
+      "DATASETSPLIT",
+      "DATATYPEPROP",
+      {
+        "name": "NBTYPEREL",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "NBTYPEENTITY",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "NBDATASET",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "NBENTITY",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "NBTRIPLES",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "NBDOC",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "NBSENT",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "NBMODEL",
+        "values": {
+          "type": "magnitude"
+        }
+      },
+      {
+        "name": "MANUALANNOTATION",
+        "values": {
+          "type": "closed",
+          "list": [
+            "0",
+            "1",
+            "Partial"
+          ]
+        }
+      },
+      "USE_NER",
+      {
+        "name": "BENCHMARKTYPE",
+        "values": {
+          "type": "closed",
+          "list": [
+            "Quanti",
+            "Quali"
+          ]
+        }
+      },
+      "SELECTIONMETHOD",
+      {
+        "name": "SYNTHGENERATION_BIN",
+        "values": {
+          "type": "binary"
+        }
+      },
+      {
+        "name": "OBJECTPROPERTIES_BIN",
+        "values": {
+          "type": "binary"
+        }
+      },
+      {
+        "name": "USENEGATIVEEXAMPLE_BIN",
+        "values": {
+          "type": "binary"
+        }
+      },
+      {
+        "name": "COSTEVAL_BIN",
+        "values": {
+          "type": "binary"
+        }
+      },
+      {
+        "name": "DECODINGMETHOD_BIN",
+        "values": {
+          "type": "binary"
+        }
+      },
+      {
+        "name": "LINEARIZEDGRAPH_BIN",
+        "values": {
+          "type": "binary",
+          "other_to": "LINEARIZATION"
+        }
+      },
+      {
+        "name": "LINEARIZATION",
+        "origin": "grid",
+        "values": {
+          "type": "open"
+        },
+        "question": "How is the graph linearised in the model's input or output (iter6: split from the non-binary values of LINEARIZEDGRAPH_BIN)?"
+      },
+      {
+        "name": "LOSSUPDATE_BIN",
+        "values": {
+          "type": "binary"
+        }
+      },
+      {
+        "name": "SURVEY_METHODO_BIN",
+        "values": {
+          "type": "binary"
+        }
+      }
+    ],
+    "dimension_patterns": [],
+    "dimension_aliases": {
+      "TASL": "TASK",
+      "DATSET": "DATASET",
+      "DARASET": "DATASET"
+    },
+    "slash_form": true,
+    "plain": {
+      "WORKFLOW": [
+        "DONE",
+        "TO_EXCLUDE?",
+        "EXAMPLE",
+        "STAR",
+        "TOCKECH",
+        "FILTER_STEP",
+        "2026",
+        "⚠️ INVALID DOI"
+      ]
+    }
+  }
+}

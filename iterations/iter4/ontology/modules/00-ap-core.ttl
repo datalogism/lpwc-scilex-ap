@@ -1,0 +1,67 @@
+# scilex-lpwc-ap -- module 00: profile header, SciLEx extension terms, alignments.
+# Hand-written. Merged with the generated reused-term declarations
+# (modules/10-reused-terms.ttl) into ../scilex-lpwc-ap.ttl by ../scripts/build_ontology.py.
+
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix pro:     <http://purl.org/spar/pro/> .
+@prefix lpwc:    <https://linkedpaperswithcode.com/class/> .
+@prefix sxv:     <https://w3id.org/scilex/vocab#> .
+
+<https://w3id.org/scilex/ap/lpwc>
+    a owl:Ontology ;
+    dcterms:title "SciLEx application profile: OpenCitations/SPAR + Linked Papers With Code"@en ;
+    dcterms:description """Application profile for the RDF output of SciLEx systematic literature
+reviews. Bibliographic and citation data follow the OpenCitations Data Model (OCDM 2.1.0) on the
+SPAR ontologies (FaBiO, CiTO, C4O, PRO, DataCite); machine-learning content (tasks, datasets,
+models, methods) reuses the Linked Papers With Code (LPWC) ontology; the review's coding scheme is
+expressed in SKOS. Reused terms are declared MIREOT-style (no owl:imports); this ontology adds only
+the few sxv: terms nothing else covers."""@en ;
+    owl:versionInfo "0.3.0 (iteration 3)" ;
+    owl:versionIRI <https://w3id.org/scilex/ap/lpwc/0.3.0> ;
+    owl:priorVersion <https://w3id.org/scilex/ap/lpwc/0.2.0> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Celian Ringwald" ;
+    dcterms:modified "2026-11-10"^^xsd:date ;
+    vann:preferredNamespacePrefix "sxv" ;
+    vann:preferredNamespaceUri "https://w3id.org/scilex/vocab#" ;
+    rdfs:seeAlso <https://github.com/opencitations/metadata/tree/master/documentation> ,
+                 <https://github.com/metaphacts/linkedpaperswithcode> .
+
+# ---------------------------------------------------------------------------
+# SciLEx extension terms (sxv:) -- only where OCDM/SPAR/LPWC have no term
+# ---------------------------------------------------------------------------
+
+sxv:position
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "position"@en ;
+    rdfs:comment "1-based position of an agent role in the ordered name list it comes from (author, editor, bookauthor). Complements the OCDM oco:hasNext chain so that 'first author' is a one-hop query."@en ;
+    rdfs:domain pro:RoleInTime ;
+    rdfs:range xsd:integer ;  # >= 1, enforced by SHACL
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:eventPlace
+    a owl:DatatypeProperty ;
+    rdfs:label "event place"@en ;
+    rdfs:comment "Place where a conference took place, as a free-text string (BibLaTeX location). To be replaced by a proper event/place model in a later iteration."@en ;
+    rdfs:domain lpwc:conference ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+# ---------------------------------------------------------------------------
+# Alignments between the two cores (LPWC declares no subclass axioms)
+# ---------------------------------------------------------------------------
+
+lpwc:paper rdfs:subClassOf fabio:Expression .
+
+# In this profile, LPWC tasks / datasets / models / methods are minted from the
+# review's coding scheme, so they are also SKOS concepts.
+lpwc:task    rdfs:subClassOf skos:Concept .
+lpwc:dataset rdfs:subClassOf skos:Concept .
+lpwc:model   rdfs:subClassOf skos:Concept .
+lpwc:method  rdfs:subClassOf skos:Concept .

@@ -1,0 +1,20 @@
+# scilex-lpwc-ap -- iteration 9 -- SHACL, GENERAL level (valid for any SciLEx collection).
+# Events of the review's journal (sparql/03d, ORSD LR1, LR5).
+# One targeted node shape per file, constraints on the focus node's own triples only
+# (see ../README.md: how X-DigCheck evaluates shapes).
+
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix sxv:     <https://w3id.org/scilex/vocab#> .
+@prefix sxsh:    <https://w3id.org/scilex/ap/lpwc/shapes#> .
+
+sxsh:WorkflowActivityShape
+    a sh:NodeShape ;
+    rdfs:label "Review workflow activity (journal event)"@en ;
+    sh:targetClass sxv:WorkflowActivity ;
+    sh:property [ sh:path sxv:activityType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path prov:endedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasAssociatedWith ; sh:nodeKind sh:IRI ;
+        sh:or ( [ sh:class prov:Agent ] [ sh:class prov:SoftwareAgent ] ) ] .

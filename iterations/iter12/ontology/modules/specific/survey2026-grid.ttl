@@ -1,0 +1,588 @@
+@prefix coding: <https://w3id.org/scilex/data/survey2026/coding/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lpwc: <https://linkedpaperswithcode.com/class/> .
+@prefix lpwcp: <https://linkedpaperswithcode.com/property/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+
+coding:ARCHI a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:method,
+        lpwcp:hasMethod ;
+    skos:definition "Values seen: Embedding, Transformer, LargeLanguageModelLlm, classifLayer, GNN"@en ;
+    skos:prefLabel "ARCHI" .
+
+coding:ARCHI_COMPONENT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:method,
+        lpwcp:hasMethod ;
+    skos:definition "Values seen: MLPHead, Attention, BiLSTM, LSTM, EntityMarkers"@en ;
+    skos:prefLabel "ARCHI_COMPONENT" .
+
+coding:ARTEFACT_AVAILABILITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Code, 0, Data, Weights, Predictions"@en ;
+    skos:prefLabel "ARTEFACT_AVAILABILITY" .
+
+coding:BACKBONE_FAMILY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: EncoderOnly, NonTransformer, DecoderOnly, EncoderDecoder, NA"@en ;
+    skos:prefLabel "BACKBONE_FAMILY" .
+
+coding:BASE_SYSTEM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:model,
+        lpwcp:hasModel ;
+    skos:definition "Values seen: ATLOP, REBEL, spaCy, PCNN, GAIN"@en ;
+    skos:prefLabel "BASE_SYSTEM" .
+
+coding:BENCHMARKTYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Quanti"@en ;
+    skos:prefLabel "BENCHMARKTYPE" .
+
+coding:COSTEVAL_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1"@en ;
+    skos:prefLabel "COSTEVAL_BIN" .
+
+coding:COST_ENERGY_KWH a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."@en ;
+    skos:prefLabel "COST_ENERGY_KWH" .
+
+coding:COST_ENERGY_REPORTED a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."@en ;
+    skos:prefLabel "COST_ENERGY_REPORTED" .
+
+coding:COST_FLOPS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."@en ;
+    skos:prefLabel "COST_FLOPS" .
+
+coding:COST_GPU_HOURS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."@en ;
+    skos:prefLabel "COST_GPU_HOURS" .
+
+coding:COST_HARDWARE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."@en ;
+    skos:prefLabel "COST_HARDWARE" .
+
+coding:COST_PARAMS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."@en ;
+    skos:prefLabel "COST_PARAMS" .
+
+coding:COST_PHASE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."@en ;
+    skos:prefLabel "COST_PHASE" .
+
+coding:COST_REPORT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, Hardware, Params, GPUHours, TrainingSteps"@en ;
+    skos:prefLabel "COST_REPORT" .
+
+coding:COVERAGE_END a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 2020, NA, 2023, 2017, 2024"@en ;
+    skos:prefLabel "COVERAGE_END" .
+
+coding:COVERAGE_START a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NSP, 2018, 2004, NA, 2020"@en ;
+    skos:prefLabel "COVERAGE_START" .
+
+coding:DATASET a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:dataset,
+        lpwcp:usesDataset ;
+    skos:definition "Values seen: TACRED, ConllNer, OpenEntity, Record, Squad11"@en ;
+    skos:prefLabel "DATASET" .
+
+coding:DATASETSPLIT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: ChallengingCriteria, 0"@en ;
+    skos:prefLabel "DATASETSPLIT" .
+
+coding:DATASET_CREATED a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwcp:introducedBy ;
+    skos:definition "Values seen: NA, LifelongFewRel, ACE2004, NSP, RD1+"@en ;
+    skos:prefLabel "DATASET_CREATED" ;
+    skos:related coding:DATASET_EVAL .
+
+coding:DATASET_MODEL_INTERACTION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NA, Analytical, Mention, None, Experimental"@en ;
+    skos:prefLabel "DATASET_MODEL_INTERACTION" .
+
+coding:DATASET_SPLIT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Random, Predefined, NSP, ByRelation, ManualTest"@en ;
+    skos:prefLabel "DATASET_SPLIT" .
+
+coding:DATASET_TRAIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:dataset,
+        lpwcp:usesDataset,
+        sxv:trainsOn ;
+    skos:definition "Values seen: TACRED, DocRED, FewRel, NYT, ACE2005"@en ;
+    skos:prefLabel "DATASET_TRAIN" .
+
+coding:DATATYPEPROP a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0"@en ;
+    skos:prefLabel "DATATYPEPROP" .
+
+coding:DATATYPE_PROP a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: String, Date, None, Number, Nsp"@en ;
+    skos:prefLabel "DATATYPE_PROP" .
+
+coding:DECODING a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Greedy, NA, ConstrainedKB, Sampling, BeamSearch"@en ;
+    skos:prefLabel "DECODING" .
+
+coding:DECODINGMETHOD_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, 1"@en ;
+    skos:prefLabel "DECODINGMETHOD_BIN" .
+
+coding:DERIVED_FROM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: DocRED, NYT10, FewRel, DBpedia, TACRED"@en ;
+    skos:prefLabel "DERIVED_FROM" .
+
+coding:DOMAIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: News, Encyclopedic, Biomedical, Web, Scientific"@en ;
+    skos:prefLabel "DOMAIN" .
+
+coding:ENTITY_OFFSETS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, Char, Token"@en ;
+    skos:prefLabel "ENTITY_OFFSETS" .
+
+coding:EVAL_METRIC a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: MicroF1, Precision, Recall, Accuracy, MacroF1"@en ;
+    skos:prefLabel "EVAL_METRIC" .
+
+coding:EVAL_SETTING a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Supervised, FewShot, ZeroShot, InContextLearning, CrossDomain"@en ;
+    skos:prefLabel "EVAL_SETTING" .
+
+coding:EXCLUSION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:prefLabel "EXCLUSION" .
+
+coding:GRANULARITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Sentence, Document, NSP, Nsp, NA"@en ;
+    skos:prefLabel "GRANULARITY" .
+
+coding:HUMAN_BASELINE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, 1, Yes"@en ;
+    skos:prefLabel "HUMAN_BASELINE" .
+
+coding:INCLUSION_EXCEPTION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:prefLabel "INCLUSION_EXCEPTION" .
+
+coding:INPUT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Text, GoldEntities, NER, RelationDescriptions, Image"@en ;
+    skos:prefLabel "INPUT" .
+
+coding:KB_SOURCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Wikidata, None, Freebase, NA, DBpedia"@en ;
+    skos:prefLabel "KB_SOURCE" .
+
+coding:KEY_FINDINGS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: SeeNote"@en ;
+    skos:prefLabel "KEY_FINDINGS" .
+
+coding:LANG a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: English, Chinese, Arabic, Multi, NSP"@en ;
+    skos:prefLabel "LANG" .
+
+coding:LANG_ORIGIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Native, Translated"@en ;
+    skos:prefLabel "LANG_ORIGIN" .
+
+coding:LEARNINGMETHOD a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Promptbased, Training, HLR, Snowball, EM_optimisation"@en ;
+    skos:prefLabel "LEARNINGMETHOD" .
+
+coding:LICENSE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NA, LDC, NSP, CC-BY-4.0, CC-BY-SA-4.0"@en ;
+    skos:prefLabel "LICENSE" .
+
+coding:LINEARISATION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Na, NA, (s,p,o), AugmentedNL, JSON"@en ;
+    skos:prefLabel "LINEARISATION" .
+
+coding:LINEARISATION_FACTORISED a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, 1"@en ;
+    skos:prefLabel "LINEARISATION_FACTORISED" .
+
+coding:LINEARIZEDGRAPH_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: None, [s]s[r]p[o]..., JsonData, HeadEntity: s TailEntity: o Relation:p, (entytyType: s, (r:o),...)"@en ;
+    skos:prefLabel "LINEARIZEDGRAPH_BIN" .
+
+coding:LLM_ROLE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: None, Extractor, DataGenerator, Evaluator, Annotator"@en ;
+    skos:prefLabel "LLM_ROLE" .
+
+coding:LOSS_UPDATE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1, 0, NA, Nsp"@en ;
+    skos:prefLabel "LOSS_UPDATE" .
+
+coding:MANUALANNOTATION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1"@en ;
+    skos:prefLabel "MANUALANNOTATION" .
+
+coding:MANUAL_ANNOTATION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, Full, Partial, Nsp, NSP"@en ;
+    skos:prefLabel "MANUAL_ANNOTATION" .
+
+coding:MATCH_CRITERION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NA, Strict, Boundaries, KBID, SetOfStrings"@en ;
+    skos:prefLabel "MATCH_CRITERION" .
+
+coding:MODEL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:model,
+        lpwcp:hasModel ;
+    skos:definition "Values seen: ATLOP, LSR, EoG, PCNN, CNN"@en ;
+    skos:prefLabel "MODEL" .
+
+coding:NBDATASET a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 10°, 10¹, 10^1, 10^0, 10⁰"@en ;
+    skos:prefLabel "NBDATASET" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBTRIPLES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0"@en ;
+    skos:prefLabel "NBTRIPLES" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NBTYPEREL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0"@en ;
+    skos:prefLabel "NBTYPEREL" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_DATASET a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 2, 1, 3, 4, NA"@en ;
+    skos:prefLabel "NB_DATASET" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_DOC a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1e3, 1e9, 1e2, 1E3, NSP"@en ;
+    skos:prefLabel "NB_DOC" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_ENTITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NSP, 1E4, Nsp, 1E3, 1e4"@en ;
+    skos:prefLabel "NB_ENTITY" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_ENTITY_TYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1e0, 1E0, Nsp, 1e9, 1e1"@en ;
+    skos:prefLabel "NB_ENTITY_TYPE" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_MODEL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NA, 1E1, 1e1, 1e0, Nsp"@en ;
+    skos:prefLabel "NB_MODEL" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_REL_TYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1E1, 1E0, 1E2, 1e1, 1e0"@en ;
+    skos:prefLabel "NB_REL_TYPE" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_SENT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1e4, 1e5, 1e3, Nsp, 1E4"@en ;
+    skos:prefLabel "NB_SENT" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NB_TRIPLES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1e4, 1e3, 1e5, 1E3, 1e6"@en ;
+    skos:prefLabel "NB_TRIPLES" ;
+    sxv:valueType sxv:MagnitudeValues .
+
+coding:NEGATIVE_EXAMPLES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, ExplicitLabel, ImplicitPairs, Nsp"@en ;
+    skos:prefLabel "NEGATIVE_EXAMPLES" .
+
+coding:NER_TOOL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Manual, SpaCy, NA, Wikilinks, None"@en ;
+    skos:prefLabel "NER_TOOL" .
+
+coding:NESTED_ENTITIES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, 1"@en ;
+    skos:prefLabel "NESTED_ENTITIES" .
+
+coding:NOREL_EXCLUDED a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NSP, 1, 0, NA"@en ;
+    skos:prefLabel "NOREL_EXCLUDED" .
+
+coding:OBJECTPROPERTIES_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1, 0"@en ;
+    skos:prefLabel "OBJECTPROPERTIES_BIN" .
+
+coding:OBJECT_GROUNDING a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: String, KBID, Nsp, LabelLinked, IRI"@en ;
+    skos:prefLabel "OBJECT_GROUNDING" .
+
+coding:PAPER_TYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Model or Method, Dataset, Benchmark, Review or State of the art"@en ;
+    skos:prefLabel "PAPER_TYPE" .
+
+coding:PRETRAIN_OVERLAP_RISK a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: NSP, High, Low, Checked, NA"@en ;
+    skos:prefLabel "PRETRAIN_OVERLAP_RISK" .
+
+coding:PTM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:model,
+        lpwcp:hasModel ;
+    skos:definition "Values seen: BERT, GloVe, RoBERTa, LLaMA, GPT4"@en ;
+    skos:prefLabel "PTM" .
+
+coding:RELATION_GROUNDING a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: String, KBID, LabelLinked, NSP, IRI"@en ;
+    skos:prefLabel "RELATION_GROUNDING" .
+
+coding:REPORTS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, EvaluationCritique, Cost, LLMExtraction, CodeAvailability"@en ;
+    skos:prefLabel "REPORTS" .
+
+coding:SELECTION_METHOD a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: KBAlignment, NA, QualityFilter, Random, TopicFilter"@en ;
+    skos:prefLabel "SELECTION_METHOD" .
+
+coding:SOURCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: CN-DBpedia, ConceptNet, Fewrel, ATOMIC, NELL"@en ;
+    skos:prefLabel "SOURCE" .
+
+coding:SUPERVISION_SOURCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Manual, DistantSupervision, NSP, Synthetic, ModelPredicted"@en ;
+    skos:prefLabel "SUPERVISION_SOURCE" .
+
+coding:SURVEY_METHODOLOGY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: None, NA, FullSLR, PartialSLR"@en ;
+    skos:prefLabel "SURVEY_METHODOLOGY" .
+
+coding:SURVEY_METHODO_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1"@en ;
+    skos:prefLabel "SURVEY_METHODO_BIN" .
+
+coding:SURVEY_TYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Qualitative, NA, ResultsCompilation, Experimental"@en ;
+    skos:prefLabel "SURVEY_TYPE" .
+
+coding:SW_COVERAGE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Mention, NA, None, Central"@en ;
+    skos:prefLabel "SW_COVERAGE" .
+
+coding:SYNTHGENERATION_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0"@en ;
+    skos:prefLabel "SYNTHGENERATION_BIN" .
+
+coding:TAGGING_SCHEME a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Span, BIO, NA, NSP, TokenIndex"@en ;
+    skos:prefLabel "TAGGING_SCHEME" .
+
+coding:TASK a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:task,
+        lpwcp:hasTask ;
+    skos:definition "Values seen: RC, RI, RE, NER, RelationExtraction"@en ;
+    skos:prefLabel "TASK" .
+
+coding:TEXT_SOURCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Wikipedia, NA, Other, NYT, Web"@en ;
+    skos:prefLabel "TEXT_SOURCE" .
+
+coding:TRAINING_REGIME a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: Finetuning, FineTuning, PEFT, NoTraining, FromScratch"@en ;
+    skos:prefLabel "TRAINING_REGIME" .
+
+coding:USENEGATIVEEXAMPLE_BIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1"@en ;
+    skos:prefLabel "USENEGATIVEEXAMPLE_BIN" .
+
+coding:USE_NER a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 1"@en ;
+    skos:prefLabel "USE_NER" .
+
+coding:VERSION_UNSTATED a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    skos:definition "Values seen: 0, 1"@en ;
+    skos:prefLabel "VERSION_UNSTATED" .
+
+coding:DATASET_EVAL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> ;
+    rdfs:seeAlso lpwc:dataset,
+        lpwcp:usesDataset,
+        sxv:evaluatesOn ;
+    skos:definition "Values seen: TACRED, FewRel, DocRED, NYT, ACE2005"@en ;
+    skos:prefLabel "DATASET_EVAL" .
+
+<https://w3id.org/scilex/ap/lpwc/module/survey2026-grid> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Specific module: the 90 dimensions of the annotation grid of the collection 'survey2026' (UCE), from its collection profile (mappings/collections/survey2026.json). Each dimension is the SKOS concept scheme https://w3id.org/scilex/data/survey2026/coding/<DIMENSION>; its values are concepts minted from the papers' codes."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:subject <https://w3id.org/scilex/data/survey2026> ;
+    dcterms:title "Annotation grid of Survey2026: relation extraction review (SciLEx release of 2026-12-02)"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+

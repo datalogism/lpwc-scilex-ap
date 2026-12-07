@@ -1,0 +1,321 @@
+@prefix coding: <https://w3id.org/scilex/data/goblin-wg11-survey/coding/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+
+coding:KE_ACCESS_FORM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_ACCESS_FORM" .
+
+coding:KE_ACCESS_STATUS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_ACCESS_STATUS" .
+
+coding:KE_ACTORS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_ACTORS" .
+
+coding:KE_APPROACH a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_APPROACH" .
+
+coding:KE_ARTEFACT_TYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_ARTEFACT_TYPE" .
+
+coding:KE_AVAILABILITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_AVAILABILITY" .
+
+coding:KE_CONCERN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_CONCERN" .
+
+coding:KE_CONTRIBUTION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_CONTRIBUTION" .
+
+coding:KE_DEVOPS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_DEVOPS" .
+
+coding:KE_DOC_ARTEFACT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_DOC_ARTEFACT" .
+
+coding:KE_DOMAIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_DOMAIN" .
+
+coding:KE_EDITING a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_EDITING" .
+
+coding:KE_EDITING_MODE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_EDITING_MODE" .
+
+coding:KE_EVIDENCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_EVIDENCE" .
+
+coding:KE_EXPORT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_EXPORT" .
+
+coding:KE_FORMALISM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_FORMALISM" .
+
+coding:KE_GENERATION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_GENERATION" .
+
+coding:KE_GENERATION_METHOD a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_GENERATION_METHOD" .
+
+coding:KE_GRANULARITY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_GRANULARITY" .
+
+coding:KE_HUMAN_ROLE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_HUMAN_ROLE" .
+
+coding:KE_ID a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_ID" .
+
+coding:KE_IMPORT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_IMPORT" .
+
+coding:KE_INPUT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_INPUT" .
+
+coding:KE_INTERFACE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_INTERFACE" .
+
+coding:KE_LANGUAGES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_LANGUAGES" .
+
+coding:KE_LICENCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_LICENCE" .
+
+coding:KE_LIFECYCLE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_LIFECYCLE" .
+
+coding:KE_LLM_ROLE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_LLM_ROLE" .
+
+coding:KE_ORIGIN a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_ORIGIN" .
+
+coding:KE_OUTPUT a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_OUTPUT" .
+
+coding:KE_PARADIGM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_PARADIGM" .
+
+coding:KE_QUALITY_DIM a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_QUALITY_DIM" .
+
+coding:KE_RESOURCE_TYPE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_RESOURCE_TYPE" .
+
+coding:KE_SHACL_LINK a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_SHACL_LINK" .
+
+coding:KE_SIZE_AXIOMS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_SIZE_AXIOMS" .
+
+coding:KE_SIZE_CLASSES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_SIZE_CLASSES" .
+
+coding:KE_SIZE_CQ a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_SIZE_CQ" .
+
+coding:KE_SIZE_DATATYPE_PROPERTIES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_SIZE_DATATYPE_PROPERTIES" .
+
+coding:KE_SIZE_OBJECT_PROPERTIES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_SIZE_OBJECT_PROPERTIES" .
+
+coding:KE_SIZE_SHAPES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_SIZE_SHAPES" .
+
+coding:KE_TARGET_LEVEL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_TARGET_LEVEL" .
+
+coding:KE_TOOL_CATEGORY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_TOOL_CATEGORY" .
+
+coding:KE_VALIDATION a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "KE_VALIDATION" .
+
+coding:LINK_APPLIESMETHOD a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_APPLIESMETHOD" .
+
+coding:LINK_EXTENDS a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_EXTENDS" .
+
+coding:LINK_IMPLEMENTEDBY a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_IMPLEMENTEDBY" .
+
+coding:LINK_LINKEDSHAPES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_LINKEDSHAPES" .
+
+coding:LINK_REUSESRESOURCE a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_REUSESRESOURCE" .
+
+coding:LINK_TESTEDWITH a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_TESTEDWITH" .
+
+coding:LINK_USES a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_USES" .
+
+coding:LINK_USESTOOL a skos:ConceptScheme ;
+    dcterms:type sxv:GridTags ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> ;
+    skos:definition "Dimension matched by a name pattern of the collection profile."@en ;
+    skos:prefLabel "LINK_USESTOOL" .
+
+<https://w3id.org/scilex/ap/lpwc/module/goblin-wg11-survey-grid> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Specific module: the 51 dimensions of the annotation grid of the collection 'goblin-wg11-survey' (UCC), from its collection profile (mappings/collections/goblin-wg11-survey.json). Each dimension is the SKOS concept scheme https://w3id.org/scilex/data/goblin-wg11-survey/coding/<DIMENSION>; its values are concepts minted from the papers' codes."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:subject <https://w3id.org/scilex/data/goblin-wg11-survey> ;
+    dcterms:title "Annotation grid of GOBLIN WG1.1 survey of knowledge-engineering methods and tools (curated, large grid)"@en ;
+    sxv:moduleLevel sxv:SpecificLevel .
+

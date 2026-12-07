@@ -1,0 +1,2108 @@
+[
+ {
+  "file": "agent-role.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#AgentRoleShape",
+  "target_class": "http://purl.org/spar/pro/RoleInTime",
+  "status": "pass",
+  "instances": 5027,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "citation-count.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitationCountShape",
+  "target_class": "http://purl.org/spar/c4o/GlobalCitationCount",
+  "status": "pass",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "cited-work.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CitedWorkShape",
+  "target_class": "http://purl.org/spar/fabio/Expression",
+  "status": "pass",
+  "instances": 6097,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "coding-concept.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CodingConceptShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "collection-item.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#CollectionItemShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "pass",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "conference.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ConferenceShape",
+  "target_class": "https://linkedpaperswithcode.com/class/conference",
+  "status": "fail",
+  "instances": 135,
+  "violations_counted_by_xdc": 0,
+  "results": [
+   {
+    "source_shape": "nf75bcdac994248dda049a613b6a8cb3ab3",
+    "path": "https://w3id.org/scilex/vocab#eventPlace",
+    "severity": "Warning",
+    "component": "MaxCountConstraintComponent",
+    "message": "Several places for one conference: its eventtitle probably names more than one event (e.g. 'Findings 2021').",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "embodiment.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#EmbodimentShape",
+  "target_class": "http://purl.org/spar/fabio/Manifestation",
+  "status": "pass",
+  "instances": 1356,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "identifier.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#IdentifierShape",
+  "target_class": "http://purl.org/spar/datacite/Identifier",
+  "status": "fail",
+  "instances": 7309,
+  "violations_counted_by_xdc": 1,
+  "results": [
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes#IdentifierShape",
+    "path": "None",
+    "severity": "Violation",
+    "component": "OrConstraintComponent",
+    "message": "DOI values are lower-case, prefix-free DOIs (10.NNNN/...); ISSN values are NNNN-NNNC.",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "kg-dataset.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#KGDatasetShape",
+  "target_class": "http://www.w3.org/ns/dcat#Dataset",
+  "status": "pass",
+  "instances": 4,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/task",
+  "status": "pass",
+  "instances": 55,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/dataset",
+  "status": "pass",
+  "instances": 190,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/model",
+  "status": "pass",
+  "instances": 89,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "lpwc-entity.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#LpwcEntityShape",
+  "target_class": "https://linkedpaperswithcode.com/class/method",
+  "status": "pass",
+  "instances": 94,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "organization.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#OrganizationShape",
+  "target_class": "http://xmlns.com/foaf/0.1/Organization",
+  "status": "pass",
+  "instances": 139,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "person.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#PersonShape",
+  "target_class": "http://xmlns.com/foaf/0.1/Person",
+  "status": "fail",
+  "instances": 3701,
+  "violations_counted_by_xdc": 1,
+  "results": [
+   {
+    "source_shape": "nf97f534db6f6401186526a28501532abb1",
+    "path": "http://xmlns.com/foaf/0.1/familyName",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "A person has exactly one family name.",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "venue-book.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#BookShape",
+  "target_class": "http://purl.org/spar/fabio/Book",
+  "status": "pass",
+  "instances": 35,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "venue-journal.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#JournalShape",
+  "target_class": "http://purl.org/spar/fabio/Journal",
+  "status": "fail",
+  "instances": 294,
+  "violations_counted_by_xdc": 217,
+  "results": [
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2571-5577>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1898-1135>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2549-7472>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1010-6049>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1466-6642>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2076-3417>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0868-4952>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1907-1728>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2535-0897>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-3095-3200>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2663-5771>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2590-1230>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0219-6913>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2407-7658>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2095-2635>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2052-4463>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2050-7445>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0274-7529>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0022-0418>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2315-4675>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1508-2806>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0302-9743>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2300-6579>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2502-4752>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2715-9930>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2183-9956>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2313-433X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2075-5309>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0303-2434>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1989-9947>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2461-1417>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2790-7511>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2732-4494>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2321-9653>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1877-0509>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2045-2322>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2227-7390>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0165-5515>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1569-8432>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2827-9379>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1309-4866>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2376-5992>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2331-8422>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0730-9295>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0350-5596>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2365-5615>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1110-0168>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2352-7110>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2196-6346>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1840-4855>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0267-6192>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2055-7671>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2548-6861>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1001-4993>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2632-6655>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2571-9408>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2582-3930>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2352-3409>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-1532-0464>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1558-3058>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1467-8047>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2227-9709>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2078-2489>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2732-5121>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2723-9535>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2549-8037>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-3059-3220>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2597-4602>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2791-2582>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1365-8816>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2730-7239>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2798-2610>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0143-1161>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-3059-3220>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2622-271X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2169-3536>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2476-9843>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0039-3738>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1843-5998>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-3089-185X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2504-446X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2549-9610>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0004-4024>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2212-0548>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2582-7472>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2776-3242>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2212-0548>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1432-1300>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2079-6412>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2581-9429>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2579-2229>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2571-9408>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0922-6389>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1556-4711>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1872-4981>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2742-1929>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2088-7051>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2071-1050>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0393-1420>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2688-9323>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2468-502X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2436-8539>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2581-9615>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2685-7936>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2667-1417>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1687-0530>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2331-1886>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1346-7581>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-3115-9311>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2444-8656>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1300-686X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2089-4872>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2194-9042>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2321-1563>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2331-8422>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2807-9035>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2078-2489>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0167-8655>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1682-1750>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-0730-9295>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2065-0817>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2421-4574>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2052-4463>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2071-1050>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1296-2074>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2958-3845>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2195-2957>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0824-7935>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1552-6283>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0951-5666>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2036-2404>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2046-1402>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1313-9215>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1857-7482>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1562-3599>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1466-6642>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1947-3192>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2075-5309>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1979-9160>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1404-1634>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2416-5999>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-1570-8268>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2365-5615>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2391-5447>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1556-4673>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1932-6203>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1450-5843>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2046-6099>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2623-6257>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2325-7962>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1472-3581>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2714-7444>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0264-0473>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2073-431X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1673-1530>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1559-128X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0959-8928>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-3023-8943>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2156-5570>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0926-5805>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0306-4573>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2537-026X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2302-8149>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2059-4674>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2367-8038>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2079-9292>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1380-7501>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1876-8156>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2655-6758>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0943-7444>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1865-7923>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0952-8091>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2641-435X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2059-481X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2410-5333>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2313-4895>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0039-2944>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-1562-5419>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0334-1860>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1574-017X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2073-445X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2673-5172>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2570-2092>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-0015-6191>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1094-4087>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2580-0760>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1368-1613>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2194-9042>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2714-7150>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2524-7832>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2352-751X>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2685-3191>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0835-3026>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2076-9326>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1556-4711>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1726-4073>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2331-8422>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0146-6518>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2456-3307>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1660-5373>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0097-8493>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-1461-5517>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-0129-1564>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1842-4090>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2072-4292>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2096-7004>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-2076-3417>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-3004-9261>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1911-2017>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-1857-7482>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2183-7635>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2832-0379>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-0302-9743>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2220-9964>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/goblin-wg11-survey/br/venue/journal/issn-2076-3417>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/t84-tools/br/venue/journal/issn-2393-9842>->dcterms:title",
+    "count": 1
+   },
+   {
+    "source_shape": "n87ac136aeaa9461c8facb8c61d0f3cbab1",
+    "path": "http://purl.org/dc/terms/title",
+    "severity": "Violation",
+    "component": "MinCountConstraintComponent",
+    "message": "Less than 1 values on <https://w3id.org/scilex/data/chdo-lifecycle/br/venue/journal/issn-0921-3449>->dcterms:title",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "venue-proceedings.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#ProceedingsShape",
+  "target_class": "http://purl.org/spar/fabio/AcademicProceedings",
+  "status": "pass",
+  "instances": 120,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "venue-series.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes#BookSeriesShape",
+  "target_class": "http://purl.org/spar/fabio/BookSeries",
+  "status": "pass",
+  "instances": 22,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "uca-score-values.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/uca#ScoreValueShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucb-annotator-score-values.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucb#AnnotatorScoreShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucc-entity-id.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucc#EntityIdShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-binary-dimension.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "fail",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": [
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value (s,p,o) of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value JsonData of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value (entytyType: s, (r:o),...) of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value [s]s[r]p[o]... of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value None of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value <triplet>s<subj> o <obj> p <subj>... of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value HeadEntity: s TailEntity: o Relation:p of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value Subject: s Object: o Relation: p of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#BinaryDimensionShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Value p(s,o) p(s,o) of binary dimension https://w3id.org/scilex/data/re-slr/coding/LINEARIZEDGRAPH_BIN is not 0, 1, ? or NSP.",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "file": "ucd-done-paper-coded.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#DonePaperCodedShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "pass",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-granularity-values.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#GranularityValuesShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-interpretable-tag.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#InterpretableTagShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-order-of-magnitude.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#OrderOfMagnitudeShape",
+  "target_class": "http://www.w3.org/2004/02/skos/core#Concept",
+  "status": "pass",
+  "instances": 1689,
+  "violations_counted_by_xdc": 0,
+  "results": []
+ },
+ {
+  "file": "ucd-task-implication.shapes.ttl",
+  "shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+  "target_class": "https://linkedpaperswithcode.com/class/paper",
+  "status": "fail",
+  "instances": 1083,
+  "violations_counted_by_xdc": 0,
+  "results": [
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Paper coded with TASK https://w3id.org/scilex/data/re-slr/coding/TASK/relationclassif but not with a relation-extraction task (Relationextraction / EndToEndRE).",
+    "count": 82
+   },
+   {
+    "source_shape": "https://w3id.org/scilex/ap/lpwc/shapes/ucd#TaskImplicationShape",
+    "path": "None",
+    "severity": "Warning",
+    "component": "SPARQLConstraintComponent",
+    "message": "Paper coded with TASK https://w3id.org/scilex/data/re-slr/coding/TASK/relationidentification but not with a relation-extraction task (Relationextraction / EndTo",
+    "count": 45
+   }
+  ]
+ }
+]

@@ -1,0 +1,17 @@
+# scilex-lpwc-ap -- iteration 9 -- SHACL, GENERAL level (valid for any SciLEx collection).
+# Software agents: the generator of the graph (sparql/05), the automatic annotators (models)
+# and the eligibility filters of the workflow (sparql/03d, ORSD AR9).
+# One targeted node shape per file, constraints on the focus node's own triples only
+# (see ../README.md: how X-DigCheck evaluates shapes).
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sxsh: <https://w3id.org/scilex/ap/lpwc/shapes#> .
+
+sxsh:SoftwareAgentShape
+    a sh:NodeShape ;
+    rdfs:label "Software agent (generator, automatic annotator, filter)"@en ;
+    sh:targetClass prov:SoftwareAgent ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A software agent is named once (model identifier, generator and version, filter)." ] .

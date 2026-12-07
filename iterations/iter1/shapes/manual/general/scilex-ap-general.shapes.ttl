@@ -1,0 +1,231 @@
+# scilex-lpwc-ap -- iteration 1 -- hand-written SHACL Core shapes, GENERAL level.
+#
+# Two levels, like the competency questions:
+#   general/   constraints of the application profile, valid for ANY SciLEx collection
+#   specific/  constraints of one review's coding grid / use case (e.g. specific/ucd-*.ttl)
+#
+# Per-class node shapes (ORSD finding B1: LPWC's own shared property shapes are
+# unsatisfiable, so they are not reused). Severity: sh:Violation for structural
+# OCDM requirements, sh:Warning for data-quality expectations of a curated review.
+
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix foaf:     <http://xmlns.com/foaf/0.1/> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix fabio:    <http://purl.org/spar/fabio/> .
+@prefix frbr:     <http://purl.org/vocab/frbr/core#> .
+@prefix cito:     <http://purl.org/spar/cito/> .
+@prefix c4o:      <http://purl.org/spar/c4o/> .
+@prefix pro:      <http://purl.org/spar/pro/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix literal:  <http://www.essepuntato.it/2010/06/literalreification/> .
+@prefix prism:    <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix oco:      <https://w3id.org/oc/ontology/> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix lpwc:     <https://linkedpaperswithcode.com/class/> .
+@prefix lpwcp:    <https://linkedpaperswithcode.com/property/> .
+@prefix sxv:      <https://w3id.org/scilex/vocab#> .
+@prefix sxsh:     <https://w3id.org/scilex/ap/lpwc/shapes#> .
+
+# ---------------------------------------------------------------------------
+# br -- collection items (every resource carrying a citation key)
+# ---------------------------------------------------------------------------
+
+sxsh:CollectionItemShape
+    a sh:NodeShape ;
+    rdfs:label "Collection item (OCDM bibliographic resource)"@en ;
+    sh:targetSubjectsOf dcterms:identifier ;
+    sh:property [
+        sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "A collection item has exactly one citation key." ] ;
+    sh:property [
+        sh:path rdf:type ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:qualifiedValueShape [ sh:in ( fabio:JournalArticle fabio:ProceedingsPaper fabio:BookChapter
+            fabio:Book fabio:AcademicProceedings fabio:Thesis fabio:ReportDocument fabio:DataFile
+            fabio:ComputerProgram fabio:WebContent fabio:Expression ) ] ;
+        sh:message "A collection item has exactly one FaBiO bibliographic type (OCDM type table)." ] ;
+    sh:property [
+        sh:path dcterms:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "A collection item has exactly one title." ] ;
+    sh:property [
+        sh:path prism:publicationDate ; sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:gYearMonth ] [ sh:datatype xsd:gYear ] ) ;
+        sh:message "The publication date is a single xsd:date, xsd:gYearMonth or xsd:gYear." ] ;
+    sh:property [
+        sh:path prism:publicationDate ; sh:minCount 1 ; sh:severity sh:Warning ;
+        sh:message "A collection item should have a publication date." ] ;
+    sh:property [
+        sh:path dcterms:abstract ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [
+        sh:path datacite:hasIdentifier ; sh:class datacite:Identifier ] ;
+    sh:property [
+        sh:path frbr:embodiment ; sh:maxCount 1 ; sh:class fabio:Manifestation ] ;
+    sh:property [
+        sh:path frbr:partOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:message "A collection item is part of at most one venue (journal, proceedings or book)." ] ;
+    sh:property [
+        sh:path pro:isDocumentContextFor ; sh:class pro:RoleInTime ] ;
+    sh:property [
+        sh:path cito:cites ; sh:nodeKind sh:IRI ] ;
+    sh:property [
+        sh:path c4o:hasGlobalCitationFrequency ; sh:maxCount 1 ; sh:class c4o:GlobalCitationCount ] ;
+    sh:property [
+        sh:path dcterms:subject ; sh:class skos:Concept ] .
+
+# Papers (not datasets, software or web pages) should have authors and a DOI.
+sxsh:ScholarlyPaperShape
+    a sh:NodeShape ;
+    rdfs:label "Scholarly paper"@en ;
+    sh:targetClass fabio:JournalArticle , fabio:ProceedingsPaper , fabio:BookChapter ;
+    sh:property [
+        sh:path ( pro:isDocumentContextFor pro:withRole ) ;
+        sh:qualifiedValueShape [ sh:hasValue pro:author ] ; sh:qualifiedMinCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A paper should have at least one author role." ] ;
+    sh:property [
+        sh:path ( datacite:hasIdentifier datacite:usesIdentifierScheme ) ;
+        sh:qualifiedValueShape [ sh:hasValue datacite:doi ] ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A paper should have exactly one DOI." ] .
+
+# ---------------------------------------------------------------------------
+# ar / ra -- agent roles and agents
+# ---------------------------------------------------------------------------
+
+sxsh:AgentRoleShape
+    a sh:NodeShape ;
+    rdfs:label "Agent role (OCDM ar)"@en ;
+    sh:targetClass pro:RoleInTime ;
+    sh:property [
+        sh:path pro:withRole ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( pro:author pro:editor pro:publisher pro:translator ) ] ;
+    sh:property [
+        sh:path pro:isHeldBy ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:class foaf:Person ] [ sh:class foaf:Organization ] [ sh:class foaf:Agent ] ) ] ;
+    sh:property [
+        sh:path sxv:position ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [
+        sh:path oco:hasNext ; sh:maxCount 1 ; sh:class pro:RoleInTime ] ;
+    sh:property [
+        sh:path [ sh:inversePath pro:isDocumentContextFor ] ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "An agent role belongs to exactly one bibliographic resource." ] .
+
+sxsh:PersonShape
+    a sh:NodeShape ;
+    sh:targetClass foaf:Person ;
+    sh:property [ sh:path foaf:familyName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path foaf:givenName ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+sxsh:OrganizationShape
+    a sh:NodeShape ;
+    sh:targetClass foaf:Organization ;
+    sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+# ---------------------------------------------------------------------------
+# id / re -- identifiers and embodiments
+# ---------------------------------------------------------------------------
+
+sxsh:IdentifierShape
+    a sh:NodeShape ;
+    rdfs:label "Identifier (OCDM id)"@en ;
+    sh:targetClass datacite:Identifier ;
+    sh:property [
+        sh:path datacite:usesIdentifierScheme ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( datacite:doi datacite:arxiv datacite:isbn datacite:issn datacite:orcid datacite:url ) ] ;
+    sh:property [
+        sh:path literal:hasLiteralValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+sxsh:DoiShape
+    a sh:NodeShape ;
+    rdfs:label "DOI value"@en ;
+    sh:targetSubjectsOf datacite:usesIdentifierScheme ;
+    sh:or (
+        [ sh:not [ sh:property [ sh:path datacite:usesIdentifierScheme ; sh:hasValue datacite:doi ] ] ]
+        [ sh:property [ sh:path literal:hasLiteralValue ; sh:pattern "^10\\.[0-9]{4,9}/\\S+$" ] ]
+    ) ;
+    sh:message "A DOI identifier value is a lower-case, prefix-free DOI (10.NNNN/...)." .
+
+sxsh:EmbodimentShape
+    a sh:NodeShape ;
+    rdfs:label "Resource embodiment (OCDM re)"@en ;
+    sh:targetClass fabio:Manifestation ;
+    sh:property [ sh:path frbr:exemplar ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path fabio:hasAccessDate ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path prism:startingPage ; sh:maxCount 1 ] ;
+    sh:property [ sh:path prism:endingPage ; sh:maxCount 1 ] .
+
+# ---------------------------------------------------------------------------
+# venues
+# ---------------------------------------------------------------------------
+
+sxsh:VenueShape
+    a sh:NodeShape ;
+    sh:targetClass fabio:Journal , fabio:AcademicProceedings , fabio:Book ;
+    sh:property [ sh:path dcterms:title ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+sxsh:ConferenceShape
+    a sh:NodeShape ;
+    sh:targetClass lpwc:conference ;
+    sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path sxv:eventPlace ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path sxv:eventPlace ; sh:maxCount 1 ; sh:severity sh:Warning ;
+        sh:message "Several places for one conference: its eventtitle probably names more than one event (e.g. 'Findings 2021')." ] .
+
+# ---------------------------------------------------------------------------
+# citations
+# ---------------------------------------------------------------------------
+
+sxsh:CitationCountShape
+    a sh:NodeShape ;
+    sh:targetClass c4o:GlobalCitationCount ;
+    sh:property [ sh:path c4o:hasGlobalCountValue ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path c4o:hasGlobalCountSource ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+sxsh:CitedOnlyWorkShape
+    a sh:NodeShape ;
+    rdfs:label "Cited-only work (outside the collection)"@en ;
+    sh:targetObjectsOf cito:cites ;
+    sh:or ( [ sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path datacite:hasIdentifier ; sh:minCount 1 ] ] ) ;
+    sh:message "A cited work is either a collection item or carries an identifier." .
+
+# ---------------------------------------------------------------------------
+# review coding (SKOS) and LPWC entities
+# ---------------------------------------------------------------------------
+
+sxsh:CodingConceptShape
+    a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [ sh:path skos:inScheme ; sh:minCount 1 ; sh:class skos:ConceptScheme ] ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+sxsh:LpwcNamedEntityShape
+    a sh:NodeShape ;
+    rdfs:label "LPWC task / dataset / model / method"@en ;
+    sh:targetClass lpwc:task , lpwc:dataset , lpwc:model , lpwc:method ;
+    sh:property [ sh:path foaf:name ; sh:minCount 1 ; sh:datatype xsd:string ;
+        sh:message "LPWC entities carry a foaf:name." ] .
+
+sxsh:LpwcPaperShape
+    a sh:NodeShape ;
+    sh:targetClass lpwc:paper ;
+    sh:property [ sh:path lpwcp:hasTask ;     sh:class lpwc:task ] ;
+    sh:property [ sh:path lpwcp:usesDataset ; sh:class lpwc:dataset ] ;
+    sh:property [ sh:path lpwcp:hasModel ;    sh:class lpwc:model ] ;
+    sh:property [ sh:path lpwcp:hasMethod ;   sh:class lpwc:method ] ;
+    sh:property [ sh:path lpwcp:hasConference ; sh:maxCount 1 ; sh:class lpwc:conference ] .
+
+# ---------------------------------------------------------------------------
+# dataset description
+# ---------------------------------------------------------------------------
+
+sxsh:KGDatasetShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:Dataset ;
+    sh:property [ sh:path dcterms:title ; sh:minCount 1 ] ;
+    sh:property [ sh:path dcterms:conformsTo ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .

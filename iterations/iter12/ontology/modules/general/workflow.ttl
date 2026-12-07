@@ -1,0 +1,209 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+oa:Annotation a rdfs:Class ;
+    rdfs:label "Annotation" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The class for Web Annotations." .
+
+dcterms:created a rdf:Property ;
+    rdfs:label "Date Created"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "Date of creation of the resource."@en .
+
+dcterms:creator a rdf:Property ;
+    rdfs:label "Creator"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An entity responsible for making the resource."@en .
+
+oa:assessing a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "assessing" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to provide an assessment about the Target resource." .
+
+oa:classifying a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "classifying" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to that classify the Target as something." .
+
+oa:hasBody a rdf:Property ;
+    rdfs:label "hasBody" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The object of the relationship is a resource that is a body of the Annotation." .
+
+oa:hasTarget a rdf:Property ;
+    rdfs:label "hasTarget" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The relationship between an Annotation and its Target." .
+
+oa:moderating a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "moderating" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to assign some value or quality to the Target." .
+
+oa:motivatedBy a rdf:Property ;
+    rdfs:label "motivatedBy" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The relationship between an Annotation and a Motivation that describes the reason for the Annotation's creation." .
+
+oa:tagging a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "tagging" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to associate a tag with the Target." .
+
+prov:SoftwareAgent a owl:Class ;
+    rdfs:label "SoftwareAgent" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+prov:endedAtTime a owl:DatatypeProperty ;
+    rdfs:label "endedAtTime" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "The time at which an activity ended. See also prov:startedAtTime."@en .
+
+prov:startedAtTime a owl:DatatypeProperty ;
+    rdfs:label "startedAtTime" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "The time at which an activity started. See also prov:endedAtTime."@en .
+
+prov:used a owl:ObjectProperty ;
+    rdfs:label "used" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven ."@en .
+
+prov:wasAssociatedWith a owl:ObjectProperty ;
+    rdfs:label "wasAssociatedWith" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "An prov:Agent that had some (unspecified) responsibility for the occurrence of this prov:Activity."@en .
+
+prov:wasAttributedTo a owl:ObjectProperty ;
+    rdfs:label "wasAttributedTo" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "Attribution is the ascribing of an entity to an agent."@en .
+
+prov:wasGeneratedBy a owl:ObjectProperty ;
+    rdfs:label "wasGeneratedBy" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+prov:wasInfluencedBy a owl:ObjectProperty ;
+    rdfs:label "wasInfluencedBy" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>." .
+
+<https://w3id.org/scilex/ap/lpwc/module/workflow> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Who did what in a review: annotation campaigns, automatic proposals and the decisions taken on them, validation, screening, exclusions and journal activities (PROV, Web Annotation)."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:title "Review workflow and annotation provenance"@en ;
+    owl:versionInfo "0.12.0 (iteration 12)" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+sxv:Accepted a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person accepted an automatic proposal as it was (ORSD AR13)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "accepted"@en .
+
+sxv:AnnotationCampaign a owl:Class ;
+    rdfs:label "annotation campaign"@en ;
+    rdfs:comment "A campaign of a review in which people (and automatic annotators) code papers with the grid: its participants are prov:wasAssociatedWith it, the automatic proposals it produced prov:wasGeneratedBy it (ORSD AR1, UCR19)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:subClassOf prov:Activity .
+
+sxv:Corrected a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person replaced the values of an automatic proposal; the codes they set are prov:wasDerivedFrom the proposal (ORSD AR13)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "corrected"@en .
+
+sxv:Exclude a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Screening decision: the paper is left out."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "exclude"@en .
+
+sxv:Excluded a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "The paper was discarded, by a person or by a filter applying a criterion (SciLEx DELETED_BY: tag) (ORSD LR6)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "excluded"@en .
+
+sxv:Include a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Screening decision: the paper is kept."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "include"@en .
+
+sxv:Maybe a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Screening decision: undecided, to look at again."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "maybe"@en .
+
+sxv:Rejected a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person rejected an automatic proposal; it is kept for traceability (ORSD AR13, AR14)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "rejected"@en .
+
+sxv:Validated a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person validated the annotation of the paper (SciLEx ANNOT_VALID_BY: tag) (ORSD AR12)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "validated"@en .
+
+sxv:activityType a owl:DatatypeProperty ;
+    rdfs:label "activity type"@en ;
+    rdfs:comment "Kind of a workflow activity, as the SciLEx journal names it (e.g. release, zotero-push, llm-annotate)."@en ;
+    rdfs:domain sxv:WorkflowActivity ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:assignedAnnotator a owl:ObjectProperty ;
+    rdfs:label "assigned annotator"@en ;
+    rdfs:comment "A person the paper was assigned to for annotation (SciLEx ANNOT: tag) (ORSD UCR6)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range prov:Agent .
+
+sxv:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:comment "Confidence an automatic annotator gives to its proposal, as it states it (a label such as low / high, or a number) (ORSD AR9)."@en ;
+    rdfs:domain oa:Annotation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:criterion a owl:DatatypeProperty ;
+    rdfs:label "criterion"@en ;
+    rdfs:comment "Identifier of the selection criterion (e.g. C3) an exclusion applied (ORSD UCR17, LR6)."@en ;
+    rdfs:domain oa:Annotation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+prov:Agent a owl:Class ;
+    rdfs:label "Agent" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+sxv:WorkflowActivity a owl:Class ;
+    rdfs:label "review workflow activity"@en ;
+    rdfs:comment "One event of the review's journal (a collection, an import, a screening, a push to Zotero, a release...), with the person or software that ran it and its time (ORSD LR1, LR5)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:subClassOf prov:Activity .
+
+prov:Activity a owl:Class ;
+    rdfs:label "Activity" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+sxv:WorkflowStatuses a skos:ConceptScheme ;
+    rdfs:label "review workflow statuses"@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Bodies of the assessing / moderating annotations of a review: decisions on automatic proposals, paper validation, screening decisions, exclusion."@en .
+

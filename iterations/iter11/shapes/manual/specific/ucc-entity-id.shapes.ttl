@@ -1,0 +1,30 @@
+# scilex-lpwc-ap -- iteration 3 -- SHACL, SPECIFIC level: use case UCC (GOBLIN WG1.1 survey,
+# profile mappings/collections/goblin-wg11-survey.json). Warning for the survey team.
+# Described-entity identifiers are KE_ID:<type>:<name>, with type T (tool), M (methodology),
+# Q (quality approach) or R (resource) (ORSD UCR9).
+# One targeted node shape per file; the SPARQL reads only the focus node's own triples.
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ucc:  <https://w3id.org/scilex/ap/lpwc/shapes/ucc#> .
+
+ucc: sh:declare
+    [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+
+ucc:EntityIdShape
+    a sh:NodeShape ;
+    rdfs:label "UCC: KE_ID values are <T|M|Q|R>:<name>"@en ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "KE_ID value {?value} is not <T|M|Q|R>:<name>." ;
+        sh:prefixes ucc: ;
+        sh:select """
+            SELECT $this ?value WHERE {
+              $this skos:inScheme <https://w3id.org/scilex/data/goblin-wg11-survey/coding/KE_ID> ;
+                    skos:prefLabel ?value .
+              FILTER (!REGEX(STR(?value), "^[TMQR]:[^ ]"))
+            }""" ] .

@@ -1,0 +1,46 @@
+@prefix c4o: <http://purl.org/spar/c4o/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+
+c4o:BibliographicInformationSource a owl:Class ;
+    rdfs:label "bibliographic information source"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "A source of information about bibliographic citations, such as Google Scholar, Web of Science or Scopus."@en .
+
+c4o:GlobalCitationCount a owl:Class ;
+    rdfs:label "global citation count"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "The number of times a work has been cited globally, as determined from a particular bibliographic information source on a particular date."@en .
+
+c4o:hasGlobalCitationFrequency a owl:ObjectProperty ;
+    rdfs:label "has global citation frequency"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "The relation between a publication entity and its global citation count, according to a particular information source on a particular date."@en .
+
+c4o:hasGlobalCountSource a owl:ObjectProperty ;
+    rdfs:label "has global count source"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "The relation between a global citation count and the bibliographic information source providing the global citation count information for a particular publication on a particular date."@en .
+
+c4o:hasGlobalCountValue a owl:DatatypeProperty ;
+    rdfs:label "has global count value"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "An integer defining the value of the global citation count of a cited entity recorded from a named bibliographic information source on a particular date."@en .
+
+cito:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/cito> ;
+    skos:definition "A relation according to which a citing entity cites a cited entity, either directly and explicitly (as in the reference list of a journal article), indirectly (e.g. by citing a more recent paper by the same group on the same topic), or implicitly (e.g. as in artistic quotations or parodies, or in cases of plagiarism)."@en .
+
+<https://w3id.org/scilex/ap/lpwc/module/citations> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "Citation links between items and global citation counts with their source (CiTO, C4O)."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:title "Citations and citation counts"@en ;
+    owl:versionInfo "0.12.0 (iteration 12)" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+

@@ -1,0 +1,54 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcat:Dataset a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    skos:definition "A collection of data, published or curated by a single source, and available for access or download in one or more representations."@en .
+
+dcterms:conformsTo a rdf:Property ;
+    rdfs:label "Conforms To"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An established standard to which the described resource conforms."@en .
+
+dcterms:source a rdf:Property ;
+    rdfs:label "Source"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A related resource from which the described resource is derived."@en .
+
+void:inDataset a owl:ObjectProperty ;
+    rdfs:label "inDataset"@en ;
+    rdfs:isDefinedBy <http://rdfs.org/ns/void> ;
+    sxv:declarationInferred true .
+
+void:subset a owl:ObjectProperty ;
+    rdfs:label "subset"@en ;
+    rdfs:isDefinedBy <http://rdfs.org/ns/void> ;
+    sxv:declarationInferred true .
+
+prov:Entity a owl:Class ;
+    rdfs:label "Entity" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "wasDerivedFrom" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable."@en .
+
+<https://w3id.org/scilex/ap/lpwc/module/collection> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "The collection as a dataset, its sub-corpora, the membership of its items, and what the knowledge graph was derived from and conforms to (DCAT, VoID, PROV)."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:title "Collection and its provenance"@en ;
+    owl:versionInfo "0.12.0 (iteration 12)" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+

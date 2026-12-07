@@ -1,0 +1,82 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part"@en ;
+    rdfs:comment "In this profile: the application profile has its modules as parts."@en ;
+    rdfs:isDefinedBy dcterms: .
+
+dcterms:requires a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    rdfs:comment "In this profile: a competency question requires the modules whose terms its query uses; a grid module requires the general modules it builds on."@en ;
+    rdfs:isDefinedBy dcterms: .
+
+<https://w3id.org/scilex/ap/lpwc/module/core> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "The profile's ontology header, the terms that describe the profile itself (modules, levels, competency questions) and the flag of usage-inferred declarations."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:title "Profile header and module vocabulary"@en ;
+    owl:versionInfo "0.12.0 (iteration 12)" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+sxv:CompetencyQuestion a owl:Class ;
+    rdfs:label "competency question"@en ;
+    rdfs:comment "A question the knowledge graph of a review must answer, with its SPARQL query (cq/*.rq). General: asked of every SciLEx review. Specific: asked of one review, in the terms of its annotation grid."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:SpecificLevel a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Bound to one review: its annotation grid, or a question asked in the terms of that grid."@en ;
+    skos:inScheme sxv:ModuleLevels ;
+    skos:prefLabel "specific"@en .
+
+sxv:declarationInferred a owl:AnnotationProperty ;
+    rdfs:label "declaration inferred from usage"@en ;
+    rdfs:comment "True when the term's source ontology could not be fetched or does not declare it; its type was inferred from how the data uses it."@en .
+
+sxv:moduleLevel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "level"@en ;
+    rdfs:comment "The level of a module or of a competency question: general or specific."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range skos:Concept .
+
+sxv:GeneralLevel a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Valid for every SciLEx review: no dimension of a particular annotation grid."@en ;
+    skos:inScheme sxv:ModuleLevels ;
+    skos:prefLabel "general"@en .
+
+sxv:OntologyModule a owl:Class ;
+    rdfs:label "ontology module"@en ;
+    rdfs:comment "A part of the application profile that can be delivered and reused on its own: a theme of the profile (general level) or the annotation grid of one review (specific level)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:ModuleLevels a skos:ConceptScheme ;
+    rdfs:label "levels of modules and competency questions"@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+<https://w3id.org/scilex/ap/lpwc> a owl:Ontology ;
+    dcterms:creator "Celian Ringwald" ;
+    dcterms:description """Application profile for the RDF output of SciLEx systematic literature\r
+reviews. Bibliographic and citation data follow the OpenCitations Data Model (OCDM 2.1.0) on the\r
+SPAR ontologies (FaBiO, CiTO, C4O, PRO, DataCite); machine-learning content (tasks, datasets,\r
+models, methods) reuses the Linked Papers With Code (LPWC) ontology; the review's coding scheme is\r
+expressed in SKOS. Reused terms are declared MIREOT-style (no owl:imports); this ontology adds only\r
+the few sxv: terms nothing else covers."""@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
+    dcterms:title "SciLEx application profile: OpenCitations/SPAR + Linked Papers With Code"@en ;
+    vann:preferredNamespacePrefix "sxv" ;
+    vann:preferredNamespaceUri "https://w3id.org/scilex/vocab#" ;
+    rdfs:seeAlso <https://github.com/metaphacts/linkedpaperswithcode>,
+        <https://github.com/opencitations/metadata/tree/master/documentation> ;
+    owl:priorVersion <https://w3id.org/scilex/ap/lpwc/0.11.0> ;
+    owl:versionIRI <https://w3id.org/scilex/ap/lpwc/0.12.0> ;
+    owl:versionInfo "0.12.0 (iteration 12)" .
+

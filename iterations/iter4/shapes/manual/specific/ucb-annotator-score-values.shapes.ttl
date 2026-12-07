@@ -1,0 +1,32 @@
+# scilex-lpwc-ap -- iteration 3 -- SHACL, SPECIFIC level: use case UCB (CHDO lifecycle, curated,
+# multi-annotator; profile mappings/collections/chdo-lifecycle.json). Warning for the review team.
+# Per-annotator relevance scores (prefixes UNIBO-CR, UEDIN-SB, FFDS-JS) are 0, 1 or 2, whatever
+# the annotator's syntax ("0", "score:0", "score-0"; ORSD UCR6).
+# One targeted node shape per file; the SPARQL reads only the focus node's own triples.
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ucb:  <https://w3id.org/scilex/ap/lpwc/shapes/ucb#> .
+
+ucb: sh:declare
+    [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] .
+
+ucb:AnnotatorScoreShape
+    a sh:NodeShape ;
+    rdfs:label "UCB: per-annotator relevance scores are 0, 1 or 2"@en ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Score {?value} of annotator {?scheme} is not 0, 1 or 2." ;
+        sh:prefixes ucb: ;
+        sh:select """
+            SELECT $this ?scheme ?value WHERE {
+              $this skos:inScheme ?scheme ; skos:prefLabel ?value .
+              FILTER (?scheme IN (<https://w3id.org/scilex/data/chdo-lifecycle/coding/UNIBO-CR>,
+                                  <https://w3id.org/scilex/data/chdo-lifecycle/coding/UEDIN-SB>,
+                                  <https://w3id.org/scilex/data/chdo-lifecycle/coding/FFDS-JS>))
+              FILTER (!REGEX(STR(?value), "^(score[:-]?)?[012]$", "i"))
+            }""" ] .

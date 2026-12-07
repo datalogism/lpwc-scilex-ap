@@ -1,0 +1,50 @@
+# GCQ78 -- Which scores are on another scale than the other scores of the same dataset and metric
+# (a fraction among percentages, or the reverse)?
+#
+# iter10 (UCR23): SciLEx Annotator gives scores in percent; a value of at most 1 among values above
+# 1 on the same dataset and metric (or the reverse) was probably read as a fraction. A check for
+# the review team: a row is a score to look at, with the table it was read from.
+# Expected result: (paper, dataset, metric, value, scale of the others, table); empty when consistent
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+
+SELECT ?paper ?dataset ?metric ?value ?others ?table
+WHERE {
+  { SELECT ?d ?m (COUNT(?v) AS ?n) (SUM(IF(?v <= 1, 1, 0)) AS ?fractions)
+    WHERE { ?ev lpwcp:hasDataset ?d ; lpwcp:hasEvaluationResult ?er . ?er sxv:metric ?m ; lpwcp:metricValue ?v }
+    GROUP BY ?d ?m }
+  FILTER (?fractions > 0 && ?fractions < ?n)
+  ?ev lpwcp:hasDataset ?d ; lpwcp:hasEvaluationResult ?er .
+  ?er sxv:metric ?m ; lpwcp:metricValue ?value .
+  ?paper lpwcp:hasEvaluation ?ev .
+  # the minority scale is the suspect one
+  FILTER ((?fractions * 2 <= ?n && ?value <= 1) || (?fractions * 2 > ?n && ?value > 1))
+  BIND (IF(?fractions * 2 <= ?n, "most scores > 1", "most scores <= 1") AS ?others)
+  OPTIONAL { ?ev sxv:sourceTable ?table }
+  ?d foaf:name ?dataset .
+  ?m skos:prefLabel ?metric .
+}
+ORDER BY ?dataset ?metric ?paper

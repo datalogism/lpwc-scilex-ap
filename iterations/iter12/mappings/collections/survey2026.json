@@ -1,0 +1,547 @@
+{
+  "$schema": "../collection-profile.schema.json",
+  "schemaVersion": 1,
+  "slug": "survey2026",
+  "use_case": "UCE",
+  "source": "Survey2026.bib",
+  "survey": "Survey2026.survey.json",
+  "title": "Survey2026: relation extraction review (SciLEx release of 2026-12-02)",
+  "description": "Relation extraction review run with SciLEx (2002-2026): bibliographic records, citation links, the 85-dimension annotation grid, the three LLM annotation campaigns with the decisions taken on their proposals, the screening and exclusions, and the results the papers report (35,442 scores kept from their tables).",
+  "creator": "https://orcid.org/0000-0002-7302-9037",
+  "extends": [
+    "_scilex-defaults"
+  ],
+  "tags": {
+    "dimensions": [
+      {
+        "name": "MODEL",
+        "origin": "grid",
+        "lpwc": "model",
+        "question": "Values seen: ATLOP, LSR, EoG, PCNN, CNN"
+      },
+      {
+        "name": "TASK",
+        "origin": "grid",
+        "lpwc": "task",
+        "question": "Values seen: RC, RI, RE, NER, RelationExtraction"
+      },
+      {
+        "name": "DATASET_EVAL",
+        "origin": "grid",
+        "lpwc": "evalDataset",
+        "lineage": {
+          "TACREV": {
+            "revisionOf": [
+              "TACRED"
+            ]
+          },
+          "ReTACRED": {
+            "revisionOf": [
+              "TACRED"
+            ]
+          },
+          "ReDocRED": {
+            "revisionOf": [
+              "DocRED"
+            ]
+          },
+          "FewRel2.0": {
+            "derivedFrom": [
+              "FewRel"
+            ]
+          }
+        },
+        "question": "Values seen: TACRED, FewRel, DocRED, NYT, ACE2005"
+      },
+      {
+        "name": "PTM",
+        "origin": "grid",
+        "lpwc": "model",
+        "question": "Values seen: BERT, GloVe, RoBERTa, LLaMA, GPT4"
+      },
+      {
+        "name": "EVAL_METRIC",
+        "origin": "grid",
+        "question": "Values seen: MicroF1, Precision, Recall, Accuracy, MacroF1"
+      },
+      {
+        "name": "DATASET_TRAIN",
+        "origin": "grid",
+        "lpwc": "trainDataset",
+        "question": "Values seen: TACRED, DocRED, FewRel, NYT, ACE2005"
+      },
+      {
+        "name": "ARCHI_COMPONENT",
+        "origin": "grid",
+        "lpwc": "method",
+        "question": "Values seen: MLPHead, Attention, BiLSTM, LSTM, EntityMarkers"
+      },
+      {
+        "name": "ARTEFACT_AVAILABILITY",
+        "origin": "grid",
+        "question": "Values seen: Code, 0, Data, Weights, Predictions"
+      },
+      {
+        "name": "DOMAIN",
+        "origin": "grid",
+        "question": "Values seen: News, Encyclopedic, Biomedical, Web, Scientific"
+      },
+      {
+        "name": "SUPERVISION_SOURCE",
+        "origin": "grid",
+        "question": "Values seen: Manual, DistantSupervision, NSP, Synthetic, ModelPredicted"
+      },
+      {
+        "name": "SELECTION_METHOD",
+        "origin": "grid",
+        "question": "Values seen: KBAlignment, NA, QualityFilter, Random, TopicFilter"
+      },
+      {
+        "name": "LANG",
+        "origin": "grid",
+        "question": "Values seen: English, Chinese, Arabic, Multi, NSP"
+      },
+      {
+        "name": "INPUT",
+        "origin": "grid",
+        "question": "Values seen: Text, GoldEntities, NER, RelationDescriptions, Image"
+      },
+      {
+        "name": "BASE_SYSTEM",
+        "origin": "grid",
+        "lpwc": "model",
+        "question": "Values seen: ATLOP, REBEL, spaCy, PCNN, GAIN"
+      },
+      {
+        "name": "TEXT_SOURCE",
+        "origin": "grid",
+        "question": "Values seen: Wikipedia, NA, Other, NYT, Web"
+      },
+      {
+        "name": "LINEARISATION_FACTORISED",
+        "origin": "grid",
+        "question": "Values seen: 0, 1"
+      },
+      {
+        "name": "HUMAN_BASELINE",
+        "origin": "grid",
+        "question": "Values seen: 0, 1, Yes"
+      },
+      {
+        "name": "LANG_ORIGIN",
+        "origin": "grid",
+        "question": "Values seen: Native, Translated"
+      },
+      {
+        "name": "RELATION_GROUNDING",
+        "origin": "grid",
+        "question": "Values seen: String, KBID, LabelLinked, NSP, IRI"
+      },
+      {
+        "name": "PRETRAIN_OVERLAP_RISK",
+        "origin": "grid",
+        "question": "Values seen: NSP, High, Low, Checked, NA"
+      },
+      {
+        "name": "OBJECT_GROUNDING",
+        "origin": "grid",
+        "question": "Values seen: String, KBID, Nsp, LabelLinked, IRI"
+      },
+      {
+        "name": "DATASET_CREATED",
+        "origin": "grid",
+        "lpwc": "introducedBy",
+        "target": "DATASET_EVAL",
+        "question": "Values seen: NA, LifelongFewRel, ACE2004, NSP, RD1+"
+      },
+      {
+        "name": "GRANULARITY",
+        "origin": "grid",
+        "question": "Values seen: Sentence, Document, NSP, Nsp, NA"
+      },
+      {
+        "name": "MANUAL_ANNOTATION",
+        "origin": "grid",
+        "question": "Values seen: 0, Full, Partial, Nsp, NSP"
+      },
+      {
+        "name": "NB_TRIPLES",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 1e4, 1e3, 1e5, 1E3, 1e6"
+      },
+      {
+        "name": "NB_DOC",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 1e3, 1e9, 1e2, 1E3, NSP"
+      },
+      {
+        "name": "NB_SENT",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 1e4, 1e5, 1e3, Nsp, 1E4"
+      },
+      {
+        "name": "NB_DATASET",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 2, 1, 3, 4, NA"
+      },
+      {
+        "name": "NB_ENTITY_TYPE",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 1e0, 1E0, Nsp, 1e9, 1e1"
+      },
+      {
+        "name": "DERIVED_FROM",
+        "origin": "grid",
+        "question": "Values seen: DocRED, NYT10, FewRel, DBpedia, TACRED"
+      },
+      {
+        "name": "NB_ENTITY",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: NSP, 1E4, Nsp, 1E3, 1e4"
+      },
+      {
+        "name": "NB_REL_TYPE",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 1E1, 1E0, 1E2, 1e1, 1e0"
+      },
+      {
+        "name": "NEGATIVE_EXAMPLES",
+        "origin": "grid",
+        "question": "Values seen: 0, ExplicitLabel, ImplicitPairs, Nsp"
+      },
+      {
+        "name": "DATATYPE_PROP",
+        "origin": "grid",
+        "question": "Values seen: String, Date, None, Number, Nsp"
+      },
+      {
+        "name": "LINEARISATION",
+        "origin": "grid",
+        "question": "Values seen: Na, NA, (s,p,o), AugmentedNL, JSON"
+      },
+      {
+        "name": "COST_REPORT",
+        "origin": "grid",
+        "question": "Values seen: 0, Hardware, Params, GPUHours, TrainingSteps"
+      },
+      {
+        "name": "EVAL_SETTING",
+        "origin": "grid",
+        "question": "Values seen: Supervised, FewShot, ZeroShot, InContextLearning, CrossDomain"
+      },
+      {
+        "name": "BACKBONE_FAMILY",
+        "origin": "grid",
+        "question": "Values seen: EncoderOnly, NonTransformer, DecoderOnly, EncoderDecoder, NA"
+      },
+      {
+        "name": "DATASET_SPLIT",
+        "origin": "grid",
+        "question": "Values seen: Random, Predefined, NSP, ByRelation, ManualTest"
+      },
+      {
+        "name": "ARCHI",
+        "origin": "grid",
+        "lpwc": "method",
+        "question": "Values seen: Embedding, Transformer, LargeLanguageModelLlm, classifLayer, GNN"
+      },
+      {
+        "name": "INCLUSION_EXCEPTION",
+        "origin": "grid"
+      },
+      {
+        "name": "EXCLUSION",
+        "origin": "grid"
+      },
+      {
+        "name": "TRAINING_REGIME",
+        "origin": "grid",
+        "question": "Values seen: Finetuning, FineTuning, PEFT, NoTraining, FromScratch"
+      },
+      {
+        "name": "LLM_ROLE",
+        "origin": "grid",
+        "question": "Values seen: None, Extractor, DataGenerator, Evaluator, Annotator"
+      },
+      {
+        "name": "DECODING",
+        "origin": "grid",
+        "question": "Values seen: Greedy, NA, ConstrainedKB, Sampling, BeamSearch"
+      },
+      {
+        "name": "VERSION_UNSTATED",
+        "origin": "grid",
+        "question": "Values seen: 0, 1"
+      },
+      {
+        "name": "MATCH_CRITERION",
+        "origin": "grid",
+        "question": "Values seen: NA, Strict, Boundaries, KBID, SetOfStrings"
+      },
+      {
+        "name": "NOREL_EXCLUDED",
+        "origin": "grid",
+        "question": "Values seen: NSP, 1, 0, NA"
+      },
+      {
+        "name": "PAPER_TYPE",
+        "origin": "grid",
+        "question": "Values seen: Model or Method, Dataset, Benchmark, Review or State of the art"
+      },
+      {
+        "name": "LOSS_UPDATE",
+        "origin": "grid",
+        "question": "Values seen: 1, 0, NA, Nsp"
+      },
+      {
+        "name": "KB_SOURCE",
+        "origin": "grid",
+        "question": "Values seen: Wikidata, None, Freebase, NA, DBpedia"
+      },
+      {
+        "name": "NESTED_ENTITIES",
+        "origin": "grid",
+        "question": "Values seen: 0, 1"
+      },
+      {
+        "name": "ENTITY_OFFSETS",
+        "origin": "grid",
+        "question": "Values seen: 0, Char, Token"
+      },
+      {
+        "name": "SYNTHGENERATION_BIN",
+        "origin": "grid",
+        "question": "Values seen: 0"
+      },
+      {
+        "name": "OBJECTPROPERTIES_BIN",
+        "origin": "grid",
+        "question": "Values seen: 1, 0"
+      },
+      {
+        "name": "TAGGING_SCHEME",
+        "origin": "grid",
+        "question": "Values seen: Span, BIO, NA, NSP, TokenIndex"
+      },
+      {
+        "name": "NB_MODEL",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: NA, 1E1, 1e1, 1e0, Nsp"
+      },
+      {
+        "name": "LICENSE",
+        "origin": "grid",
+        "question": "Values seen: NA, LDC, NSP, CC-BY-4.0, CC-BY-SA-4.0"
+      },
+      {
+        "name": "NER_TOOL",
+        "origin": "grid",
+        "question": "Values seen: Manual, SpaCy, NA, Wikilinks, None"
+      },
+      {
+        "name": "DECODINGMETHOD_BIN",
+        "origin": "grid",
+        "question": "Values seen: 0, 1"
+      },
+      {
+        "name": "SOURCE",
+        "origin": "grid",
+        "question": "Values seen: CN-DBpedia, ConceptNet, Fewrel, ATOMIC, NELL"
+      },
+      {
+        "name": "USENEGATIVEEXAMPLE_BIN",
+        "origin": "grid",
+        "question": "Values seen: 1"
+      },
+      {
+        "name": "REPORTS",
+        "origin": "grid",
+        "question": "Values seen: 0, EvaluationCritique, Cost, LLMExtraction, CodeAvailability"
+      },
+      {
+        "name": "SURVEY_TYPE",
+        "origin": "grid",
+        "question": "Values seen: Qualitative, NA, ResultsCompilation, Experimental"
+      },
+      {
+        "name": "SURVEY_METHODOLOGY",
+        "origin": "grid",
+        "question": "Values seen: None, NA, FullSLR, PartialSLR"
+      },
+      {
+        "name": "SW_COVERAGE",
+        "origin": "grid",
+        "question": "Values seen: Mention, NA, None, Central"
+      },
+      {
+        "name": "DATASET_MODEL_INTERACTION",
+        "origin": "grid",
+        "question": "Values seen: NA, Analytical, Mention, None, Experimental"
+      },
+      {
+        "name": "NBDATASET",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 10°, 10¹, 10^1, 10^0, 10⁰"
+      },
+      {
+        "name": "LEARNINGMETHOD",
+        "origin": "grid",
+        "question": "Values seen: Promptbased, Training, HLR, Snowball, EM_optimisation"
+      },
+      {
+        "name": "COSTEVAL_BIN",
+        "origin": "grid",
+        "question": "Values seen: 1"
+      },
+      {
+        "name": "BENCHMARKTYPE",
+        "origin": "grid",
+        "question": "Values seen: Quanti"
+      },
+      {
+        "name": "KEY_FINDINGS",
+        "origin": "grid",
+        "question": "Values seen: SeeNote"
+      },
+      {
+        "name": "COVERAGE_START",
+        "origin": "grid",
+        "question": "Values seen: NSP, 2018, 2004, NA, 2020"
+      },
+      {
+        "name": "COVERAGE_END",
+        "origin": "grid",
+        "question": "Values seen: 2020, NA, 2023, 2017, 2024"
+      },
+      {
+        "name": "DATASET",
+        "origin": "grid",
+        "lpwc": "dataset",
+        "question": "Values seen: TACRED, ConllNer, OpenEntity, Record, Squad11"
+      },
+      {
+        "name": "LINEARIZEDGRAPH_BIN",
+        "origin": "grid",
+        "question": "Values seen: None, [s]s[r]p[o]..., JsonData, HeadEntity: s TailEntity: o Relation:p, (entytyType: s, (r:o),...)"
+      },
+      {
+        "name": "SURVEY_METHODO_BIN",
+        "origin": "grid",
+        "question": "Values seen: 1"
+      },
+      {
+        "name": "DATATYPEPROP",
+        "origin": "grid",
+        "question": "Values seen: 0"
+      },
+      {
+        "name": "DATASETSPLIT",
+        "origin": "grid",
+        "question": "Values seen: ChallengingCriteria, 0"
+      },
+      {
+        "name": "MANUALANNOTATION",
+        "origin": "grid",
+        "question": "Values seen: 1"
+      },
+      {
+        "name": "USE_NER",
+        "origin": "grid",
+        "question": "Values seen: 1"
+      },
+      {
+        "name": "NBTRIPLES",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 0"
+      },
+      {
+        "name": "NBTYPEREL",
+        "origin": "grid",
+        "values": {
+          "type": "magnitude"
+        },
+        "question": "Values seen: 0"
+      },
+      {
+        "name": "COST_GPU_HOURS",
+        "origin": "grid",
+        "question": "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."
+      },
+      {
+        "name": "COST_HARDWARE",
+        "origin": "grid",
+        "question": "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."
+      },
+      {
+        "name": "COST_PHASE",
+        "origin": "grid",
+        "question": "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."
+      },
+      {
+        "name": "COST_ENERGY_KWH",
+        "origin": "grid",
+        "question": "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."
+      },
+      {
+        "name": "COST_FLOPS",
+        "origin": "grid",
+        "question": "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."
+      },
+      {
+        "name": "COST_PARAMS",
+        "origin": "grid",
+        "question": "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."
+      },
+      {
+        "name": "COST_ENERGY_REPORTED",
+        "origin": "grid",
+        "question": "Detail of the cost report (COST_REPORT), written by the annotators; not in annotation_grid.csv."
+      }
+    ],
+    "dimension_patterns": [],
+    "dimension_aliases": {
+      "TASL": "TASK"
+    },
+    "slash_form": false,
+    "plain": {
+      "WORKFLOW": [
+        "DONE",
+        "TO_EXCLUDE?",
+        "EXAMPLE",
+        "STAR",
+        "TOCKECH",
+        "FILTER_STEP"
+      ]
+    }
+  }
+}

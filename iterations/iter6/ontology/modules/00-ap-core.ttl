@@ -1,0 +1,118 @@
+# scilex-lpwc-ap -- module 00: profile header, SciLEx extension terms, alignments.
+# Hand-written. Merged with the generated reused-term declarations
+# (modules/10-reused-terms.ttl) into ../scilex-lpwc-ap.ttl by ../scripts/build_ontology.py.
+
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix pro:     <http://purl.org/spar/pro/> .
+@prefix lpwc:    <https://linkedpaperswithcode.com/class/> .
+@prefix sxv:     <https://w3id.org/scilex/vocab#> .
+
+<https://w3id.org/scilex/ap/lpwc>
+    a owl:Ontology ;
+    dcterms:title "SciLEx application profile: OpenCitations/SPAR + Linked Papers With Code"@en ;
+    dcterms:description """Application profile for the RDF output of SciLEx systematic literature
+reviews. Bibliographic and citation data follow the OpenCitations Data Model (OCDM 2.1.0) on the
+SPAR ontologies (FaBiO, CiTO, C4O, PRO, DataCite); machine-learning content (tasks, datasets,
+models, methods) reuses the Linked Papers With Code (LPWC) ontology; the review's coding scheme is
+expressed in SKOS. Reused terms are declared MIREOT-style (no owl:imports); this ontology adds only
+the few sxv: terms nothing else covers."""@en ;
+    owl:versionInfo "0.6.0 (iteration 6)" ;
+    owl:versionIRI <https://w3id.org/scilex/ap/lpwc/0.6.0> ;
+    owl:priorVersion <https://w3id.org/scilex/ap/lpwc/0.5.0> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:creator "Celian Ringwald" ;
+    dcterms:modified "2026-11-12"^^xsd:date ;
+    vann:preferredNamespacePrefix "sxv" ;
+    vann:preferredNamespaceUri "https://w3id.org/scilex/vocab#" ;
+    rdfs:seeAlso <https://github.com/opencitations/metadata/tree/master/documentation> ,
+                 <https://github.com/metaphacts/linkedpaperswithcode> .
+
+# ---------------------------------------------------------------------------
+# SciLEx extension terms (sxv:) -- only where OCDM/SPAR/LPWC have no term
+# ---------------------------------------------------------------------------
+
+sxv:position
+    a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "position"@en ;
+    rdfs:comment "1-based position of an agent role in the ordered name list it comes from (author, editor, bookauthor). Complements the OCDM oco:hasNext chain so that 'first author' is a one-hop query."@en ;
+    rdfs:domain pro:RoleInTime ;
+    rdfs:range xsd:integer ;  # >= 1, enforced by SHACL
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:eventPlace
+    a owl:DatatypeProperty ;
+    rdfs:label "event place"@en ;
+    rdfs:comment "Place where a conference took place, as a free-text string (BibLaTeX location). To be replaced by a proper event/place model in a later iteration."@en ;
+    rdfs:domain lpwc:conference ;
+    rdfs:range xsd:string ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+# iter6 -- grid declaration (ORSD UCR4, UCR20, D38). The collection profile declares the values
+# of each dimension and its rules; sparql/03c writes them on the SKOS coding scheme.
+
+sxv:ValueType
+    a owl:Class ;
+    rdfs:label "value type"@en ;
+    rdfs:comment "The kind of values a dimension of a review grid takes (binary, closed list, order of magnitude, integer count, open). Closest term: dcterms:type on a skos:ConceptScheme."@en ;
+    rdfs:seeAlso dcterms:type ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:BinaryValues a owl:NamedIndividual , sxv:ValueType ;
+    rdfs:label "binary"@en ; rdfs:comment "0 / 1, typed xsd:boolean in rdf:value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+sxv:ClosedValues a owl:NamedIndividual , sxv:ValueType ;
+    rdfs:label "closed list"@en ; rdfs:comment "Only the values listed in the grid declaration."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+sxv:MagnitudeValues a owl:NamedIndividual , sxv:ValueType ;
+    rdfs:label "order of magnitude"@en ; rdfs:comment "10^k (rdf:value xsd:double) or an integer count (xsd:integer)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+sxv:IntegerValues a owl:NamedIndividual , sxv:ValueType ;
+    rdfs:label "integer count"@en ; rdfs:comment "An integer count, typed xsd:integer in rdf:value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+sxv:OpenValues a owl:NamedIndividual , sxv:ValueType ;
+    rdfs:label "open"@en ; rdfs:comment "Any value; new values create new concepts (reconcilable entities)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:valueType
+    a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "value type"@en ;
+    rdfs:comment "Value type a grid dimension (its SKOS concept scheme) declares."@en ;
+    rdfs:subPropertyOf dcterms:type ;
+    rdfs:domain skos:ConceptScheme ;
+    rdfs:range sxv:ValueType ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:OutOfGridValue
+    a owl:Class ;
+    rdfs:label "out-of-grid value"@en ;
+    rdfs:comment "A value of a dimension that its grid declaration does not allow (not binary, not in the closed list, not an order of magnitude). A finding for the review team, reported by the general shape out-of-grid-value."@en ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:implies
+    a owl:ObjectProperty ;
+    rdfs:label "implies"@en ;
+    rdfs:comment "Implication rule of a review grid: a paper coded with the subject value must also be coded with the object value or with one of its narrower values (e.g. relation classification implies relation extraction). Unlike skos:broader, the subject is not a kind of the object. Violations: GCQ61."@en ;
+    rdfs:subPropertyOf skos:semanticRelation ;
+    rdfs:domain skos:Concept ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+# ---------------------------------------------------------------------------
+# Alignments between the two cores (LPWC declares no subclass axioms)
+# ---------------------------------------------------------------------------
+
+lpwc:paper rdfs:subClassOf fabio:Expression .
+
+# In this profile, LPWC tasks / datasets / models / methods are minted from the
+# review's coding scheme, so they are also SKOS concepts.
+lpwc:task    rdfs:subClassOf skos:Concept .
+lpwc:dataset rdfs:subClassOf skos:Concept .
+lpwc:model   rdfs:subClassOf skos:Concept .
+lpwc:method  rdfs:subClassOf skos:Concept .

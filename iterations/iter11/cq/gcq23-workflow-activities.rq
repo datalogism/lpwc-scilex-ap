@@ -1,0 +1,27 @@
+# GCQ23 (partial, iter9) -- Which activities made the review, by whom and when?
+#
+# Expected result: (activity type, agent, events, first, last), one row per kind of journal event
+#   and agent (sxv:WorkflowActivity, from the survey bundle's journal). Collect runs, imports,
+#   screening, annotation, pushes to Zotero and releases are all journal events; their settings
+#   are in the bundle (GCQ46). Agent "(unknown)" for events recorded before SciLEx knew the
+#   person (inferred events).
+
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+
+SELECT ?type ?agent (COUNT(?act) AS ?events) (MIN(?t) AS ?first) (MAX(?t) AS ?last)
+WHERE {
+  ?act a sxv:WorkflowActivity ; sxv:activityType ?type .
+  OPTIONAL { ?act prov:endedAtTime ?t }
+  OPTIONAL { ?act prov:wasAssociatedWith ?a . OPTIONAL { ?a foaf:name ?name } OPTIONAL { ?a rdfs:label ?label } }
+  BIND (COALESCE(?name, ?label, STR(?a), "(unknown)") AS ?agent)
+}
+GROUP BY ?type ?agent
+ORDER BY DESC(?events)

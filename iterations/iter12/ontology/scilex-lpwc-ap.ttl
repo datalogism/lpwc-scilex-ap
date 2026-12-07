@@ -1,0 +1,1037 @@
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix c4o: <http://purl.org/spar/c4o/> .
+@prefix cito: <http://purl.org/spar/cito/> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fabio: <http://purl.org/spar/fabio/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix frbr: <http://purl.org/vocab/frbr/core#> .
+@prefix literal: <http://www.essepuntato.it/2010/06/literalreification/> .
+@prefix lpwc: <https://linkedpaperswithcode.com/class/> .
+@prefix lpwcp: <https://linkedpaperswithcode.com/property/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix oco: <https://w3id.org/oc/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prism: <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix pro: <http://purl.org/spar/pro/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcat:Dataset a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/dcat> ;
+    skos:definition "A collection of data, published or curated by a single source, and available for access or download in one or more representations."@en .
+
+oa:Annotation a rdfs:Class ;
+    rdfs:label "Annotation" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The class for Web Annotations." .
+
+foaf:Organization a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Organization" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "An organization." .
+
+foaf:Person a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "A person." .
+
+prism:endingPage a owl:DatatypeProperty ;
+    rdfs:label "endingPage"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:issueIdentifier a owl:DatatypeProperty ;
+    rdfs:label "issueIdentifier"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:number a owl:DatatypeProperty ;
+    rdfs:label "number"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:pageRange a owl:DatatypeProperty ;
+    rdfs:label "pageRange"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:publicationDate a owl:DatatypeProperty ;
+    rdfs:label "publicationDate"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:startingPage a owl:DatatypeProperty ;
+    rdfs:label "startingPage"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:versionIdentifier a owl:DatatypeProperty ;
+    rdfs:label "versionIdentifier"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+prism:volume a owl:DatatypeProperty ;
+    rdfs:label "volume"@en ;
+    rdfs:isDefinedBy prism: ;
+    sxv:declarationInferred true .
+
+dcterms:abstract a rdf:Property ;
+    rdfs:label "Abstract"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A summary of the resource."@en .
+
+dcterms:conformsTo a rdf:Property ;
+    rdfs:label "Conforms To"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An established standard to which the described resource conforms."@en .
+
+dcterms:created a rdf:Property ;
+    rdfs:label "Date Created"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "Date of creation of the resource."@en .
+
+dcterms:creator a rdf:Property ;
+    rdfs:label "Creator"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An entity responsible for making the resource."@en .
+
+dcterms:date a rdf:Property ;
+    rdfs:label "Date"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A point or period of time associated with an event in the lifecycle of the resource."@en .
+
+dcterms:description a rdf:Property ;
+    rdfs:label "Description"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An account of the resource."@en .
+
+dcterms:format a rdf:Property ;
+    rdfs:label "Format"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "The file format, physical medium, or dimensions of the resource."@en .
+
+dcterms:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part"@en ;
+    rdfs:comment "In this profile: the application profile has its modules as parts."@en ;
+    rdfs:isDefinedBy dcterms: .
+
+dcterms:identifier a rdf:Property ;
+    rdfs:label "Identifier"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "An unambiguous reference to the resource within a given context."@en .
+
+dcterms:isPartOf a rdf:Property ;
+    rdfs:label "Is Part Of"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A related resource in which the described resource is physically or logically included."@en .
+
+dcterms:isVersionOf a rdf:Property ;
+    rdfs:label "Is Version Of"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A related resource of which the described resource is a version, edition, or adaptation."@en .
+
+dcterms:language a rdf:Property ;
+    rdfs:label "Language"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A language of the resource."@en .
+
+dcterms:requires a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    rdfs:comment "In this profile: a competency question requires the modules whose terms its query uses; a grid module requires the general modules it builds on."@en ;
+    rdfs:isDefinedBy dcterms: .
+
+dcterms:rights a rdf:Property ;
+    rdfs:label "Rights"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "Information about rights held in and over the resource."@en .
+
+dcterms:source a rdf:Property ;
+    rdfs:label "Source"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A related resource from which the described resource is derived."@en .
+
+dcterms:subject a rdf:Property ;
+    rdfs:label "Subject"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A topic of the resource."@en .
+
+dcterms:title a rdf:Property ;
+    rdfs:label "Title"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "A name given to the resource."@en .
+
+bibo:presentedAt a owl:ObjectProperty ;
+    rdfs:label "presentedAt"@en ;
+    rdfs:isDefinedBy bibo: ;
+    sxv:declarationInferred true .
+
+c4o:BibliographicInformationSource a owl:Class ;
+    rdfs:label "bibliographic information source"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "A source of information about bibliographic citations, such as Google Scholar, Web of Science or Scopus."@en .
+
+c4o:GlobalCitationCount a owl:Class ;
+    rdfs:label "global citation count"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "The number of times a work has been cited globally, as determined from a particular bibliographic information source on a particular date."@en .
+
+c4o:hasGlobalCitationFrequency a owl:ObjectProperty ;
+    rdfs:label "has global citation frequency"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "The relation between a publication entity and its global citation count, according to a particular information source on a particular date."@en .
+
+c4o:hasGlobalCountSource a owl:ObjectProperty ;
+    rdfs:label "has global count source"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "The relation between a global citation count and the bibliographic information source providing the global citation count information for a particular publication on a particular date."@en .
+
+c4o:hasGlobalCountValue a owl:DatatypeProperty ;
+    rdfs:label "has global count value"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/c4o> ;
+    skos:definition "An integer defining the value of the global citation count of a cited entity recorded from a named bibliographic information source on a particular date."@en .
+
+cito:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/cito> ;
+    skos:definition "A relation according to which a citing entity cites a cited entity, either directly and explicitly (as in the reference list of a journal article), indirectly (e.g. by citing a more recent paper by the same group on the same topic), or implicitly (e.g. as in artistic quotations or parodies, or in cases of plagiarism)."@en .
+
+datacite:Identifier a owl:Class ;
+    rdfs:label "identifier"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "An identifier that uniquely identities an entity, such as a funding agency, a person or a resource."@en .
+
+datacite:arxiv a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "arxiv"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The ArXiv ID is a unique identifier for ArXiv (http://arxiv.org/), a open access repository of preprints."@en .
+
+datacite:doi a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "doi"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The Digital Object Identifier (DOI) is a unique identifier assigned to identify digital objects."@en .
+
+datacite:hasIdentifier a owl:ObjectProperty ;
+    rdfs:label "has identifier"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "A unique identifier for the entity (either a funder, a person, a license or a resource)."@en .
+
+datacite:isbn a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "isbn"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The International Standard Book Number (ISBN) is a unique 13-digit commercial identifier for books and monographic publications."@en .
+
+datacite:issn a datacite:ResourceIdentifierScheme,
+        owl:NamedIndividual ;
+    rdfs:label "issn"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The International Standard Serial Number (ISSN) is an eight-digit code to uniquely identify a periodical publication, such as a magazine."@en .
+
+datacite:usesIdentifierScheme a owl:ObjectProperty ;
+    rdfs:label "uses identifier scheme"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/datacite> ;
+    skos:definition "The identifier scheme used to provide the identifier for an entity (either a funder, a person, a license or a resource)."@en .
+
+fabio:AcademicProceedings a owl:Class ;
+    rdfs:label "academic proceedings"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A document containing the programme and collected papers, or their abstracts, presented at an academic meeting."@en .
+
+fabio:Book a owl:Class ;
+    rdfs:label "book"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A non-serial document that is complete in one volume or a designated finite number of volumes. A book published by a publisher is usually identified by an International Standard Book Number (ISBN), and may be manifested as a physical printed publication on paper bound in a hard or soft cover, or in electronic format as an 'e-book'."@en .
+
+fabio:BookChapter a owl:Class ;
+    rdfs:label "book chapter"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A defined chapter of a book, usually with a separate title or number."@en .
+
+fabio:BookSeries a owl:Class ;
+    rdfs:label "book series"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A sequence of books having certain characteristics in common that are formally identified together as a group."@en .
+
+fabio:ComputerProgram a owl:Class ;
+    rdfs:label "computer program"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A unit of computer code in source or compiled form, employing one or more algorithms to be executed by a digital computer to undertake a particular task. Computer programs are collectively called 'software' to distinguish them from the equipment ('hardware') upon which they run."@en .
+
+fabio:DigitalManifestation a owl:Class ;
+    rdfs:label "digital manifestation"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A manifestation that represents data in binary form, encoding the data as a series of 0s and 1s."@en .
+
+fabio:Journal a owl:Class ;
+    rdfs:label "journal"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A scholarly periodical primarily devoted to the publication of original research papers."@en .
+
+fabio:JournalArticle a owl:Class ;
+    rdfs:label "journal article"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "An article, typically the realization of a research paper reporting original research findings, published in a journal issue."@en .
+
+fabio:Manifestation a owl:Class ;
+    rdfs:label "manifestation"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A subclass of FRBR Manifestation, restricted to manifestations of `fabio:Expression`. `fabio:Manifestation` specifically applies to electronic (digital) as well as to physical manifestations of expressions."@en .
+
+fabio:ProceedingsPaper a owl:Class ;
+    rdfs:label "proceedings paper"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A paper, typically the realization of a research paper reporting original research findings, usually published within an academic proceedings volume."@en .
+
+fabio:ReportDocument a owl:Class ;
+    rdfs:label "report document"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "The realization of a report, usually in printed form."@en .
+
+fabio:WebContent a owl:Class ;
+    rdfs:label "web content"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "Information prepared specifically and primarily for manifestation in a web page, comprising text, images, datasets and/or other works."@en .
+
+fabio:hasAccessDate a owl:DatatypeProperty ;
+    rdfs:label "has access date"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "The date on which a particular digital item, such as a PDF or an HTML file, has been accessed by somebody."@en .
+
+fabio:hasShortTitle a owl:DatatypeProperty ;
+    rdfs:label "has short title"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A short version of the title of a resource, typically used to label or refer to a particular entity in an abbreviated form, for example an abbreviated journal title in a reference, or a short title of a document used as the running title in a page header."@en .
+
+pro:author a pro:PublishingRole,
+        owl:NamedIndividual ;
+    rdfs:label "author"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The role a person has of authorship of some material (for example a document)."@en .
+
+pro:editor a pro:PublishingRole,
+        owl:NamedIndividual ;
+    rdfs:label "editor"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The role of a person who selects and prepares for publication material created and submitted by authors, having oversight of its content, format and presentation."@en .
+
+pro:isDocumentContextFor a owl:ObjectProperty ;
+    rdfs:label "is document context for"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The relation between a document and the role for which that document provides the context (e.g. relating a document to the role of author or peer-reviewer of that document)."@en .
+
+pro:isHeldBy a owl:ObjectProperty ;
+    rdfs:label "is role held by"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The relation between a role in time that an agent holds, or a contribution situation that an agent makes, and that agent."@en .
+
+pro:publisher a pro:PublishingRole,
+        owl:NamedIndividual ;
+    rdfs:label "publisher"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The role of a person or an organization that published material, or of a publisher's employee who has responsibility for such publications."@en .
+
+pro:withRole a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "with role"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The relation between an agent's role in time and a definition of the type of role held by this agent."@en .
+
+frbr:embodiment a owl:ObjectProperty ;
+    rdfs:label "embodiment"@en ;
+    rdfs:isDefinedBy <http://purl.org/vocab/frbr/core> ;
+    skos:definition "A manifestation that embodies an expression."@en .
+
+frbr:exemplar a owl:ObjectProperty ;
+    rdfs:label "exemplar"@en ;
+    rdfs:isDefinedBy <http://purl.org/vocab/frbr/core> ;
+    skos:definition "An item that is an exemplar of a manifestation."@en .
+
+frbr:partOf a owl:ObjectProperty ;
+    rdfs:label "part of"@en ;
+    rdfs:isDefinedBy <http://purl.org/vocab/frbr/core> ;
+    skos:definition "An endeavour incorporating an endeavour."@en .
+
+void:inDataset a owl:ObjectProperty ;
+    rdfs:label "inDataset"@en ;
+    rdfs:isDefinedBy <http://rdfs.org/ns/void> ;
+    sxv:declarationInferred true .
+
+void:subset a owl:ObjectProperty ;
+    rdfs:label "subset"@en ;
+    rdfs:isDefinedBy <http://rdfs.org/ns/void> ;
+    sxv:declarationInferred true .
+
+literal:hasLiteralValue a owl:DatatypeProperty ;
+    rdfs:label "hasLiteralValue"@en ;
+    rdfs:isDefinedBy <http://www.essepuntato.it/2010/06/literalreification> ;
+    sxv:declarationInferred true .
+
+skos:altLabel a rdf:Property,
+        owl:AnnotationProperty ;
+    rdfs:label "alternative label"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "An alternative lexical label for a resource."@en .
+
+skos:broader a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "has broader"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "Relates a concept to a concept that is more general in meaning."@en .
+
+skos:exactMatch a rdf:Property,
+        owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "has exact match"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch."@en .
+
+skos:inScheme a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "is in scheme"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "Relates a resource (for example a concept) to a concept scheme in which it is included."@en .
+
+skos:notation a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "notation"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme."@en .
+
+skos:prefLabel a rdf:Property,
+        owl:AnnotationProperty ;
+    rdfs:label "preferred label"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "The preferred lexical label for a resource, in a given language."@en .
+
+oa:assessing a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "assessing" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to provide an assessment about the Target resource." .
+
+oa:classifying a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "classifying" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to that classify the Target as something." .
+
+oa:hasBody a rdf:Property ;
+    rdfs:label "hasBody" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The object of the relationship is a resource that is a body of the Annotation." .
+
+oa:hasTarget a rdf:Property ;
+    rdfs:label "hasTarget" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The relationship between an Annotation and its Target." .
+
+oa:moderating a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "moderating" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to assign some value or quality to the Target." .
+
+oa:motivatedBy a rdf:Property ;
+    rdfs:label "motivatedBy" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The relationship between an Annotation and a Motivation that describes the reason for the Annotation's creation." .
+
+oa:tagging a owl:NamedIndividual,
+        oa:Motivation ;
+    rdfs:label "tagging" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/oa> ;
+    skos:definition "The motivation for when the user intends to associate a tag with the Target." .
+
+prov:Entity a owl:Class ;
+    rdfs:label "Entity" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+prov:SoftwareAgent a owl:Class ;
+    rdfs:label "SoftwareAgent" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+prov:endedAtTime a owl:DatatypeProperty ;
+    rdfs:label "endedAtTime" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "The time at which an activity ended. See also prov:startedAtTime."@en .
+
+prov:startedAtTime a owl:DatatypeProperty ;
+    rdfs:label "startedAtTime" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "The time at which an activity started. See also prov:endedAtTime."@en .
+
+prov:used a owl:ObjectProperty ;
+    rdfs:label "used" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven ."@en .
+
+prov:wasAssociatedWith a owl:ObjectProperty ;
+    rdfs:label "wasAssociatedWith" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "An prov:Agent that had some (unspecified) responsibility for the occurrence of this prov:Activity."@en .
+
+prov:wasAttributedTo a owl:ObjectProperty ;
+    rdfs:label "wasAttributedTo" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "Attribution is the ascribing of an entity to an agent."@en .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "wasDerivedFrom" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable."@en .
+
+prov:wasGeneratedBy a owl:ObjectProperty ;
+    rdfs:label "wasGeneratedBy" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+prov:wasInfluencedBy a owl:ObjectProperty ;
+    rdfs:label "wasInfluencedBy" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "This property has multiple RDFS domains to suit multiple OWL Profiles. See <a href=\"#owl-profile\">PROV-O OWL Profile</a>." .
+
+prov:wasRevisionOf a owl:AnnotationProperty,
+        owl:ObjectProperty ;
+    rdfs:label "wasRevisionOf" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> ;
+    skos:definition "A revision is a derivation that revises an entity into a revised version."@en .
+
+foaf:familyName a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "familyName" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "The family name of some person." .
+
+foaf:givenName a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "Given name" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "The given name of some person." .
+
+foaf:name a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "A name for some thing." .
+
+lpwc:method a owl:Class ;
+    rdfs:label "Method"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition """
+A method is a machine learning component that refers to a specific procedure or technique used to solve problems or accomplish tasks.
+"""@en .
+
+lpwc:model a owl:Class ;
+    rdfs:label "Model"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A machine learning model"@en .
+
+lpwc:task a owl:Class ;
+    rdfs:label "Task"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition """
+A task is a specific problem or operation for which solutions are developed and applied.
+"""@en .
+
+lpwcp:hasConference a owl:ObjectProperty ;
+    rdfs:label "has conference"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the conference of a paper"@en .
+
+lpwcp:hasDataset a owl:ObjectProperty ;
+    rdfs:label "has dataset"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the dataset for an evaluation"@en .
+
+lpwcp:hasEvaluation a owl:ObjectProperty ;
+    rdfs:label "has evaluation"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the evaluation of a paper"@en .
+
+lpwcp:hasEvaluationResult a owl:ObjectProperty ;
+    rdfs:label "has evaluation result"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the evaluation result of an evaluation"@en .
+
+lpwcp:hasMethod a owl:ObjectProperty ;
+    rdfs:label "has method"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the method that is used by a paper"@en .
+
+lpwcp:hasModel a owl:ObjectProperty ;
+    rdfs:label "has model"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the model that is used by a paper or an evaluation"@en .
+
+lpwcp:hasTask a owl:ObjectProperty ;
+    rdfs:label "has task"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the task that is addresed by a paper or an evaluation"@en .
+
+lpwcp:hasVariant a owl:DatatypeProperty ;
+    rdfs:label "has variant"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the variant of a dataset"@en .
+
+lpwcp:introducedBy a owl:ObjectProperty ;
+    rdfs:label "introduced by"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the paper that introduced a method or a dataset"@en .
+
+lpwcp:metricName a owl:DatatypeProperty ;
+    rdfs:label "metric name"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the name of a metric"@en .
+
+lpwcp:metricValue a owl:DatatypeProperty ;
+    rdfs:label "metric value"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the value of a metric"@en ;
+    skos:scopeNote "In this profile, an xsd:decimal (the number a table gives, in percent when the paper gives fractions), not the xsd:string of the LPWC shapes (ORSD §6.c B2), so scores can be compared, ranked and thresholded."@en .
+
+oco:hasNext a owl:ObjectProperty ;
+    rdfs:label "has next"@en ;
+    rdfs:isDefinedBy <https://w3id.org/oc/ontology> ;
+    skos:definition "This property allows to specify the following entity in a sequence of entities, e.g. a reference pointer in a list of pointers, a role in a sequence of agents' roles of the same type associated with the same bibliographic resource (so as to define, for instance, its ordered list of authors)."@en .
+
+sxv:Accepted a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person accepted an automatic proposal as it was (ORSD AR13)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "accepted"@en .
+
+sxv:AnnotationCampaign a owl:Class ;
+    rdfs:label "annotation campaign"@en ;
+    rdfs:comment "A campaign of a review in which people (and automatic annotators) code papers with the grid: its participants are prov:wasAssociatedWith it, the automatic proposals it produced prov:wasGeneratedBy it (ORSD AR1, UCR19)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:subClassOf prov:Activity .
+
+sxv:BinaryValues a owl:NamedIndividual,
+        sxv:ValueType ;
+    rdfs:label "binary"@en ;
+    rdfs:comment "0 / 1, typed xsd:boolean in rdf:value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:ClosedValues a owl:NamedIndividual,
+        sxv:ValueType ;
+    rdfs:label "closed list"@en ;
+    rdfs:comment "Only the values listed in the grid declaration."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:CompetencyQuestion a owl:Class ;
+    rdfs:label "competency question"@en ;
+    rdfs:comment "A question the knowledge graph of a review must answer, with its SPARQL query (cq/*.rq). General: asked of every SciLEx review. Specific: asked of one review, in the terms of its annotation grid."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:Corrected a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person replaced the values of an automatic proposal; the codes they set are prov:wasDerivedFrom the proposal (ORSD AR13)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "corrected"@en .
+
+sxv:EnrichmentTags a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Tags written by SciLEx enrichment (Papers With Code / LPWC, ORKG)."@en ;
+    skos:inScheme sxv:TagOrigins ;
+    skos:prefLabel "enrichment tags"@en .
+
+sxv:Exclude a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Screening decision: the paper is left out."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "exclude"@en .
+
+sxv:Excluded a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "The paper was discarded, by a person or by a filter applying a criterion (SciLEx DELETED_BY: tag) (ORSD LR6)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "excluded"@en .
+
+sxv:GeneralLevel a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Valid for every SciLEx review: no dimension of a particular annotation grid."@en ;
+    skos:inScheme sxv:ModuleLevels ;
+    skos:prefLabel "general"@en .
+
+sxv:GridTags a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Codes of the review's annotation grid, set or validated by its annotators."@en ;
+    skos:inScheme sxv:TagOrigins ;
+    skos:prefLabel "grid tags"@en .
+
+sxv:Include a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Screening decision: the paper is kept."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "include"@en .
+
+sxv:IntegerValues a owl:NamedIndividual,
+        sxv:ValueType ;
+    rdfs:label "integer count"@en ;
+    rdfs:comment "An integer count, typed xsd:integer in rdf:value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:MagnitudeValues a owl:NamedIndividual,
+        sxv:ValueType ;
+    rdfs:label "order of magnitude"@en ;
+    rdfs:comment "10^k (rdf:value xsd:double) or an integer count (xsd:integer)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:Maybe a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Screening decision: undecided, to look at again."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "maybe"@en .
+
+sxv:OntologyModule a owl:Class ;
+    rdfs:label "ontology module"@en ;
+    rdfs:comment "A part of the application profile that can be delivered and reused on its own: a theme of the profile (general level) or the annotation grid of one review (specific level)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:OpenValues a owl:NamedIndividual,
+        sxv:ValueType ;
+    rdfs:label "open"@en ;
+    rdfs:comment "Any value; new values create new concepts (reconcilable entities)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:OutOfGridValue a owl:Class ;
+    rdfs:label "out-of-grid value"@en ;
+    rdfs:comment "A value of a dimension that its grid declaration does not allow (not binary, not in the closed list, not an order of magnitude). A finding for the review team, reported by the general shape out-of-grid-value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:subClassOf skos:Concept .
+
+sxv:ProposalTags a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Automatic proposals no person has decided on yet (SciLEx <DIMENSION>-AUTO: tags). They sit in a scheme of their own (coding/<DIMENSION>-AUTO), are never lifted into LPWC and are not codes of the grid (ORSD AR13)."@en ;
+    skos:inScheme sxv:TagOrigins ;
+    skos:prefLabel "proposal tags"@en .
+
+sxv:Rejected a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person rejected an automatic proposal; it is kept for traceability (ORSD AR13, AR14)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "rejected"@en .
+
+sxv:ScilexTags a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Tags SciLEx writes itself: collect keywords, scores, citation metrics, presence flags."@en ;
+    skos:inScheme sxv:TagOrigins ;
+    skos:prefLabel "SciLEx tags"@en .
+
+sxv:SpecificLevel a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Bound to one review: its annotation grid, or a question asked in the terms of that grid."@en ;
+    skos:inScheme sxv:ModuleLevels ;
+    skos:prefLabel "specific"@en .
+
+sxv:Validated a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "A person validated the annotation of the paper (SciLEx ANNOT_VALID_BY: tag) (ORSD AR12)."@en ;
+    skos:inScheme sxv:WorkflowStatuses ;
+    skos:prefLabel "validated"@en .
+
+sxv:WorkflowTags a skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Tags of the review workflow (DONE, STAR, exceptions to a criterion)."@en ;
+    skos:inScheme sxv:TagOrigins ;
+    skos:prefLabel "workflow tags"@en .
+
+sxv:activityType a owl:DatatypeProperty ;
+    rdfs:label "activity type"@en ;
+    rdfs:comment "Kind of a workflow activity, as the SciLEx journal names it (e.g. release, zotero-push, llm-annotate)."@en ;
+    rdfs:domain sxv:WorkflowActivity ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:assignedAnnotator a owl:ObjectProperty ;
+    rdfs:label "assigned annotator"@en ;
+    rdfs:comment "A person the paper was assigned to for annotation (SciLEx ANNOT: tag) (ORSD UCR6)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range prov:Agent .
+
+sxv:confidence a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:comment "Confidence an automatic annotator gives to its proposal, as it states it (a label such as low / high, or a number) (ORSD AR9)."@en ;
+    rdfs:domain oa:Annotation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+sxv:criterion a owl:DatatypeProperty ;
+    rdfs:label "criterion"@en ;
+    rdfs:comment "Identifier of the selection criterion (e.g. C3) an exclusion applied (ORSD UCR17, LR6)."@en ;
+    rdfs:domain oa:Annotation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:datasetSplit a owl:DatatypeProperty ;
+    rdfs:label "dataset split"@en ;
+    rdfs:comment "Split of the dataset the score was measured on (test, dev), as the paper states it (ORSD UCR23)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:declarationInferred a owl:AnnotationProperty ;
+    rdfs:label "declaration inferred from usage"@en ;
+    rdfs:comment "True when the term's source ontology could not be fetched or does not declare it; its type was inferred from how the data uses it."@en .
+
+sxv:evaluatesOn a owl:ObjectProperty ;
+    rdfs:label "evaluates on"@en ;
+    rdfs:comment "The paper is coded as evaluating on this dataset (grid dimension with the role evalDataset). The scores themselves are the paper's evaluations (lpwcp:hasEvaluation), which name the same dataset concepts."@en ;
+    rdfs:domain lpwc:paper ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range lpwc:dataset ;
+    rdfs:subPropertyOf lpwcp:usesDataset .
+
+sxv:evaluationSetting a owl:DatatypeProperty ;
+    rdfs:label "evaluation setting"@en ;
+    rdfs:comment "Configuration of the evaluation as the paper states it: supervised, N-way K-shot, zero-shot, share of training data... (ORSD UCR23, SCQ4.6)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:eventPlace a owl:DatatypeProperty ;
+    rdfs:label "event place"@en ;
+    rdfs:comment "Place where a conference edition took place, as a free-text string (BibLaTeX location). iter8: on the edition (bibo:Conference), not on the series (lpwc:conference)."@en ;
+    rdfs:domain bibo:Conference ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:implies a owl:ObjectProperty ;
+    rdfs:label "implies"@en ;
+    rdfs:comment "Implication rule of a review grid: a paper coded with the subject value must also be coded with the object value or with one of its narrower values (e.g. relation classification implies relation extraction). Unlike skos:broader, the subject is not a kind of the object. Violations: GCQ61."@en ;
+    rdfs:domain skos:Concept ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range skos:Concept ;
+    rdfs:subPropertyOf skos:semanticRelation .
+
+sxv:metric a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "metric"@en ;
+    rdfs:comment "The metric of an evaluation result, as a concept of the collection's metric scheme (<base>metric) whose notations keep every spelling met (micro-F1, F1, Ign F1). lpwcp:metricName keeps the spelling of this result (ORSD SCQ4.1)."@en ;
+    rdfs:domain lpwc:evaluationresult ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range skos:Concept .
+
+sxv:moduleLevel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "level"@en ;
+    rdfs:comment "The level of a module or of a competency question: general or specific."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range skos:Concept .
+
+sxv:position a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "position"@en ;
+    rdfs:comment "1-based position of an agent role in the ordered name list it comes from (author, editor, bookauthor). Complements the OCDM oco:hasNext chain so that 'first author' is a one-hop query."@en ;
+    rdfs:domain pro:RoleInTime ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:integer .
+
+sxv:proposedSystem a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "proposed system"@en ;
+    rdfs:comment "True when the system of the evaluation is the reporting paper's own (or a variant of it), false for a baseline or another paper's system: separates first-party from third-party results (ORSD UCR23)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:boolean .
+
+sxv:sourceCaption a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source caption"@en ;
+    rdfs:comment "Caption of the table the score was read from (ORSD UCR23: lets a reader check a third-party result)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:sourceCell a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source cell"@en ;
+    rdfs:comment "The cell of the score as the table writes it, with its markers (bold, ±, *) (ORSD UCR23)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:sourceColumnLabel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source column label"@en ;
+    rdfs:comment "Header cells above the column of the score, as the table writes them (ORSD UCR23)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:sourceRowLabel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source row label"@en ;
+    rdfs:comment "Text cells of the row of the score, as the table writes them (ORSD UCR23)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:sourceTable a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source table"@en ;
+    rdfs:comment "Number of the table of the reporting paper the score was read from (ORSD UCR23)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:integer .
+
+sxv:tableKind a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "table kind"@en ;
+    rdfs:comment "Kind of the table the score was read from, as SciLEx Annotator labels it: main (comparison), ablation, analysis. Best-score questions keep to main tables (GCQ77)."@en ;
+    rdfs:domain lpwc:evaluation ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:string .
+
+sxv:trainsOn a owl:ObjectProperty ;
+    rdfs:label "trains on"@en ;
+    rdfs:comment "The paper is coded as training (or fine-tuning) on this dataset (grid dimension with the role trainDataset)."@en ;
+    rdfs:domain lpwc:paper ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range lpwc:dataset ;
+    rdfs:subPropertyOf lpwcp:usesDataset .
+
+sxv:valueType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "value type"@en ;
+    rdfs:comment "Value type a grid dimension (its SKOS concept scheme) declares."@en ;
+    rdfs:domain skos:ConceptScheme ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range sxv:ValueType ;
+    rdfs:subPropertyOf dcterms:type .
+
+bibo:Conference a owl:Class ;
+    rdfs:label "Conference"@en ;
+    rdfs:isDefinedBy bibo: ;
+    rdfs:seeAlso lpwc:conference ;
+    sxv:declarationInferred true .
+
+fabio:Expression a owl:Class ;
+    rdfs:label "expression"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/fabio> ;
+    skos:definition "A subclass of FRBR Expression, restricted to expressions of `fabio:Work`."@en .
+
+pro:RoleInTime a owl:Class ;
+    rdfs:label "role in time"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "A particular situation that describe a role an agent may have, that can be restricted to a particular time interval."@en .
+
+prov:Agent a owl:Class ;
+    rdfs:label "Agent" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+lpwc:conference a owl:Class ;
+    rdfs:label "Conference"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "A Conference where Papers are published"@en .
+
+lpwc:evaluationresult a owl:Class ;
+    rdfs:label "Evaluation Result"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "An evaluation result is a result of an evaluation"@en .
+
+sxv:WorkflowActivity a owl:Class ;
+    rdfs:label "review workflow activity"@en ;
+    rdfs:comment "One event of the review's journal (a collection, an import, a screening, a push to Zotero, a release...), with the person or software that ran it and its time (ORSD LR1, LR5)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:subClassOf prov:Activity .
+
+dcterms:type a rdf:Property ;
+    rdfs:label "Type"@en ;
+    rdfs:isDefinedBy dcterms: ;
+    skos:definition "The nature or genre of the resource."@en .
+
+prov:Activity a owl:Class ;
+    rdfs:label "Activity" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o> .
+
+lpwc:dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A dataset is a collection of data"@en .
+
+lpwc:paper a owl:Class ;
+    rdfs:label "Paper"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    rdfs:subClassOf fabio:Expression ;
+    skos:definition """
+A paper makes content and research results available to the general public
+"""@en .
+
+lpwcp:usesDataset a owl:ObjectProperty ;
+    rdfs:label "uses dataset"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition "This property specifies the dataset used by a paper"@en .
+
+sxv:ModuleLevels a skos:ConceptScheme ;
+    rdfs:label "levels of modules and competency questions"@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> .
+
+skos:ConceptScheme a owl:Class ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "A set of concepts, optionally including statements about semantic relationships between those concepts."@en .
+
+sxv:TagOrigins a skos:ConceptScheme ;
+    rdfs:label "tag origins"@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Who writes the tags of a coding scheme: SciLEx, its enrichment, the review's grid, the review workflow, or an automatic proposal waiting for a person."@en .
+
+sxv:ValueType a owl:Class ;
+    rdfs:label "value type"@en ;
+    rdfs:comment "The kind of values a dimension of a review grid takes (binary, closed list, order of magnitude, integer count, open). Closest term: dcterms:type on a skos:ConceptScheme."@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:seeAlso dcterms:type .
+
+sxv:WorkflowStatuses a skos:ConceptScheme ;
+    rdfs:label "review workflow statuses"@en ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    skos:definition "Bodies of the assessing / moderating annotations of a review: decisions on automatic proposals, paper validation, screening decisions, exclusion."@en .
+
+lpwc:evaluation a owl:Class ;
+    rdfs:label "Evaluation"@en ;
+    rdfs:isDefinedBy <https://linkedpaperswithcode.com/ontology#> ;
+    skos:definition """
+An evaluation is a comparison given a task, a datasets and a model
+"""@en .
+
+skos:Concept a owl:Class ;
+    rdfs:label "Concept"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2004/02/skos/core> ;
+    skos:definition "An idea or notion; a unit of thought."@en .
+
+<https://w3id.org/scilex/ap/lpwc> a owl:Ontology ;
+    dcterms:creator "Celian Ringwald" ;
+    dcterms:description """Application profile for the RDF output of SciLEx systematic literature\r
+reviews. Bibliographic and citation data follow the OpenCitations Data Model (OCDM 2.1.0) on the\r
+SPAR ontologies (FaBiO, CiTO, C4O, PRO, DataCite); machine-learning content (tasks, datasets,\r
+models, methods) reuses the Linked Papers With Code (LPWC) ontology; the review's coding scheme is\r
+expressed in SKOS. Reused terms are declared MIREOT-style (no owl:imports); this ontology adds only\r
+the few sxv: terms nothing else covers."""@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-06"^^xsd:date ;
+    dcterms:title "SciLEx application profile: OpenCitations/SPAR + Linked Papers With Code"@en ;
+    vann:preferredNamespacePrefix "sxv" ;
+    vann:preferredNamespaceUri "https://w3id.org/scilex/vocab#" ;
+    rdfs:seeAlso <https://github.com/metaphacts/linkedpaperswithcode>,
+        <https://github.com/opencitations/metadata/tree/master/documentation> ;
+    owl:priorVersion <https://w3id.org/scilex/ap/lpwc/0.11.0> ;
+    owl:versionIRI <https://w3id.org/scilex/ap/lpwc/0.12.0> ;
+    owl:versionInfo "0.12.0 (iteration 12)" .
+

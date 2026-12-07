@@ -1,0 +1,23 @@
+digraph "scilex-lpwc-ap: ontology axioms" {
+  graph [rankdir=LR, splines=true, overlap=false, nodesep=0.35, ranksep=0.9, fontname="Helvetica", labelloc=t, fontsize=18, label="scilex-lpwc-ap: ontology axioms"];
+  node [fontname="Helvetica", fontsize=11, margin="0.15,0.08"];
+  edge [fontname="Helvetica", fontsize=9];
+  "https://linkedpaperswithcode.com/class/dataset" [label="lpwc:dataset", shape=box, style=filled, fillcolor="#FFFF99"];
+  "http://www.w3.org/2004/02/skos/core#Concept" [label="skos:Concept", shape=box, style=filled, fillcolor="#FFFF99"];
+  "https://linkedpaperswithcode.com/class/method" [label="lpwc:method", shape=box, style=filled, fillcolor="#FFFF99"];
+  "https://linkedpaperswithcode.com/class/model" [label="lpwc:model", shape=box, style=filled, fillcolor="#FFFF99"];
+  "https://linkedpaperswithcode.com/class/task" [label="lpwc:task", shape=box, style=filled, fillcolor="#FFFF99"];
+  "https://linkedpaperswithcode.com/class/paper" [label="lpwc:paper", shape=box, style=filled, fillcolor="#FFFF99"];
+  "http://purl.org/spar/fabio/Expression" [label="fabio:Expression", shape=box, style=filled, fillcolor="#FFFF99"];
+  "https://linkedpaperswithcode.com/class/conference" [label="lpwc:conference", shape=box, style=filled, fillcolor="#FFFF99"];
+  "https://linkedpaperswithcode.com/class/conference|http://www.w3.org/2001/XMLSchema#string" [label="xsd:string", shape=box, style="filled,rounded", fillcolor="#CCFFCC"];
+  "http://purl.org/spar/pro/RoleInTime" [label="pro:RoleInTime", shape=box, style=filled, fillcolor="#FFFF99"];
+  "http://purl.org/spar/pro/RoleInTime|http://www.w3.org/2001/XMLSchema#integer" [label="xsd:integer", shape=box, style="filled,rounded", fillcolor="#CCFFCC"];
+  "https://linkedpaperswithcode.com/class/dataset" -> "http://www.w3.org/2004/02/skos/core#Concept" [color="#000000", arrowhead=empty, penwidth=1.5];
+  "https://linkedpaperswithcode.com/class/method" -> "http://www.w3.org/2004/02/skos/core#Concept" [color="#000000", arrowhead=empty, penwidth=1.5];
+  "https://linkedpaperswithcode.com/class/model" -> "http://www.w3.org/2004/02/skos/core#Concept" [color="#000000", arrowhead=empty, penwidth=1.5];
+  "https://linkedpaperswithcode.com/class/task" -> "http://www.w3.org/2004/02/skos/core#Concept" [color="#000000", arrowhead=empty, penwidth=1.5];
+  "https://linkedpaperswithcode.com/class/paper" -> "http://purl.org/spar/fabio/Expression" [color="#000000", arrowhead=empty, penwidth=1.5];
+  "https://linkedpaperswithcode.com/class/conference" -> "https://linkedpaperswithcode.com/class/conference|http://www.w3.org/2001/XMLSchema#string" [color="#339933", fontcolor="#339933", arrowhead=normal, label="sxv:eventPlace"];
+  "http://purl.org/spar/pro/RoleInTime" -> "http://purl.org/spar/pro/RoleInTime|http://www.w3.org/2001/XMLSchema#integer" [color="#339933", fontcolor="#339933", arrowhead=normal, label="sxv:position"];
+}

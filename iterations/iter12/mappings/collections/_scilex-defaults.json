@@ -1,0 +1,146 @@
+{
+  "$schema": "../collection-profile.schema.json",
+  "schemaVersion": 1,
+  "slug": "scilex-defaults",
+  "source": "-",
+  "title": "SciLEx reference tag grammar",
+  "description": "Tags SciLEx writes itself when it pushes a collection to Zotero (scilex/tagging/grid.py AUTOMATION_*, scilex/PapersWithCode/tag_formatter.py). Merged under every collection profile (key 'extends'); a profile's own declaration of the same dimension wins, e.g. TASK is manual grid coding in UCD (ORSD UCR10). Not a collection: build_iteration.py skips files whose name starts with '_'. iter11: the citation-metric and bonus-keyword tags, the pending automatic proposals (<DIM>-AUTO:, origin 'proposal') and the workflow tags a survey bundle carries as parts ('bundle_carried').",
+  "extends": [],
+  "tags": {
+    "dimensions": [
+      {
+        "name": "QUALI_SCORE",
+        "origin": "scilex"
+      },
+      {
+        "name": "REL_SCORE",
+        "origin": "scilex"
+      },
+      {
+        "name": "CITAT",
+        "origin": "scilex"
+      },
+      {
+        "name": "ACQUISITION",
+        "origin": "scilex",
+        "question": "How the paper entered the corpus: api-collect, snowball-backward, snowball-forward, extend, manual, import (ORSD LR3). Written by SciLEx as ACQUISITION:<method>."
+      },
+      {
+        "name": "TASK",
+        "origin": "enrichment",
+        "lpwc": "task"
+      },
+      {
+        "name": "PTM",
+        "origin": "enrichment",
+        "lpwc": "model"
+      },
+      {
+        "name": "ARCHI",
+        "origin": "enrichment",
+        "lpwc": "method"
+      },
+      {
+        "name": "DATASET",
+        "origin": "enrichment",
+        "lpwc": "dataset"
+      },
+      {
+        "name": "FRAMEWORK",
+        "origin": "enrichment"
+      },
+      {
+        "name": "GITHUB_STARS",
+        "origin": "enrichment"
+      },
+      {
+        "name": "CITED_BY_DATASET",
+        "origin": "enrichment"
+      },
+      {
+        "name": "BK",
+        "origin": "scilex",
+        "question": "Bonus keywords SciLEx found in the title or abstract."
+      },
+      {
+        "name": "CITATIONS",
+        "origin": "scilex",
+        "question": "Citation count (scilex.citation_metrics)."
+      },
+      {
+        "name": "REFERENCES",
+        "origin": "scilex",
+        "question": "Reference count (scilex.citation_metrics)."
+      },
+      {
+        "name": "CITATIONS_PER_YEAR",
+        "origin": "scilex",
+        "question": "Citations per year (scilex.citation_metrics)."
+      },
+      {
+        "name": "CITED_IN_CORPUS",
+        "origin": "scilex",
+        "question": "Citations received from papers of the corpus (scilex.citation_metrics)."
+      },
+      {
+        "name": "PAGERANK",
+        "origin": "scilex",
+        "question": "PageRank in the corpus citation graph (scilex.citation_metrics)."
+      },
+      {
+        "name": "QUALITY",
+        "origin": "scilex",
+        "question": "Quality score (scilex.citation_metrics)."
+      },
+      {
+        "name": "VENUE_RANK",
+        "origin": "scilex",
+        "question": "Rank of the venue (scilex.citation_metrics)."
+      },
+      {
+        "name": "KEEP",
+        "origin": "workflow",
+        "question": "Exception to an eligibility criterion for this paper (KEEP:<criterion>)."
+      },
+      {
+        "name": "ADDED_BY",
+        "origin": "workflow",
+        "question": "Who added the paper by hand."
+      }
+    ],
+    "dimension_patterns": [
+      {
+        "pattern": "COLLECT_KW\\d*",
+        "origin": "scilex"
+      },
+      {
+        "pattern": "[A-Z][A-Z0-9_]*-AUTO",
+        "origin": "proposal"
+      }
+    ],
+    "dimension_aliases": {},
+    "slash_form": false,
+    "plain": {
+      "PRESENCE": [
+        "HavePDF",
+        "HaveHF",
+        "HavePWC",
+        "HaveGithub"
+      ],
+      "ACQUISITION": [
+        "SciLexCollected"
+      ]
+    },
+    "plain_origins": {
+      "PRESENCE": "scilex",
+      "ACQUISITION": "scilex"
+    },
+    "bundle_carried": [
+      "ANNOT:",
+      "ANNOT_VALID_BY:",
+      "DELETED_BY:",
+      "AGREEMENT_COPY:",
+      "SCREEN:"
+    ]
+  }
+}

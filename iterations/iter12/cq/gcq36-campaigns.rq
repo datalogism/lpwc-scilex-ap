@@ -1,0 +1,30 @@
+# GCQ36 (iter9) -- Which annotation campaigns exist, since when, and who took part?
+#
+# Expected result: (campaign, title, started, participant, kind, proposals), one row per
+#   campaign and participant (sxv:AnnotationCampaign; ORSD AR1). kind = person or software
+#   (an automatic annotator); proposals = automatic annotations the campaign generated.
+
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+
+SELECT ?campaign ?title ?started ?participant ?kind (COUNT(DISTINCT ?p) AS ?proposals)
+WHERE {
+  ?c a sxv:AnnotationCampaign ; dcterms:identifier ?campaign ; dcterms:title ?title .
+  OPTIONAL { ?c prov:startedAtTime ?started }
+  OPTIONAL {
+    ?c prov:wasAssociatedWith ?a .
+    OPTIONAL { ?a rdfs:label ?l } OPTIONAL { ?a foaf:name ?n }
+    BIND (IF(EXISTS { ?a a prov:SoftwareAgent }, "software", "person") AS ?kind)
+    BIND (COALESCE(?n, ?l, STR(?a)) AS ?participant)
+  }
+  OPTIONAL { ?p prov:wasGeneratedBy ?c }
+}
+GROUP BY ?campaign ?title ?started ?participant ?kind
+ORDER BY ?started ?campaign ?kind

@@ -1,0 +1,32 @@
+# GCQ42 (iter9) -- Which automatic annotations were accepted, corrected or rejected, by whom,
+# and what is the value in force?
+#
+# Expected result: (paper, dimension, proposed value, model, decision, decided by, value in
+#   force), one row per decided proposal (ORSD AR13, AR14). The value in force is the code
+#   prov:wasDerivedFrom the proposal; a rejected proposal has none, a corrected one the
+#   person's value.
+
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+
+SELECT ?paper ?dimension ?proposed ?model ?decision ?decidedBy ?inForce
+WHERE {
+  ?r oa:hasTarget ?pa ; oa:motivatedBy oa:assessing ; oa:hasBody ?s .
+  ?s skos:prefLabel ?decision .
+  ?pa oa:hasTarget ?paper ; oa:hasBody ?pv ; dcterms:creator ?m .
+  ?m a prov:SoftwareAgent ; rdfs:label ?model .
+  ?pv skos:prefLabel ?proposed ; skos:inScheme ?scheme .
+  BIND (STRAFTER(STR(?scheme), "/coding/") AS ?dimension)
+  OPTIONAL { ?r dcterms:creator ?d . OPTIONAL { ?d foaf:name ?dn } }
+  BIND (COALESCE(?dn, STR(?d)) AS ?decidedBy)
+  OPTIONAL { ?code prov:wasDerivedFrom ?pa ; oa:hasBody ?cv . ?cv skos:prefLabel ?inForce }
+}
+ORDER BY ?paper ?dimension
+LIMIT 1000

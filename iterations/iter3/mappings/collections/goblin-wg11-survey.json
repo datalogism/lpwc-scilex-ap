@@ -1,0 +1,18 @@
+{
+  "slug": "goblin-wg11-survey",
+  "use_case": "UCC",
+  "source": "GOBLIN-WG1.1_Survey.bib",
+  "title": "GOBLIN WG1.1 survey of knowledge-engineering methods and tools (curated, large grid)",
+  "description": "Curated survey of knowledge-engineering methodologies, tools, quality approaches and resources, with about 50 KE_* grid dimensions, described-entity identifiers (KE_ID) and typed links between entities (LINK_*).",
+  "tags": {
+    "dimensions": [],
+    "dimension_patterns": ["KE_[A-Z_]+", "LINK_[A-Z]+"],
+    "dimension_aliases": {"SCR_CITAT": "CITAT", "SCR_QUALI": "QUALI_SCORE", "SCR_REL": "REL_SCORE",
+      "COL_KW1": "COLLECT_KW1", "COL_KW2": "COLLECT_KW2"},
+    "slash_form": false,
+    "plain": {
+      "WORKFLOW": ["WF_ToCheck", "WF_Stub", "WF_ToAdd", "WF_DeleteCandidate", "WF_Star"],
+      "PRESENCE": ["WF_HavePDF"]
+    }
+  }
+}

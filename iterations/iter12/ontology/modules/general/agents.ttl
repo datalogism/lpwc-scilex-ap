@@ -1,0 +1,101 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix oco: <https://w3id.org/oc/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pro: <http://purl.org/spar/pro/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sxv: <https://w3id.org/scilex/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+foaf:Organization a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Organization" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "An organization." .
+
+foaf:Person a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "A person." .
+
+pro:author a pro:PublishingRole,
+        owl:NamedIndividual ;
+    rdfs:label "author"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The role a person has of authorship of some material (for example a document)."@en .
+
+pro:editor a pro:PublishingRole,
+        owl:NamedIndividual ;
+    rdfs:label "editor"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The role of a person who selects and prepares for publication material created and submitted by authors, having oversight of its content, format and presentation."@en .
+
+pro:isDocumentContextFor a owl:ObjectProperty ;
+    rdfs:label "is document context for"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The relation between a document and the role for which that document provides the context (e.g. relating a document to the role of author or peer-reviewer of that document)."@en .
+
+pro:isHeldBy a owl:ObjectProperty ;
+    rdfs:label "is role held by"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The relation between a role in time that an agent holds, or a contribution situation that an agent makes, and that agent."@en .
+
+pro:publisher a pro:PublishingRole,
+        owl:NamedIndividual ;
+    rdfs:label "publisher"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The role of a person or an organization that published material, or of a publisher's employee who has responsibility for such publications."@en .
+
+pro:withRole a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "with role"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "The relation between an agent's role in time and a definition of the type of role held by this agent."@en .
+
+foaf:familyName a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "familyName" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "The family name of some person." .
+
+foaf:givenName a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "Given name" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "The given name of some person." .
+
+foaf:name a rdf:Property,
+        owl:DatatypeProperty ;
+    rdfs:label "name" ;
+    rdfs:isDefinedBy foaf: ;
+    skos:definition "A name for some thing." .
+
+oco:hasNext a owl:ObjectProperty ;
+    rdfs:label "has next"@en ;
+    rdfs:isDefinedBy <https://w3id.org/oc/ontology> ;
+    skos:definition "This property allows to specify the following entity in a sequence of entities, e.g. a reference pointer in a list of pointers, a role in a sequence of agents' roles of the same type associated with the same bibliographic resource (so as to define, for instance, its ordered list of authors)."@en .
+
+<https://w3id.org/scilex/ap/lpwc/module/agents> a owl:Ontology,
+        sxv:OntologyModule ;
+    dcterms:description "People and organisations, and the roles they hold on an item (author, editor, publisher) with their order (PRO, FOAF)."@en ;
+    dcterms:isPartOf <https://w3id.org/scilex/ap/lpwc> ;
+    dcterms:title "Agents and roles"@en ;
+    owl:versionInfo "0.12.0 (iteration 12)" ;
+    sxv:moduleLevel sxv:GeneralLevel .
+
+sxv:position a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "position"@en ;
+    rdfs:comment "1-based position of an agent role in the ordered name list it comes from (author, editor, bookauthor). Complements the OCDM oco:hasNext chain so that 'first author' is a one-hop query."@en ;
+    rdfs:domain pro:RoleInTime ;
+    rdfs:isDefinedBy <https://w3id.org/scilex/ap/lpwc> ;
+    rdfs:range xsd:integer .
+
+pro:RoleInTime a owl:Class ;
+    rdfs:label "role in time"@en ;
+    rdfs:isDefinedBy <http://purl.org/spar/pro> ;
+    skos:definition "A particular situation that describe a role an agent may have, that can be restricted to a particular time interval."@en .
+

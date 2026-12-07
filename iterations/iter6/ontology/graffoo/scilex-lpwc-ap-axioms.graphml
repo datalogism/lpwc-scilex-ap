@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:y="http://www.yworks.com/xml/graphml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://www.yworks.com/xml/schema/graphml/1.1/ygraphml.xsd">
+  <key for="node" id="d0" yfiles.type="nodegraphics"/>
+  <key for="edge" id="d1" yfiles.type="edgegraphics"/>
+  <graph edgedefault="directed" id="G">
+    <node id="n0"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="104" x="0" y="0"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">lpwc:dataset</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n1"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="104" x="280" y="0"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">skos:Concept</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n2"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="97" x="560" y="0"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">lpwc:method</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n3"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="90" x="0" y="140"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">lpwc:model</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n4"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="90" x="280" y="140"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">lpwc:task</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n5"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="146" x="560" y="140"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">sxv:OutOfGridValue</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n6"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="90" x="0" y="280"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">lpwc:paper</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n7"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="132" x="280" y="280"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">fabio:Expression</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n8"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="118" x="560" y="280"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">pro:RoleInTime</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n9"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="97" x="0" y="420"/>
+      <y:Fill color="#CCFFCC" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">xsd:integer</y:NodeLabel>
+      <y:Shape type="roundrectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n10"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="125" x="280" y="420"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">lpwc:conference</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n11"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="90" x="560" y="420"/>
+      <y:Fill color="#CCFFCC" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">xsd:string</y:NodeLabel>
+      <y:Shape type="roundrectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n12"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="146" x="0" y="560"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">skos:ConceptScheme</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <node id="n13"><data key="d0"><y:ShapeNode>
+      <y:Geometry height="32" width="111" x="280" y="560"/>
+      <y:Fill color="#FFFF99" transparent="false"/>
+      <y:BorderStyle color="#000000" type="line" width="1.0"/>
+      <y:NodeLabel fontFamily="Dialog" fontSize="12">sxv:ValueType</y:NodeLabel>
+      <y:Shape type="rectangle"/>
+    </y:ShapeNode></data></node>
+    <edge id="e0" source="n0" target="n1"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#000000" type="line" width="1.0"/>
+      <y:Arrows source="none" target="white_delta"/>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e1" source="n2" target="n1"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#000000" type="line" width="1.0"/>
+      <y:Arrows source="none" target="white_delta"/>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e2" source="n3" target="n1"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#000000" type="line" width="1.0"/>
+      <y:Arrows source="none" target="white_delta"/>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e3" source="n4" target="n1"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#000000" type="line" width="1.0"/>
+      <y:Arrows source="none" target="white_delta"/>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e4" source="n5" target="n1"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#000000" type="line" width="1.0"/>
+      <y:Arrows source="none" target="white_delta"/>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e5" source="n6" target="n7"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#000000" type="line" width="1.0"/>
+      <y:Arrows source="none" target="white_delta"/>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e6" source="n8" target="n9"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#339933" type="line" width="1.0"/>
+      <y:Arrows source="none" target="standard"/><y:EdgeLabel fontFamily="Dialog" fontSize="10" textColor="#339933">sxv:position</y:EdgeLabel>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e7" source="n1" target="n1"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#3366CC" type="line" width="1.0"/>
+      <y:Arrows source="none" target="standard"/><y:EdgeLabel fontFamily="Dialog" fontSize="10" textColor="#3366CC">sxv:implies</y:EdgeLabel>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e8" source="n10" target="n11"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#339933" type="line" width="1.0"/>
+      <y:Arrows source="none" target="standard"/><y:EdgeLabel fontFamily="Dialog" fontSize="10" textColor="#339933">sxv:eventPlace</y:EdgeLabel>
+      </y:PolyLineEdge></data></edge>
+    <edge id="e9" source="n12" target="n13"><data key="d1">
+      <y:PolyLineEdge><y:LineStyle color="#3366CC" type="line" width="1.0"/>
+      <y:Arrows source="none" target="standard"/><y:EdgeLabel fontFamily="Dialog" fontSize="10" textColor="#3366CC">sxv:valueType</y:EdgeLabel>
+      </y:PolyLineEdge></data></edge>
+  </graph>
+</graphml>

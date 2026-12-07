@@ -1,0 +1,42 @@
+# SCQ4.2 -- Which systems report results on more than one version of a dataset family?
+#
+# Expected result: system, dataset family, versions used (at least 6 of 25 models in the review)
+# Covers: dcterms:isVersionOf, and the revisions the grid declares (prov:wasRevisionOf: TACREV,
+# Re-TACRED of TACRED; Re-DocRED of DocRED) (iter10, UCR22)
+
+PREFIX rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:      <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms:  <http://purl.org/dc/terms/>
+PREFIX foaf:     <http://xmlns.com/foaf/0.1/>
+PREFIX skos:     <http://www.w3.org/2004/02/skos/core#>
+PREFIX fabio:    <http://purl.org/spar/fabio/>
+PREFIX frbr:     <http://purl.org/vocab/frbr/core#>
+PREFIX cito:     <http://purl.org/spar/cito/>
+PREFIX c4o:      <http://purl.org/spar/c4o/>
+PREFIX pro:      <http://purl.org/spar/pro/>
+PREFIX datacite: <http://purl.org/spar/datacite/>
+PREFIX literal:  <http://www.essepuntato.it/2010/06/literalreification/>
+PREFIX prism:    <http://prismstandard.org/namespaces/basic/2.0/>
+PREFIX oco:      <https://w3id.org/oc/ontology/>
+PREFIX lpwc:     <https://linkedpaperswithcode.com/class/>
+PREFIX lpwcp:    <https://linkedpaperswithcode.com/property/>
+PREFIX sxv:      <https://w3id.org/scilex/vocab#>
+PREFIX void:     <http://rdfs.org/ns/void#>
+PREFIX dcat:     <http://www.w3.org/ns/dcat#>
+PREFIX coding:   <https://w3id.org/scilex/data/re-slr/coding/>
+PREFIX br:       <https://w3id.org/scilex/data/re-slr/br/>
+PREFIX prov:     <http://www.w3.org/ns/prov#>
+PREFIX oa:       <http://www.w3.org/ns/oa#>
+
+SELECT ?system ?dataset (GROUP_CONCAT(DISTINCT ?version; separator=" | ") AS ?versions) (COUNT(DISTINCT ?target) AS ?n)
+WHERE {
+  ?ev lpwcp:hasModel/foaf:name ?system ; lpwcp:hasDataset ?target .
+  OPTIONAL { ?target dcterms:isVersionOf|prov:wasRevisionOf ?fam }
+  BIND (COALESCE(?fam, ?target) AS ?family)
+  ?family foaf:name ?dataset .
+  ?target foaf:name ?version .
+}
+GROUP BY ?system ?dataset
+HAVING (COUNT(DISTINCT ?target) > 1)
+ORDER BY DESC(?n)
